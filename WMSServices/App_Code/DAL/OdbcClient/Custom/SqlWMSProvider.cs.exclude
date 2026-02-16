@@ -1,0 +1,836 @@
+//--------------------------------------------------------------------------------
+// <Customization> 
+//     Created: Tuesday October 21, 2008  
+//
+//     This file can be used to save custom user code and 
+//     won't be over-written in subsequent runs if renamed 
+//     from SqlWMSProvider.txt 
+//
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//
+// </Customization>  
+//--------------------------------------------------------------------------------
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Odbc;
+using QI.DAL.Entity;
+using QI.DAL.Provider;
+
+namespace QI.DAL.OdbcClient.WMS
+{
+    internal partial class DataProvider : WMSProvider
+    {
+        #region user content
+        // just rename this file to SqlWMSProvider.cs and you're away
+        // this would probably contain the override methods as defined in your custom provider file.
+        #endregion
+
+        #region methods for Warehouse Suppliment Details
+
+        /// <summary>
+        /// Updates the WarehouseSupplimentDetails from QNDB database
+        /// </summary>
+        internal override int UpdateWarehouseSupplimentFromQNDB()
+        {
+            using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+            {
+                OdbcCommand cmd = new OdbcCommand("INSERT INTO WMS_WarehouseSuppliment(WarehouseID) (SELECT  WareHouseID FROM  ValidWareHouse EXCEPT SELECT WarehouseID FROM WMS_WarehouseSuppliment)", cn);
+
+                cn.Open();
+                int ret = this.ExecuteNonQuery(cmd);
+                return ret;
+            }
+        }
+
+        #region unimplemented methods
+
+        internal override WarehouseSupplimentDetails.ListWarehouseSupplimentDetails GetWarehouseSuppliments(int userID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetWarehouseSupplimentsCount(int userID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        #endregion
+
+        #endregion
+
+        #region methods for Product Suppliment Details
+
+        /// <summary>
+        /// Updares Product Suppliment Details from QNDB
+        /// </summary>
+        internal override int UpdateProductSupplimentFromQNDB()
+        {
+            using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+            {
+                OdbcCommand cmd = new OdbcCommand("INSERT INTO WMS_ProductSuppliment(ProductID) (SELECT ProdCode FROM Product EXCEPT SELECT ProductID FROM WMS_ProductSuppliment)", cn);
+
+                cn.Open();
+                int ret = this.ExecuteNonQuery(cmd);
+                return ret;
+            }
+        }
+
+        internal override string GetProductNameByProductCode(string productCode)
+        {
+
+            using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+            {
+                OdbcCommand cmd = new OdbcCommand("SELECT ProdName from vw_ProductNames WHERE ProdCode=?", cn);
+                cmd.Parameters.Add("@ProdCode", OdbcType.VarChar).Value = productCode;
+                cn.Open();
+                object ret = this.ExecuteScalar(cmd);
+                return ret.ToString();
+            }
+
+        }
+
+
+        /// <summary>
+        ///  Returns a collection with All ProductSupplementDetails by CountryOfOrigin
+        /// </summary>
+        internal override ProductSupplimentDetails.ListProductSupplimentDetails GetProductSupplimentsCountryOfOrigin(string countryCode, string sortExpression, int pageIndex, int pageSize)
+        {
+            int startRecord = (pageIndex * pageSize) + 1;
+            int endRecord = (startRecord + pageSize) - 1;
+            string key = "DAL_ProductSupplimentGetProductSupplimentsCountryCode_" + countryCode.ToString() + "_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+            string sortExpr = string.Format("ORDER BY {0}", sortExpression != "" ? sortExpression : "WMS_ProductSuppliment.ProductSupplimentID ASC");
+
+            ProductSupplimentDetails.ListProductSupplimentDetails productsuppliments = null;
+
+            object data = (object)DALCache[key];
+            if (data == null)
+            {
+                using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+                {
+                    OdbcCommand cmd = new OdbcCommand(string.Format("SELECT * FROM WMS_ProductSuppliment where countryoforigin = ? {0}", sortExpr), cn);
+                    cmd.Parameters.Add("@CountryOfOrigin", OdbcType.Char).Value = countryCode;
+
+                    cn.Open();
+                    productsuppliments = this.GetProductSupplimentCollectionFromReader(ExecuteReader(cmd));
+
+                    int loopCounter = 0;
+                    startRecord = 1;
+                    endRecord = (startRecord + pageSize) - 1;
+                    ProductSupplimentDetails.ListProductSupplimentDetails productsupplimentsTmp = new ProductSupplimentDetails.ListProductSupplimentDetails();
+                    foreach (ProductSupplimentDetails objproductsuppliment in productsuppliments)
+                    {
+                        loopCounter++;
+                        productsupplimentsTmp.Add(objproductsuppliment);
+                        if (loopCounter % pageSize == 0)
+                        {
+                            key = "DAL_ProductSupplimentGetProductSupplimentsCountryCode_" + countryCode.ToString() + "_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+                            DALCacheData(key, productsupplimentsTmp);
+                            startRecord = loopCounter + 1;
+                            endRecord = (startRecord + pageSize) - 1;
+                            productsupplimentsTmp = new ProductSupplimentDetails.ListProductSupplimentDetails();
+                        }
+                    }
+                    if (productsupplimentsTmp.Count > 0)
+                    {
+                        endRecord = (startRecord + pageSize) - 1;
+                        key = "DAL_ProductSupplimentGetProductSupplimentsCountryCode_" + countryCode.ToString() + "_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+                        DALCacheData(key, productsupplimentsTmp);
+                    }
+                }
+            }
+            else
+                productsuppliments = (ProductSupplimentDetails.ListProductSupplimentDetails)(data);
+            return productsuppliments;
+        }
+
+        /// <summary>
+        /// Returns the total number of ProductSupplimentDetails by CountryOfOrigin
+        /// </summary>
+        internal override int GetProductSupplimentsCountryOfOriginCount(string countryCode)
+        {
+            using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+            {
+                OdbcCommand cmd = new OdbcCommand(string.Format("SELECT COUNT(*) FROM WMS_ProductSuppliment where countryoforigin = ?"), cn);
+                cmd.Parameters.Add("@CountryOfOrigin", OdbcType.Char).Value = countryCode;
+
+                cn.Open();
+                return (int)this.ExecuteScalar(cmd);
+            }
+        }
+
+
+        internal override bool UploadProductImage(long productSupplimentID, byte[] productImage)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override byte[] GetProductImage(long productSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override bool UpdateProductLastCountDate(long productSupplimentID, DateTime lastCountDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override ProductSupplimentDetails GetProductSupplimentByCode(string productCode)
+        {
+            throw new Exception("The method or operation is not implemented.");
+
+        }
+        internal override int GetProductCurrentStock(long ProductSupplimentID, bool IsReservedStockIncluded, long WarehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetProductCurrentReservedStock(long ProductSupplimentID, long WarehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        #endregion
+
+        #region methods for Warehouse User
+
+        /// <summary>
+        /// Returns a UserDetails filtered by Username and password
+        /// </summary>
+        internal override UserDetails GetUserByUsernameAndPassword(string Username, string Password)
+        {
+            using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+            {
+                OdbcCommand cmd = new OdbcCommand("SELECT * FROM WMS_Users WHERE [UserName] = @UserName AND [Password] =@Password", cn);
+                cmd.Parameters.Add("@UserName", OdbcType.VarChar).Value = Username;
+                cmd.Parameters.Add("@Password", OdbcType.VarChar).Value = Password;
+
+                cn.Open();
+                IDataReader reader = this.ExecuteReader(cmd, CommandBehavior.SingleRow);
+                if (reader.Read())
+                {
+                    return this.GetUserFromReader(reader);
+                }
+                else
+                {
+                    return null;
+                }
+            }
+        }
+
+        internal override bool GetIsUserNameAvailable(string Username)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        #endregion
+
+        #region Methods for StockType details
+
+        internal override StockTypeDetails.ListStockTypeDetails GetStockTypesParentNotNull(string sortExpression, int pageIndex, int pageSize)
+        {
+            int startRecord = (pageIndex * pageSize) + 1;
+            int endRecord = (startRecord + pageSize) - 1;
+            string sortExpr = string.Format("ORDER BY {0}", sortExpression != "" ? sortExpression : "WMS_StockType.StockTypeId ASC");
+            string key = "DAL_StockTypeGetStockTypesParentNotNull_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+
+            StockTypeDetails.ListStockTypeDetails stocktypes = null;
+
+            object data = (object)DALCache[key];
+            if (data == null)
+            {
+                using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+                {
+                    OdbcCommand cmd = new OdbcCommand(string.Format("SELECT * FROM WMS_StockType WHERE (ParentID IS NOT NULL) {0}", sortExpr), cn);
+
+                    cn.Open();
+                    stocktypes = this.GetStockTypeCollectionFromReader(ExecuteReader(cmd));
+
+                    int loopCounter = 0;
+                    startRecord = 1;
+                    endRecord = (startRecord + pageSize) - 1;
+                    StockTypeDetails.ListStockTypeDetails stocktypesTmp = new StockTypeDetails.ListStockTypeDetails();
+                    foreach (StockTypeDetails objstocktype in stocktypes)
+                    {
+                        loopCounter++;
+                        stocktypesTmp.Add(objstocktype);
+                        if (loopCounter % pageSize == 0)
+                        {
+                            key = "DAL_StockTypeGetStockTypesParentNotNull_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+                            DALCacheData(key, stocktypesTmp);
+                            startRecord = loopCounter + 1;
+                            endRecord = (startRecord + pageSize) - 1;
+                            stocktypesTmp = new StockTypeDetails.ListStockTypeDetails();
+                        }
+                    }
+                    if (stocktypesTmp.Count > 0)
+                    {
+                        endRecord = (startRecord + pageSize) - 1;
+                        key = "DAL_StockTypeGetStockTypesParentNotNull_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+                        DALCacheData(key, stocktypesTmp);
+                    }
+                }
+            }
+            else
+                stocktypes = (StockTypeDetails.ListStockTypeDetails)(data);
+            return stocktypes;
+        }
+
+        internal override int GetStockTypesParentNotNullCount()
+        {
+            using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+            {
+                OdbcCommand cmd = new OdbcCommand("SELECT COUNT(*) FROM WMS_StockType WHERE (ParentID IS NOT NULL)", cn);
+
+                cn.Open();
+                return (int)this.ExecuteScalar(cmd);
+            }
+        }
+
+        #endregion
+
+        #region methods for Location details
+
+
+        /// <summary>
+        ///  Returns a collection with all LocationDetails by WarehouseID
+        /// </summary>
+        internal override LocationDetails.ListLocationDetails GetLocationsWarehouseID(Int64 warehouseSupplID, string sortExpression, int pageIndex, int pageSize)
+        {
+            int startRecord = (pageIndex * pageSize) + 1;
+            int endRecord = (startRecord + pageSize) - 1;
+            string key = "DAL_LocationGetLocationsWarehouseSupplID_" + warehouseSupplID.ToString() + "_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+            string sortExpr = string.Format("ORDER BY {0}", sortExpression != "" ? sortExpression : "WMS_Locations.Zone,WMS_Locations.Aisle,WMS_Locations.Bay,WMS_Locations.Level ASC");
+
+            LocationDetails.ListLocationDetails locations = null;
+
+            object data = (object)DALCache[key];
+            if (data == null)
+            {
+                using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+                {
+                    OdbcCommand cmd = new OdbcCommand(string.Format("SELECT * FROM WMS_Locations where warehouseid = ? {0}", sortExpr), cn);
+                    cmd.Parameters.Add("@WarehouseID", OdbcType.BigInt).Value = warehouseSupplID;
+
+                    cn.Open();
+                    locations = this.GetLocationCollectionFromReader(ExecuteReader(cmd));
+
+                    int loopCounter = 0;
+                    startRecord = 1;
+                    endRecord = (startRecord + pageSize) - 1;
+                    LocationDetails.ListLocationDetails locationsTmp = new LocationDetails.ListLocationDetails();
+                    foreach (LocationDetails objlocation in locations)
+                    {
+                        loopCounter++;
+                        locationsTmp.Add(objlocation);
+                        if (loopCounter % pageSize == 0)
+                        {
+                            key = "DAL_LocationGetLocationsWarehouseSupplID_" + warehouseSupplID.ToString() + "_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+                            DALCacheData(key, locationsTmp);
+                            startRecord = loopCounter + 1;
+                            endRecord = (startRecord + pageSize) - 1;
+                            locationsTmp = new LocationDetails.ListLocationDetails();
+                        }
+                    }
+                    if (locationsTmp.Count > 0)
+                    {
+                        endRecord = (startRecord + pageSize) - 1;
+                        key = "DAL_LocationGetLocationsWarehouseSupplID_" + warehouseSupplID.ToString() + "_" + sortExpression + "_" + startRecord.ToString() + "_" + endRecord.ToString();
+                        DALCacheData(key, locationsTmp);
+                    }
+                }
+            }
+            else
+                locations = (LocationDetails.ListLocationDetails)(data);
+            return locations;
+        }
+
+        /// <summary>
+        /// Returns the total number of LocationDetails by WarehouseID
+        /// </summary>
+        internal override int GetLocationsWarehouseIDCount(Int64 warehouseSupplID)
+        {
+            using (OdbcConnection cn = new OdbcConnection(this.ConnectionString))
+            {
+                OdbcCommand cmd = new OdbcCommand(string.Format("SELECT COUNT(*) FROM WMS_Locations where warehouseid = ?"), cn);
+                cmd.Parameters.Add("@WarehouseID", OdbcType.BigInt).Value = warehouseSupplID;
+
+                cn.Open();
+                return (int)this.ExecuteScalar(cmd);
+            }
+        }
+
+
+        internal override int InsertLocationWithRange(LocationDetails wMS_Location, string Aisle1, string Bay1, string Level1, string Aisle2, string Bay2, string Level2)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        internal override LocationDetails.ListLocationDetails GetLocationsStorageTypeID(int storageTypeID, long warehouseSupplID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetLocationsStorageTypeIDCount(int storageTypeID, long warehouseSupplID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override LocationDetails.ListLocationDetails GetLocationsStatus(string status, long warehouseSupplID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetLocationsStatusCount(string status, long warehouseSupplID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override LocationDetails.ListLocationDetails GetLocations(long FromlocationID, long TolocationID, long warehouseSupplID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetLocationsCount(long FromlocationID, long TolocationID, long warehouseSupplID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override LocationDetails.ListLocationDetails GetLocationsStatusWithSpace(string status, long warehouseSupplID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetLocationsStatusWithSpaceCount(string status, long warehouseSupplID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        internal override decimal GetLocationsAvailableSpace(long locationID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetLocationsCountWithSpecifiedSpace(decimal RequiredSpace, long warehouseID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override long GetLocationWithSpecifiedSpace(decimal RequiredSpace, long warehouseID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override long GetLocationWithSpecifiedSpace(int Quantity, decimal ProductHeight, decimal ProductWidth, decimal ProductLength, long warehouseID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        #endregion
+
+        #region methods for Inventory   #####
+
+
+        internal override bool UpdateInventory(int updatableQty, int updatableReservdQty, string LMID, int UserID, DateTime UpdateTime)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal override InventoryDetails.ListInventoryDetails GetInventories(long locationFrom, long locationTo, long warehouseSupplID, bool CheckOnlyAvailableInventory, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetInventoriesCount(long locationFrom, long locationTo, long warehouseSupplID, bool CheckOnlyAvailableInventory)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override InventoryDetails.ListInventoryDetails GetInventoriesProductSupplimentID(long productSupplimentID, long warehouseSupplID, bool CheckOnlyAvailableInventory, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetInventoriesProductSupplimentIDCount(long productSupplimentID, long warehouseSupplID, bool CheckOnlyAvailableInventory)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override InventoryDetails.ListInventoryDetails GetInventoriesOrderlineID(long orderlineID, bool CheckOnlyAvailableInventory, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetInventoriesOrderlineIDCount(long orderlineID, bool CheckOnlyAvailableInventory)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetCurrentAvailableReserveProductQty(long productSupplimentID, long warehouseSupplID, string status)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+        internal override int GetCurrentAvailableReserveProductSubContractQty(long productSupplimentID, long warehouseSupplID, string status, string stocktype)
+        {
+            throw new NotImplementedException();
+        }
+        internal override InventoryDetails.ListInventoryDetails GetInventoriesAuditID(long AuditID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetInventoriesAuditIDCount(long AuditID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override InventoryDetails.ListInventoryDetails GetInventoriesProductSupplimentID(long productSupplimentID, long warehouseSupplID, int Qty, bool isReservedQtyIncluded, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetInventoriesProductSupplimentIDCount(long productSupplimentID, long warehouseSupplID, int Qty, bool isReservedQtyIncluded, bool isSpecialCase)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        internal override InventoryDetails.ListInventoryDetails GetInventories(long warehouseSupplID, bool CheckOnlyAvailableInventory, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetInventoriesCount(long warehouseSupplID, bool CheckOnlyAvailableInventory)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+
+        internal override InventoryDetails.ListInventoryDetails GetInventoriesStockTypeID(int stockTypeId, long warehouseSupplID, bool CheckOnlyAvailableInventory, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetInventoriesStockTypeIDCount(int stockTypeId, long warehouseSupplID, bool CheckOnlyAvailableInventory)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetCurrentAvailableProductQty(long productSupplimentID, long warehouseSupplID, bool isReservedQtyIncluded, bool isSOPickup)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        #endregion
+
+        #region methods for Orderheader
+
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeadersByWaitingTime(long WarehouseSupplimentID, byte status, DateTime compareDate)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal override int GetWMSShipmentCount(DateTime ShipmentFrom, DateTime ShipmentTo, Int64? warehouseID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeaders4Putaway(Int64 WarehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeadersByOrderlineStatus(string OrderLineStatus, long? warehouseSupplimentID, int? orderTypeID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        internal override int GetOrderHeadersByOrderlineStatusCount(Int64 OrderHeaderID, string OrderLineStatus)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override bool UpdateOrderHeaderISMCounter(long orderHeaderID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeaders(string qNDBOrderNo, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetOrderHeadersCount(string qNDBOrderNo)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeaders(string qNDBOrderNo, long? warehouseSupplimentID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOutStandingOrderHeaders4Reports(long warehouseSupplimentID, byte? statusID, int? orderTypeID, int? subOrderTypeID, DateTime? fromDate, DateTime? toDate, string QNDBOrderNo, string OrderNo, string CustomerReference, string DocumentReference, string ExternalReference, string ForwardOrderRef, string BatchNo, string LotNo)
+        {
+            throw new NotImplementedException();
+        }
+        internal override int GetOrderHeadersCount(string qNDBOrderNo, long? warehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeadersStatus(byte statusID, long? warehouseSupplimentID, int? orderTypeID, int? subOrderTypeID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetOrderHeadersStatusCount(byte statusID, long? warehouseSupplimentID, int? orderTypeID, int? subOrderTypeID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override bool IsOrderCompleted(long orderHeaderID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        internal override bool IsPutAwayCompleted(long orderHeaderID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override bool UpdateOrderHeader(long orderHeaderID, byte statusID, int updatedBy, DateTime updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override bool UpdateOrderHeader(long orderHeaderID, string CourierID, string AWBillNo, byte statusID, int updatedBy, DateTime updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeaders(long warehouseSupplimentID, byte? statusID, int? orderTypeID, int? subOrderTypeID, DateTime? fromDate, DateTime? toDate, string QNDBOrderNo, string OrderNo, string CustomerReference, string DocumentReference, string ExternalReference, string ForwardOrderRef, string BatchNo, string LotNo)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeadersSubContract4Reports(long warehouseSupplimentID, byte? statusID, int? orderTypeID, int? subOrderTypeID, DateTime? fromDate, DateTime? toDate, string QNDBOrderNo, string OrderNo, string CustomerReference, string DocumentReference, string ExternalReference, string ForwardOrderRef, string BatchNo, string LotNo)
+        {
+            throw new NotImplementedException();
+        }
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOutStandingSubContractOrderHeaders4Reports(long warehouseSupplimentID, byte? statusID, int? orderTypeID, int? subOrderTypeID, DateTime? fromDate, DateTime? toDate, string QNDBOrderNo, string OrderNo, string CustomerReference, string DocumentReference, string ExternalReference, string ForwardOrderRef, string BatchNo, string LotNo)
+        {
+            throw new NotImplementedException();
+        }
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOrderHeadersPOSubContract4Reports(byte? statusID, int? orderTypeID, int? subOrderTypeID, DateTime? fromDate, DateTime? toDate, string QNDBOrderNo, string OrderNo, string CustomerReference, string DocumentReference, string ExternalReference, string ForwardOrderRef, string BatchNo, string LotNo)
+        {
+            throw new NotImplementedException();
+        }
+        internal override OrderHeaderDetails.ListOrderHeaderDetails GetOutStandingPOSubContractOrderHeaders4Reports(byte? statusID, int? orderTypeID, int? subOrderTypeID, DateTime? fromDate, DateTime? toDate, string QNDBOrderNo, string OrderNo, string CustomerReference, string DocumentReference, string ExternalReference, string ForwardOrderRef, string BatchNo, string LotNo)
+        {
+            throw new NotImplementedException();
+        }
+        internal override string GetComboShipNoList(decimal ShipNo, long warehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        internal override bool UpdateOrderHeader(long orderHeaderID, DateTime? ShipmentDate, byte statusID, int updatedBy, DateTime updatedDate)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal override bool UpdateOrderHeader(long orderHeaderID, string AWBillNo, byte statusID, int updatedBy, DateTime updatedDate)
+        {
+            throw new NotImplementedException();
+        }
+
+        #endregion
+
+        #region methods for OrderLine
+
+
+        internal override OrderLineDetails.ListOrderLineDetails GetOrderLines(long orderHeaderID, string status, long warehouseSupplimentID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetReceivedSubContractOrderLinesQty(long orderLineID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new NotImplementedException();
+        }
+        internal override int GetOrderLinesCount(long orderHeaderID, string status, long warehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetReceivedOrderLinesQty(long orderLineID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override bool UpdateOrderLine(long orderLineID, string status, int updatedBy, DateTime updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        internal override bool UpdateOrderLine(long orderLineID, int putAwayQty, int updatedBy, DateTime updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override bool UpdateOrderLine(string lineInfo, long orderLineID, int updatedBy, DateTime updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderLineDetails.ListOrderLineDetails GetOrderLines(string status, long warehouseSupplimentID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderLineDetails.ListOrderLineDetails GetOrderLineByOrderNo(string OrderNo)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal override int GetOrderLinesCount(string status, long warehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+
+        }
+
+        internal override bool UpdateOrderLine(long orderLineID, string lineInfo, string status, int updatedBy, DateTime updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+
+        internal override bool InsertQNDBSO2WMS(string OrderNo, DateTime OrderDate, long? ProductSupplID, long? SubProductSupplID, int? Quantity, int? SubQuantity, int? PutAwayQty, int? SUOM, string OrderlineStatus, decimal? ShipNo, long? WarehouseID, short? OrderYear, short? OrderWeek, int? SubOrderType, string CountryCode, string IRID, string Remarks, string LMID, byte? statusID, string batchNo, string lotNo, string courierID, string serialnum)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderLineDetails.ListOrderLineDetails GetSOList(long? ProductSupplID, int? OrderType, int? SubOrderType, string Country, int YearFrom, int YearTo, int WeekFrom, int WeekTo, decimal ShipNo, string IRID, OrderlineStatus orderlineStatus, long WarehouseID, Byte? statusID, string courierID, string batchNo, string lotNo, bool? OnlyStockPicked, int? userID, DateTime? updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderLineDetails.ListOrderLineDetails GetSOList(int SearchType, int? OrderType, int? SubOrderType, string CommaSeperatedSearchList, OrderlineStatus orderlineStatus, long WarehouseID, Byte? statusID, bool? OnlyStockPicked, int? userID, DateTime? updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderLineDetails GetOrderline(decimal ShipNo, long? ProductSupplementID, int orderTypeID, Byte? statusID, long warehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+        internal override OrderLineDetails GetOrderline(decimal ShipNo, long? ProductSupplementID, int orderTypeID, Byte? statusID, long warehouseSupplimentID, string type)
+        {
+            throw new NotImplementedException();
+        }
+        internal override bool UpdateAWB(decimal ShipNo, string AWBNo, int updatedBy, DateTime updatedDate)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override OrderLineDetails.ListOrderLineDetails GetPutawayList(long warehouseSupplimentID, long OrderHeaderID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetOrderLinesUnloadedProductCount(long ProductSupplimentID, string status, long warehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        //Added by Greg Reyes to accomodate IRID in Searching Ship Nos in Incoming>Return Shipment
+        internal override OrderLineDetails GetOrderline(decimal ShipNo, long? ProductSupplementID, int orderTypeID, Byte? statusID, string iRID, long warehouseSupplimentID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        #endregion
+
+        #region methods for stockcounr
+
+
+        internal override StockCountDetails.ListStockCountDetails GetStockCounts(long warehouseSupplID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetStockCountsCount(long warehouseSupplID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override StockCountDetails.ListStockCountDetails GetStockCounts(DateTime fromDate, DateTime toDate, long warehouseSupplID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetStockCountsCount(DateTime fromDate, DateTime toDate, long warehouseSupplID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override StockCountDetails.ListStockCountDetails GetStockCountsProductID(long productSupplimentID, long warehouseSupplID, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetStockCountsProductIDCount(long productSupplimentID, long warehouseSupplID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        #endregion
+
+        #region  BOM
+
+        internal override BOMDetails.ListBOMDetails GetBOMbyComponent(long ProductID)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        #endregion
+
+        internal override bool DeletePrivilegeByRole(int roleID, int ModuleGroupID)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal override int GetQtyInOrderlines(long ProductSupplimentID, string status, long warehouseSupplimentID, int? OrderType, int? SubOrderType, byte? statusID, string lotNo, string batchNo)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal override int GetInventory4Report(long productSupplimentID, long warehouseSupplID, bool? isReservedQtyIncluded, string lotNo, string batchNo, string status)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal override ProductSupplimentDetails.ListProductSupplimentDetails GetProductInventory4Report(long? productSupplimentID, long warehouseSupplID, string lotNo, string batchNo, string status)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal override int GetOrderHeadersSubOrderType(long OrderHeaderID)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

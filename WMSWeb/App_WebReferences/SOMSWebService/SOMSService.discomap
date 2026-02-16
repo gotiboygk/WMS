@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Results>
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://it-chrisay-7/somsws/SOMSService.asmx?wsdl" filename="SOMSService.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.DiscoveryDocumentReference" url="http://it-chrisay-7/somsws/SOMSService.asmx?disco" filename="SOMSService.disco" />
+  </Results>
+</DiscoveryClientResultsFile>

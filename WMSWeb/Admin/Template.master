@@ -1,0 +1,28 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Template.master.cs" Inherits="QI.UI.Admin.TemplateMaster" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <link href="Includes/Styles/StyleSheet.css" rel="stylesheet" type="text/css" />
+
+    <script language="javascript" src="Includes/Javascript.js" type="text/javascript"></script>
+
+</head>
+<body id="body" runat="server">
+    <form id="form1" runat="server">
+    <ajaxToolkit:ToolkitScriptManager runat="server" ID="ScriptMgr1" ScriptMode="Release"
+        EnablePartialRendering="true" EnableScriptGlobalization="true" EnableScriptLocalization="true" />
+    <div>
+        <table class="Page">
+            <tr class="BodyRow">
+                <td class="BodyCell" valign="top">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </td>
+            </tr>
+        </table>
+    </div>
+    </form>
+</body>
+</html>

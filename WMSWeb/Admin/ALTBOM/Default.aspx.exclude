@@ -1,0 +1,127 @@
+<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="Default.aspx.cs" Inherits="QI.UI.Admin.Admin_ALTBOM_Default" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">
+    <div class="Section">Alternative Bom</div>
+    <asp:Button id="btnAdd" Text="Add New" CausesValidation="false" CssClass="xTextBox" runat="server" ToolTip="Add New BOM" OnClick="btnAdd_Click" />
+    <p></p>
+    <asp:Literal runat="server" ID="lblPageSizePicker">Items per page:</asp:Literal>
+    <asp:DropDownList ID="ddlItemsPerPage" runat="server" CssClass="xTextBox" AutoPostBack="True"
+       OnSelectedIndexChanged="ddlItemsPerPage_SelectedIndexChanged">
+       <asp:ListItem Value="5">5</asp:ListItem>
+       <asp:ListItem Value="10" Selected="True">10</asp:ListItem>
+       <asp:ListItem Value="25">25</asp:ListItem>
+       <asp:ListItem Value="50">50</asp:ListItem>
+       <asp:ListItem Value="100">100</asp:ListItem>
+    </asp:DropDownList>
+    
+    <asp:DropDownList ID = "ddlProductSupplimentProductSupplimentIDList" 
+                            onchange="flipflop(this.value);"
+                      DataTextField="DefaultLookUpText"
+                      DataValueField="ProductSupplimentID"
+                      AutoPostBack="True"
+                      EnableViewState="true"
+                      runat="server"
+                      CssClass="xTextBox"
+                      OnSelectedIndexChanged="ddlProductSupplimentProductSupplimentIDList_SelectedIndexChanged"
+                      AppendDataBoundItems="true" >
+                      <asp:ListItem Value="0">All Products (By Name)</asp:ListItem>
+    </asp:DropDownList>
+    <ajaxToolkit:ListSearchExtender ID="lseProductSupplimentProductSupplimentIDList" runat="server" TargetControlID="ddlProductSupplimentProductSupplimentIDList" />
+
+    <%--<asp:ObjectDataSource ID="objProductSupplimentList" runat="server" 
+    SelectMethod="GetProductSuppliments"
+    TypeName="QI.BLL.WMS.ProductSuppliment"></asp:ObjectDataSource>--%>
+
+    <asp:DropDownList ID = "ddlProductCode" onchange="flipflop(this.value);setTimeout('__doPostBack(\'ctl00$MainContent$ddlProductSupplimentProductSupplimentIDList\',\'\')', 0)" 
+                        DataTextField="ProductID"
+                      DataValueField="ProductSupplimentID"
+                      EnableViewState="true"
+                      AppendDataBoundItems="true"
+                      runat="server"
+                      CssClass="xTextBox" >
+                      <asp:ListItem Value="0">All Products (By Code)</asp:ListItem>
+    </asp:DropDownList> 
+     <ajaxToolkit:ListSearchExtender ID="ListSearchExtender1" runat="server" TargetControlID="ddlProductCode" />
+   <asp:Button ID="btnSearch"   OnClientClick="javascript:parent.GetParentModelPopup1('Search a Product','<iframe src=\'Incoming/ProdSuppliment.aspx?chld_id='+ window.frameElement.id +'\' width=\'100%\' height=\'500px\' title=\'Search a Product\' ></iframe>'); return false;"  Text="Select Product" runat="server" />&nbsp;
+
+    
+    <asp:UpdatePanel ID="updPanel" RenderMode="Inline" runat="server" UpdateMode="Conditional">
+      <ContentTemplate>
+      <asp:GridView ID="gvwBOM" runat="server" DataKeyNames="ProductID" 
+          AutoGenerateColumns="False" DataSourceID="objBOM" AllowPaging="True" 
+          AllowSorting="True" BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view" 
+          OnRowCreated="gvwBOM_RowCreated" 
+          OnRowCommand="gvwBOM_RowCommand"
+          OnDataBound="gvwBOM_DataBound" >
+          <Columns>
+            <asp:TemplateField HeaderText="Actions" >
+                <ItemTemplate>
+                    <asp:Button ID="btnUpdate"  Visible='<%# this.IsInRole(QI.Modules.Bill_of_Material, QI.AccessLevel.UpdateAccess) %>'   CommandName="Edit" Text="Update" CssClass="xTextBox" runat="server" />
+                </ItemTemplate>
+            </asp:TemplateField>
+            <asp:TemplateField HeaderText="Parent Product" SortExpression="AssemblyID">
+                <ItemTemplate>
+                    <%# Eval("ProductSupplimentByAssemblyID.DefaultLookUpText") %>
+                </ItemTemplate>
+            </asp:TemplateField>
+            <asp:TemplateField HeaderText="Parent Product Code">
+                <ItemTemplate>
+                    <%# Eval("ProductSupplimentByAssemblyID.ProductID") %>
+                </ItemTemplate>
+            </asp:TemplateField>             
+            <asp:TemplateField  HeaderText="BOM Product" SortExpression="ProductID">
+                <ItemTemplate>
+                 <asp:Label runat="server" ID="lblProduct" Text='<%# Eval("DefaultLookUpText")%>' ></asp:Label>
+                 <asp:HiddenField runat="server" ID="hdnAssemblyID" Value='<%# Eval("ProductSupplimentByAssemblyID.ProductSupplimentID") %>' />
+                 <asp:HiddenField runat="server" ID="hdnAssemblyText" Value='<%# Eval("ProductSupplimentByAssemblyID.DefaultLookUpText") %>' />
+                 
+                </ItemTemplate>                
+            </asp:TemplateField>    
+            <asp:TemplateField  HeaderText="BOM Product Code" >
+              <ItemTemplate>
+                <%# Eval("ProductSupplimentByProductID.ProductID")%>
+              </ItemTemplate>
+            </asp:TemplateField>
+          </Columns>
+          <EmptyDataTemplate><strong>No Alternative_BOM to show.</strong></EmptyDataTemplate>
+      </asp:GridView>
+      </ContentTemplate>
+      <Triggers>
+         <asp:AsyncPostBackTrigger ControlID="ddlProductSupplimentProductSupplimentIDList" />
+         <asp:AsyncPostBackTrigger ControlID="ddlItemsPerPage" />
+     </Triggers>
+    </asp:UpdatePanel>
+    <asp:UpdateProgress ID="udProgress" runat="server" DisplayAfter="100" Visible="true" DynamicLayout="true">
+        <ProgressTemplate>
+            <img border="0" src="../../Images/Global/ProgressIndicator.gif" />
+        </ProgressTemplate>
+    </asp:UpdateProgress>
+    <asp:Button ID="btnRefresh" style="display:none;" runat="server" CausesValidation="false" CssClass="xTextBox" Text="Refresh" OnClick="btnRefresh_Click" />
+        <script language="javascript" type="text/javascript" >
+            function RefreshProd() {
+                document.getElementById("ctl00_MainContent_btnRefresh").click();
+            }
+        </script>
+    <asp:ObjectDataSource ID="objBOM" runat="server" 
+        SelectMethod="GetALTBOMsAssemblyID" 
+        EnablePaging="true"
+        SortParameterName="SortExpression"
+        TypeName="QI.BLL.WMS.ALTBOM" >
+        <SelectParameters>
+            <asp:ControlParameter ControlID="ddlProductSupplimentProductSupplimentIDList" Name="productSupplimentID"
+             PropertyName="SelectedValue" Type="Int64" />
+        </SelectParameters>
+        
+    </asp:ObjectDataSource>
+    
+    
+           
+ <script language="javascript" type="text/javascript">
+ function flipflop(src)
+ {
+    document.getElementById("ctl00_MainContent_ddlProductCode").value= src;
+    document.getElementById("ctl00_MainContent_ddlProductSupplimentProductSupplimentIDList").value= src;
+ }
+  
+</script>
+</asp:Content>

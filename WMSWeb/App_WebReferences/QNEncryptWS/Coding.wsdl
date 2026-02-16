@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/wsEncryption/Coding" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/wsEncryption/Coding" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/wsEncryption/Coding">
+      <s:import namespace="http://www.w3.org/2001/XMLSchema" />
+      <s:element name="DecryptDataSet">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ds">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecryptDataSetResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DecryptDataSetResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptDataSet">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ds">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptDataSetResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EncryptDataSetResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Encrypt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="plainText" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EncryptResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Decrypt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="cipherText" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecryptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DecryptResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptbyApp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="plainText" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="AppCode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptbyAppResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EncryptbyAppResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecryptByApp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="cipherText" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Appcode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecryptByAppResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DecryptByAppResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptDataSetbyApp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ds">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="Appcode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EncryptDataSetbyAppResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EncryptDataSetbyAppResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecryptDataSetbyApp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ds">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="Appcode" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecryptDataSetbyAppResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DecryptDataSetbyAppResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="DecryptDataSetSoapIn">
+    <wsdl:part name="parameters" element="tns:DecryptDataSet" />
+  </wsdl:message>
+  <wsdl:message name="DecryptDataSetSoapOut">
+    <wsdl:part name="parameters" element="tns:DecryptDataSetResponse" />
+  </wsdl:message>
+  <wsdl:message name="EncryptDataSetSoapIn">
+    <wsdl:part name="parameters" element="tns:EncryptDataSet" />
+  </wsdl:message>
+  <wsdl:message name="EncryptDataSetSoapOut">
+    <wsdl:part name="parameters" element="tns:EncryptDataSetResponse" />
+  </wsdl:message>
+  <wsdl:message name="EncryptSoapIn">
+    <wsdl:part name="parameters" element="tns:Encrypt" />
+  </wsdl:message>
+  <wsdl:message name="EncryptSoapOut">
+    <wsdl:part name="parameters" element="tns:EncryptResponse" />
+  </wsdl:message>
+  <wsdl:message name="DecryptSoapIn">
+    <wsdl:part name="parameters" element="tns:Decrypt" />
+  </wsdl:message>
+  <wsdl:message name="DecryptSoapOut">
+    <wsdl:part name="parameters" element="tns:DecryptResponse" />
+  </wsdl:message>
+  <wsdl:message name="EncryptbyAppSoapIn">
+    <wsdl:part name="parameters" element="tns:EncryptbyApp" />
+  </wsdl:message>
+  <wsdl:message name="EncryptbyAppSoapOut">
+    <wsdl:part name="parameters" element="tns:EncryptbyAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="DecryptByAppSoapIn">
+    <wsdl:part name="parameters" element="tns:DecryptByApp" />
+  </wsdl:message>
+  <wsdl:message name="DecryptByAppSoapOut">
+    <wsdl:part name="parameters" element="tns:DecryptByAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="EncryptDataSetbyAppSoapIn">
+    <wsdl:part name="parameters" element="tns:EncryptDataSetbyApp" />
+  </wsdl:message>
+  <wsdl:message name="EncryptDataSetbyAppSoapOut">
+    <wsdl:part name="parameters" element="tns:EncryptDataSetbyAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="DecryptDataSetbyAppSoapIn">
+    <wsdl:part name="parameters" element="tns:DecryptDataSetbyApp" />
+  </wsdl:message>
+  <wsdl:message name="DecryptDataSetbyAppSoapOut">
+    <wsdl:part name="parameters" element="tns:DecryptDataSetbyAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="EncryptHttpGetIn">
+    <wsdl:part name="plainText" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptHttpGetIn">
+    <wsdl:part name="cipherText" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptbyAppHttpGetIn">
+    <wsdl:part name="plainText" type="s:string" />
+    <wsdl:part name="AppCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptbyAppHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptByAppHttpGetIn">
+    <wsdl:part name="cipherText" type="s:string" />
+    <wsdl:part name="Appcode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptByAppHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptHttpPostIn">
+    <wsdl:part name="plainText" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptHttpPostIn">
+    <wsdl:part name="cipherText" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptbyAppHttpPostIn">
+    <wsdl:part name="plainText" type="s:string" />
+    <wsdl:part name="AppCode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="EncryptbyAppHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptByAppHttpPostIn">
+    <wsdl:part name="cipherText" type="s:string" />
+    <wsdl:part name="Appcode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DecryptByAppHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="CodingSoap">
+    <wsdl:operation name="DecryptDataSet">
+      <wsdl:input message="tns:DecryptDataSetSoapIn" />
+      <wsdl:output message="tns:DecryptDataSetSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EncryptDataSet">
+      <wsdl:input message="tns:EncryptDataSetSoapIn" />
+      <wsdl:output message="tns:EncryptDataSetSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Encrypt">
+      <wsdl:input message="tns:EncryptSoapIn" />
+      <wsdl:output message="tns:EncryptSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <wsdl:input message="tns:DecryptSoapIn" />
+      <wsdl:output message="tns:DecryptSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EncryptbyApp">
+      <wsdl:input message="tns:EncryptbyAppSoapIn" />
+      <wsdl:output message="tns:EncryptbyAppSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecryptByApp">
+      <wsdl:input message="tns:DecryptByAppSoapIn" />
+      <wsdl:output message="tns:DecryptByAppSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EncryptDataSetbyApp">
+      <wsdl:input message="tns:EncryptDataSetbyAppSoapIn" />
+      <wsdl:output message="tns:EncryptDataSetbyAppSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecryptDataSetbyApp">
+      <wsdl:input message="tns:DecryptDataSetbyAppSoapIn" />
+      <wsdl:output message="tns:DecryptDataSetbyAppSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="CodingHttpGet">
+    <wsdl:operation name="Encrypt">
+      <wsdl:input message="tns:EncryptHttpGetIn" />
+      <wsdl:output message="tns:EncryptHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <wsdl:input message="tns:DecryptHttpGetIn" />
+      <wsdl:output message="tns:DecryptHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EncryptbyApp">
+      <wsdl:input message="tns:EncryptbyAppHttpGetIn" />
+      <wsdl:output message="tns:EncryptbyAppHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecryptByApp">
+      <wsdl:input message="tns:DecryptByAppHttpGetIn" />
+      <wsdl:output message="tns:DecryptByAppHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="CodingHttpPost">
+    <wsdl:operation name="Encrypt">
+      <wsdl:input message="tns:EncryptHttpPostIn" />
+      <wsdl:output message="tns:EncryptHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <wsdl:input message="tns:DecryptHttpPostIn" />
+      <wsdl:output message="tns:DecryptHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EncryptbyApp">
+      <wsdl:input message="tns:EncryptbyAppHttpPostIn" />
+      <wsdl:output message="tns:EncryptbyAppHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DecryptByApp">
+      <wsdl:input message="tns:DecryptByAppHttpPostIn" />
+      <wsdl:output message="tns:DecryptByAppHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CodingSoap" type="tns:CodingSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DecryptDataSet">
+      <soap:operation soapAction="http://tempuri.org/wsEncryption/Coding/DecryptDataSet" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptDataSet">
+      <soap:operation soapAction="http://tempuri.org/wsEncryption/Coding/EncryptDataSet" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Encrypt">
+      <soap:operation soapAction="http://tempuri.org/wsEncryption/Coding/Encrypt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <soap:operation soapAction="http://tempuri.org/wsEncryption/Coding/Decrypt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptbyApp">
+      <soap:operation soapAction="http://tempuri.org/wsEncryption/Coding/EncryptbyApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptByApp">
+      <soap:operation soapAction="http://tempuri.org/wsEncryption/Coding/DecryptByApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptDataSetbyApp">
+      <soap:operation soapAction="http://tempuri.org/wsEncryption/Coding/EncryptDataSetbyApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptDataSetbyApp">
+      <soap:operation soapAction="http://tempuri.org/wsEncryption/Coding/DecryptDataSetbyApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CodingHttpGet" type="tns:CodingHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="Encrypt">
+      <http:operation location="/Encrypt" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <http:operation location="/Decrypt" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptbyApp">
+      <http:operation location="/EncryptbyApp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptByApp">
+      <http:operation location="/DecryptByApp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CodingHttpPost" type="tns:CodingHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="Encrypt">
+      <http:operation location="/Encrypt" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <http:operation location="/Decrypt" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EncryptbyApp">
+      <http:operation location="/EncryptbyApp" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DecryptByApp">
+      <http:operation location="/DecryptByApp" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Coding">
+    <wsdl:port name="CodingSoap" binding="tns:CodingSoap">
+      <soap:address location="http://192.168.6.67/wsEncryptionTest/Coding.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CodingHttpGet" binding="tns:CodingHttpGet">
+      <http:address location="http://192.168.6.67/wsEncryptionTest/Coding.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CodingHttpPost" binding="tns:CodingHttpPost">
+      <http:address location="http://192.168.6.67/wsEncryptionTest/Coding.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

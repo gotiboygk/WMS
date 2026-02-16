@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <siteMapNode url="Default.aspx" title="Home" description="">    
+    <siteMapNode url="~/Admin/AccountStatus/Default.aspx#/../" title="WMS" >  
+      <siteMapNode url="~/Admin/AccountStatus/Default.aspx" title="AccountStatuss" description="This is the AccountStatuss page" />
+      <siteMapNode url="~/Admin/AlertType/Default.aspx" title="AlertType" description="This is the AlertType page" />
+      <siteMapNode url="~/Admin/Audit/Default.aspx" title="Audit" description="This is the Audit page" />
+      <siteMapNode url="~/Admin/BOM/Default.aspx" title="BOM" description="This is the BOM page" />
+      <siteMapNode url="~/Admin/Category/Default.aspx" title="Category" description="This is the Category page" />
+      <siteMapNode url="~/Admin/ClassOfGoods/Default.aspx" title="ClassOfGoods" description="This is the ClassOfGoods page" />
+      <siteMapNode url="~/Admin/Inventory/Default.aspx" title="Inventory" description="This is the Inventory page" />
+      <siteMapNode url="~/Admin/Locations/Default.aspx" title="Locations" description="This is the Locations page" />
+      <siteMapNode url="~/Admin/Modules/Default.aspx" title="Modules" description="This is the Modules page" />
+      <siteMapNode url="~/Admin/OrderHeader/Default.aspx" title="OrderHeader" description="This is the OrderHeader page" />
+      <siteMapNode url="~/Admin/OrderLine/Default.aspx" title="OrderLine" description="This is the OrderLine page" />
+      <siteMapNode url="~/Admin/OrderStatus/Default.aspx" title="OrderStatuss" description="This is the OrderStatuss page" />
+      <siteMapNode url="~/Admin/OrderType/Default.aspx" title="OrderType" description="This is the OrderType page" />
+      <siteMapNode url="~/Admin/Privileges/Default.aspx" title="Privileges" description="This is the Privileges page" />
+      <siteMapNode url="~/Admin/ProductSuppliment/Default.aspx" title="ProductSuppliment" description="This is the ProductSuppliment page" />
+      <siteMapNode url="~/Admin/ProductTransaction/Default.aspx" title="ProductTransaction" description="This is the ProductTransaction page" />
+      <siteMapNode url="~/Admin/ProductType/Default.aspx" title="ProductType" description="This is the ProductType page" />
+      <siteMapNode url="~/Admin/Roles/Default.aspx" title="Roles" description="This is the Roles page" />
+      <siteMapNode url="~/Admin/StockLevel/Default.aspx" title="StockLevel" description="This is the StockLevel page" />
+      <siteMapNode url="~/Admin/StockType/Default.aspx" title="StockType" description="This is the StockType page" />
+      <siteMapNode url="~/Admin/StorageType/Default.aspx" title="StorageType" description="This is the StorageType page" />
+      <siteMapNode url="~/Admin/TransactionType/Default.aspx" title="TransactionType" description="This is the TransactionType page" />
+      <siteMapNode url="~/Admin/UnitOfMeasure/Default.aspx" title="UnitOfMeasure" description="This is the UnitOfMeasure page" />
+      <siteMapNode url="~/Admin/Users/Default.aspx" title="Users" description="This is the Users page" />
+      <siteMapNode url="~/Admin/WarehouseSuppliment/Default.aspx" title="WarehouseSuppliment" description="This is the WarehouseSuppliment page" />
+      <siteMapNode url="~/Admin/WarehouseUser/Default.aspx" title="WarehouseUsers" description="This is the WarehouseUsers page" />
+    </siteMapNode>    
+    <siteMapNode url="~/Admin/AWB/Default.aspx#/../" title="Inventory" >  
+      <siteMapNode url="~/Admin/AWB/Default.aspx" title="AWB" description="This is the AWB page" />
+      <siteMapNode url="~/Admin/Courier/Default.aspx" title="Courier" description="This is the Courier page" />
+      <siteMapNode url="~/Admin/DNDetail/Default.aspx" title="DNDetails" description="This is the DNDetails page" />
+      <siteMapNode url="~/Admin/DNHeader/Default.aspx" title="DNHeader" description="This is the DNHeader page" />
+      <siteMapNode url="~/Admin/PODetail/Default.aspx" title="PODetails" description="This is the PODetails page" />
+      <siteMapNode url="~/Admin/POHeader/Default.aspx" title="POHeader" description="This is the POHeader page" />
+      <siteMapNode url="~/Admin/POLog/Default.aspx" title="POLog" description="This is the POLog page" />
+      <siteMapNode url="~/Admin/POStatus/Default.aspx" title="POStatuss" description="This is the POStatuss page" />
+      <siteMapNode url="~/Admin/ProdCombination/Default.aspx" title="ProdCombination" description="This is the ProdCombination page" />
+      <siteMapNode url="~/Admin/Product/Default.aspx" title="Product" description="This is the Product page" />
+      <siteMapNode url="~/Admin/SubProdInventory/Default.aspx" title="SubProdInventory" description="This is the SubProdInventory page" />
+      <siteMapNode url="~/Admin/Supplier/Default.aspx" title="Suppliers" description="This is the Suppliers page" />
+      <siteMapNode url="~/Admin/Transaction/Default.aspx" title="Transactions" description="This is the Transactions page" />
+      <siteMapNode url="~/Admin/ValidCountry/Default.aspx" title="ValidCountry" description="This is the ValidCountry page" />
+      <siteMapNode url="~/Admin/ValidTransType/Default.aspx" title="ValidTransTypes" description="This is the ValidTransTypes page" />
+      <siteMapNode url="~/Admin/ValidWareHouse/Default.aspx" title="ValidWareHouse" description="This is the ValidWareHouse page" />
+    </siteMapNode>
+  </siteMapNode>
+</siteMap>

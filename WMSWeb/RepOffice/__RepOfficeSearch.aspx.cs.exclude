@@ -1,0 +1,303 @@
+﻿//----------------------------------------------------------------------------------
+// <Introduction>
+//     This code was written by sudhakar (sudhakarreddy.padire@gmail.com). 
+//     Created: Tuesday September 28, 2009  
+//
+//     Changes to this file may cause incorrect behavior.
+//   
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//     
+//
+// </Introduction>
+//----------------------------------------------------------------------------------
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Transactions;
+using QI.BLL.WMS;
+using QI;
+using System.Text;
+using System.IO;
+
+namespace QI.UI.Admin
+{
+
+    public partial class RepOffice_RepOfficeSearch : AdminBasePage
+    {
+        private static int MAXROWS = int.MaxValue / 2;
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!Page.IsPostBack)
+            {
+                panelButtons.Visible = false;
+
+                fuAttachment1.Attributes.Add("onchange", "return validateFileUpload(this);");
+                fuAttachment1.Attributes.Add("onchange", "return validateFileUpload(this);");
+                btnUpdate.Attributes.Add("onclick", "return validateFileUploads(document.getElementById('" + fuAttachment1.ClientID + "'),document.getElementById('" + fuAttachment2.ClientID + "'));");
+
+            }
+        }
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            QI.WS.WMSWebService ws = new QI.WS.WMSWebService();
+            WarehouseSuppliment warehouse = WarehouseSuppliment.GetWarehouseSupplimentByID(this.CurrentWarehouseID);
+            DataSet dsResult = ws.wsRepOfficeOutgoingForm_info(ConfigurationManager.AppSettings["ISMPass"].ToString(), Convert.ToInt32(warehouse.WarehouseID), ConfigurationManager.AppSettings["wmsWsuser"].ToString(), txtIRID.Text);
+
+            if(dsResult.Tables.Count>0)
+                gvwOrderHeader.DataSource = dsResult;
+            gvwOrderHeader.DataBind();
+
+            panelButtons.Visible = gvwOrderHeader.Rows.Count > 0;
+        }
+
+        #region Grid events
+
+        protected void gvwOrderHeader_DataBound(object sender, EventArgs e)
+        {
+            this.GridView_DataBound(sender, e);
+        }
+
+        protected void gvwOrderHeader_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            this.GridView_RowCommand(sender, e);
+        }
+
+        protected void gvwOrderHeader_RowCreated(object sender, System.Web.UI.WebControls.GridViewRowEventArgs e)
+        {
+            this.GridView_RowCreated(sender, e);
+        }
+
+        #endregion
+
+        protected void btnUpdate_Click(object sender, EventArgs e)
+        {
+            bool isSelected = false;
+            bool isFailure = false;
+
+            DataSet ds = new DataSet();
+            DataTable dt = new DataTable();
+            dt.Columns.Add("ShipNo");
+
+            Hashtable ht = new Hashtable();
+
+            string IRID = "";
+
+            foreach (GridViewRow row in gvwOrderHeader.Rows)
+            {
+                if (((CheckBox)row.FindControl("chkCheck")).Checked && ((CheckBox)row.FindControl("chkCheck")).Enabled)
+                {
+                                      
+                    isSelected = true;
+
+                    if (string.IsNullOrEmpty(IRID))
+                    {
+                        IRID = ((Label)row.FindControl("lblIRID")).Text;
+                    }
+                    
+                    ProductSuppliment product = ProductSuppliment.GetProductSupplimentByCode(((Label)row.FindControl("lblProdCode")).Text);
+                    if (product != null)
+                    {
+                        int AvailQty = Inventory.GetCurrentAvailableProductStock(product.ProductSupplimentID, this.CurrentWarehouseID, false, true);
+
+                        if (AvailQty > 0)
+                        {
+                            DataRow dr = dt.NewRow();
+                            dr[0] = gvwOrderHeader.DataKeys[row.RowIndex].Values[0];
+                            ht.Add(gvwOrderHeader.DataKeys[row.RowIndex].Values[0].ToString(), row.RowIndex);
+                            dt.Rows.Add(dr);
+                        }
+                        else
+                        {
+                            row.ToolTip = "Insufficient Inventory : " + product.ProductName + " (" + product.ProductID + ")--> Available :" + AvailQty.ToString() + " , Required : 1" ;
+                            row.ForeColor = System.Drawing.Color.Red;
+                        }
+                    }
+                }
+            }
+
+            StringBuilder shiplist = new StringBuilder();
+            if (isSelected)
+            {
+                QI.WS.WMSWebService ws = new QI.WS.WMSWebService();
+                WarehouseSuppliment warehouse = WarehouseSuppliment.GetWarehouseSupplimentByID(this.CurrentWarehouseID);
+
+                ds.Tables.Add(dt);
+
+                DataSet dsResult = ws.wsRepOfficeOutgoingForm_Add(ConfigurationManager.AppSettings["ISMPass"].ToString(), Convert.ToInt32(warehouse.WarehouseID), ConfigurationManager.AppSettings["wmsWsuser"].ToString(), txtRecipientname.Text, IRID, txtLineInfo.Text, Convert.ToDateTime(txtOrderDate.Text), ds); //Globals.LoggedinUserName()
+                string ErrMsg = "";
+                int cnt = 0;
+                
+                string isSuccess = "";
+                if (dsResult.Tables.Count > 0)
+                {
+                    if (dsResult.Tables[0].Columns.Count == 3)
+                    {                        
+                       isSuccess = "Success";                            
+                    }
+                    if (dsResult.Tables[0].Columns.Count == 2)
+                    {
+                         isSuccess = "Failed";
+                    }
+
+                    if (isSuccess != "Failed")
+                    {
+                        WarehouseSuppliment.ListWarehouseSuppliment repwarehouse = new WarehouseSuppliment.ListWarehouseSuppliment();
+                        Inventory.ListInventory inventoryList = new Inventory.ListInventory();
+                        dt.Columns.Add("RSNO");
+
+                      
+                            if (ds.Tables[0].Rows.Count == dsResult.Tables[0].Rows.Count)
+                            {                            
+                                bool invalid = false;                               
+                                int ind=-1;
+                               
+
+                                foreach (DataRow rrow in ds.Tables[0].Rows)
+                                {
+                                    ind +=1;
+
+                                    GridViewRow gvwrow = gvwOrderHeader.Rows[Convert.ToInt32(ht[rrow[0]])];
+
+                                    if (shiplist.Length == 0)
+                                        shiplist.Append(((Label)gvwrow.FindControl("lblShipNo")).Text);
+                                    else
+                                        shiplist.Append("," + ((Label)gvwrow.FindControl("lblShipNo")).Text);
+
+                                    rrow[1] = dsResult.Tables[0].Rows[ind][1].ToString();
+
+                                    int warehouseid = Convert.ToInt32(gvwOrderHeader.DataKeys[gvwrow.RowIndex].Values[1]);
+
+                                    int iswarehouseexistlocally = -1;
+                                    foreach (WarehouseSuppliment wrhouse in repwarehouse)
+                                    {
+                                        if (wrhouse.WarehouseID.Value == warehouseid)
+                                            iswarehouseexistlocally = repwarehouse.IndexOf(wrhouse);
+                                    }
+
+                                    if (iswarehouseexistlocally == -1)
+                                    {
+                                        repwarehouse.AddRange(WarehouseSuppliment.GetWarehouseSupplimentsWarehouseID(warehouseid));
+                                        iswarehouseexistlocally = repwarehouse.Count - 1;
+                                    }
+
+                                    ProductSuppliment product = ProductSuppliment.GetProductSupplimentByCode(((Label)gvwrow.FindControl("lblProdCode")).Text);
+                                    if (product != null)
+                                    {
+                                        string countryCode = null;
+                                        if (((Label)gvwrow.FindControl("lblTCOName")).Text != "")
+                                        {
+                                            countryCode = QI.BLL.Inventory.ValidCountry.GetCountryCode(((Label)gvwrow.FindControl("lblTCOName")).Text);
+                                        }
+
+                                        string EarnTcextCanNo = ((Label)gvwrow.FindControl("lblTcext")).Text;  // ((Label)gvwrow.FindControl("lblEarntype")).Text + "#" + ((Label)gvwrow.FindControl("lblTcext")).Text + "#" + ((Label)gvwrow.FindControl("lblCanNo")).Text;
+
+                                        OrderLine.InsertQNDBSO2WMS(((Label)gvwrow.FindControl("lblOrderNo")).Text, Convert.ToDateTime(txtOrderDate.Text), Convert.ToInt64(User.Identity.Name), product.ProductSupplimentID, null, 1, Convert.ToInt32(((Label)gvwrow.FindControl("lblItemNo")).Text), product.StorageUOM, OrderlineStatus.Pending.ToString(), Convert.ToDecimal(((Label)gvwrow.FindControl("lblShipNo")).Text), this.CurrentWarehouseID, Convert.ToInt16(((Label)gvwrow.FindControl("lblYear")).Text), Convert.ToInt16(((Label)gvwrow.FindControl("lblWeek")).Text), Convert.ToInt32(SubOrderType.RepOfficeOutgoing), countryCode, IRID, txtLineInfo.Text, rrow[1].ToString(), Convert.ToByte(OrderStatus.Pending), repwarehouse[iswarehouseexistlocally].WarehouseSupplID.ToString(), txtRecipientname.Text, EarnTcextCanNo);
+
+                                    }
+
+                                    gvwrow.ToolTip = "Outgoing slip created successfully.";
+                                    gvwrow.ForeColor = System.Drawing.Color.Green;
+                                    gvwrow.Visible = false;
+                                    ((CheckBox)gvwrow.FindControl("chkCheck")).Enabled = false;
+
+                                }
+
+                                if (shiplist.Length > 0)
+                                {
+                                    string script = String.Format(@"parent.GetParentModelPopup1('Putaway details','<iframe src=\'RepOffice/OutgoingSlip.aspx?vikatakavi=" + shiplist.ToString() + @"\' width=\'100%\' height=\'500px\' title=\'Putaway Details\' ></iframe>');");
+                                    ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "scrip_outgoinglist", script, true);
+                                }
+                            
+                        }
+                    }
+
+                    if (isSuccess != "Success")
+                    {
+                        foreach (DataRow row in dsResult.Tables[0].Rows)
+                        {
+                            GridViewRow gvwrow = gvwOrderHeader.Rows[Convert.ToInt32(ht[row[0]])];
+                            gvwrow.ToolTip = wsError(row[1].ToString());
+                            gvwrow.ForeColor = System.Drawing.Color.Red;
+                        }
+                    }
+
+                    if (isSuccess != "Success")
+                    {
+                        if (isSuccess == "Failed")
+                            PopupMsg("Outgoing slip(s) not cerated, please check the error details.");
+                        else
+                            PopupMsg("Outgoing slip(s) not cerated, please check the error details.");
+                    }
+                }
+                else
+                {
+                    PopupMsg("Empty dataset returned by webservice.");
+                }
+            }
+            else
+            {
+               
+                PopupMsg("Please select items to create outgoing slip");
+            }
+
+            
+        }
+
+
+        private string wsError(string errcode)
+        {
+            string res = "Successful";
+
+            if (errcode == "100")
+                res = "Invalid Password";
+            else if (errcode == "101")
+                res = "Invalid warehouse";
+            else if (errcode == "102")
+                 res = "Invalid UserID";
+            else if (errcode == "103")
+                res = "No record found";
+            else if (errcode == "104")
+                res = "Invalid TCType";
+            else if (errcode == "105")
+                res = "Not Enough Stock";
+            else if (errcode == "106")
+                res = "Remark cannot empty";
+            else if (errcode == "110")
+                res = "Webservice Error";
+             else if (errcode == "111")
+                res = "Successful";
+
+            return res;
+
+        }
+        protected void gvwOrderHeader_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                if (DataBinder.Eval(e.Row.DataItem, "warehouseid") != null)
+                {
+                    WarehouseSuppliment.ListWarehouseSuppliment warehouses = WarehouseSuppliment.GetWarehouseSupplimentsWarehouseID(Convert.ToInt32(DataBinder.Eval(e.Row.DataItem, "warehouseid")));
+                    if (warehouses.Count > 0)
+                    {
+                        ((Label)e.Row.FindControl("lblWarehouseName")).Text = warehouses[0].WarehouseName;
+                    }
+                }
+            }
+        }
+
+
+
+      
+
+}
+}

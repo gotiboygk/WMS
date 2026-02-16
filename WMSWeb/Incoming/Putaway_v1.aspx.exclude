@@ -1,0 +1,277 @@
+<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="Putaway_v1.aspx.cs" Inherits="QI.UI.Admin.Admin_Incoming_Putway_v1" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">
+<div class="Section">Complete QC check</div><p></p>
+<asp:GridView ID="gvwOrderLine" runat="server" DataKeyNames="OrderLineID" 
+          AutoGenerateColumns="False" DataSourceID="objOrderLine" 
+          BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view" 
+          OnRowCreated="gvwOrderLine_RowCreated" 
+          OnRowCommand="gvwOrderLine_RowCommand"
+          OnDataBound="gvwOrderLine_DataBound" onrowdatabound="gvwOrderLine_RowDataBound">
+          <Columns>
+             <asp:TemplateField >
+               <HeaderTemplate>
+                  <input id="chkAll"  onclick="CheckAll(this);" type="checkbox" />
+               </HeaderTemplate>
+               <ItemStyle HorizontalAlign="Center" />
+                <ItemTemplate>
+                    <asp:CheckBox  onclick="CheckChanged();" ID="chkCheck" runat="server" />                    
+                </ItemTemplate>
+             </asp:TemplateField>  
+ <asp:TemplateField  HeaderText="PO No." ><ItemTemplate>
+                    <%#Eval("OrderHeaderByOrderHeaderID.OrderNo")%>
+</ItemTemplate>
+</asp:TemplateField> 
+<asp:TemplateField  HeaderText="Receive Date" >
+ <ItemTemplate>
+    <%#Eval("OrderHeaderByOrderHeaderID.OrderDate","{0:d}")%>                
+</ItemTemplate>
+</asp:TemplateField> 
+ <asp:TemplateField  HeaderText="Doc No" >
+ <ItemTemplate>
+      <%#Eval("OrderHeaderByOrderHeaderID.DocumentReference")%>                
+</ItemTemplate>
+</asp:TemplateField>
+ <asp:TemplateField  HeaderText="Extn Ref No" >
+ <ItemTemplate>
+      <%#Eval("OrderHeaderByOrderHeaderID.ExternalReference")%>                
+</ItemTemplate>
+</asp:TemplateField> 
+ <asp:TemplateField  HeaderText="AWB No" >
+ <ItemTemplate>
+      <%#Eval("OrderHeaderByOrderHeaderID.ForwardOrderRef")%>                
+</ItemTemplate>
+</asp:TemplateField> 
+<asp:TemplateField  HeaderText="Product" SortExpression="ProductSupplimentID"><ItemTemplate>
+     <a class="PopInventory" href="javascript:parent.GetInventoryPopup('<%# Eval("ProductSupplimentID") %>');" >
+       <%#Eval("ProductSupplimentByProductSupplimentID.DefaultLookUpText")%>
+     </a> 
+     
+                    <asp:HiddenField ID="hdnSpaceRequired" Value='<%# Eval("ProductSupplimentBySubProductSupplimentID.StorageSpace") %>' runat="server" />
+                    <asp:HiddenField ID="hdnProductID" Value='<%# Eval("SubProductSupplimentID") %>' runat="server" />
+                    <asp:HiddenField ID="hdnPutaway" Value='<%# Eval("PutAwayQuantity") %>' runat="server" />                                      
+                    <asp:HiddenField ID="hdnUOM" Value='<%# Eval("SUOM") %>' runat="server" />
+                    <asp:HiddenField ID="hdnSOtype" Value='<%# Eval("OrderHeaderByOrderHeaderID.SubOrderType") %>' runat="server" />
+                    <asp:HiddenField ID="hdnBatchNo" Value='<%# Eval("BatchNo") %>' runat="server" />
+                    
+                    
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Qty" SortExpression="Quantity" ><ItemTemplate>
+                    <asp:Label ID="lblQuantity" Text='<%# Eval("Quantity") %>' runat="server" ></asp:Label>
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Sub Product" SortExpression="SubProductSupplimentID"><ItemTemplate>
+    <a class="PopInventory" href="javascript:parent.GetInventoryPopup('<%# Eval("SubProductSupplimentID") %>');" >
+       <%#Eval("ProductSupplimentBySubProductSupplimentID.DefaultLookUpText")%>
+   </a>  
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Sub prod Qty / Putaway Qty" SortExpression="Quantity" >
+<ItemStyle HorizontalAlign="center" />
+<ItemTemplate>
+                    <asp:Label ID="lblSubQuantity" Text='<%# Eval("SubQuantity") %>' runat="server" ></asp:Label> / <%# Eval("PutAwayQuantity") %>
+                
+</ItemTemplate>
+</asp:TemplateField>
+
+<asp:TemplateField  HeaderText="Status" SortExpression="Status" >
+<ItemTemplate>
+   <asp:Label ID="lblStatus" Text='<%# Eval("Status") %>' runat="server" ></asp:Label>
+ </ItemTemplate>
+ </asp:TemplateField>
+<asp:TemplateField  HeaderText="Putaway Qty"  >
+<ItemTemplate>
+<asp:TextBox id="txtQuantity" ReadOnly="false"  onblur='<%# String.Format(@"CheckSpace(""ctl{0:00}"");", Convert.ToInt32(Container.DataItemIndex+2)) %>'  Columns="6" Rows="1" TextMode="SingleLine" MaxLength="10" CssClass="xTextBox" runat="server"/> 
+<asp:RegularExpressionValidator ID="revQuantity" EnableClientScript="true" SetFocusOnError="true"
+ ValidationExpression=".{1,10}$" ControlToValidate="txtQuantity" Display="None" 
+ ErrorMessage=" Field is greater than 10 characters" runat="server" /> 
+ <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevQuantity" TargetControlID="revQuantity" 
+ HighlightCssClass="xError" />
+  <asp:CompareValidator ID="cvQuantity" EnableClientScript="true" 
+ SetFocusOnError="true" Display="None" ControlToValidate="txtQuantity" Operator="DataTypeCheck" 
+ Type="Integer" ErrorMessage=" Please enter a valid Integer datatype" runat="server" />
+  <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvQuantity" TargetControlID="cvQuantity" 
+  HighlightCssClass="xError" /> 
+  <asp:CompareValidator ID="cvQty" EnableClientScript="true" 
+  SetFocusOnError="true" Display="None" ControlToValidate="txtQuantity" Operator="LessThanEqual" 
+  Type="Integer" ErrorMessage='<%# String.Format("You can not putaway more than {0} Items",Convert.ToInt32(Eval("SubQuantity")) - Convert.ToInt32(Eval("PutAwayQuantity"))) %>' runat="server" valuetocompare='<%# String.Format("{0}",Convert.ToInt32(Eval("SubQuantity")) - Convert.ToInt32(Eval("PutAwayQuantity"))) %>' />
+   <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvQty" TargetControlID="cvQty" HighlightCssClass="xError" />
+   
+   <asp:CompareValidator ID="cvAboveZero" EnableClientScript="true" 
+  SetFocusOnError="true" Display="None" ControlToValidate="txtQuantity" Operator="GreaterThanEqual" 
+  Type="Integer" ErrorMessage="You can not putaway less than or Zero items" runat="server" valuetocompare="1" />
+   <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvAboveZero" TargetControlID="cvAboveZero" HighlightCssClass="xError" />
+    
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField HeaderText="UOM">
+ <ItemTemplate>
+     <asp:DropDownList ID="ddlUOM" runat="server"  CssClass="xTextBox"
+      DataTextField="UOM"
+                      DataValueField="UOMID">  
+          
+     </asp:DropDownList>
+ </ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField HeaderText="Location (UsedSpace/ActualSpace)">
+ <ItemTemplate>
+    <asp:DropDownList ID = "ddlLocation" onchange='<%# String.Format(@"CheckSpace(""ctl{0:00}"");", Convert.ToInt32(Container.DataItemIndex+2)) %>'
+                      DataSourceID="objLocationList"
+                      DataTextField="DefaultLookUpTextWithSpace"
+                      DataValueField="LocationIDWithAvailSpace"
+                      AutoPostBack="False"
+                      EnableViewState="true"
+                      runat="server"
+                      CssClass="xTextBox"
+                      AppendDataBoundItems="true" >
+                      <asp:ListItem Value="">Auto Location</asp:ListItem>
+    </asp:DropDownList> <ajaxToolkit:ListSearchExtender ID="lseLocationLocationIDList" runat="server" 
+     TargetControlID="ddlLocation" />
+ </ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField HeaderText="Stock Type">
+ <ItemTemplate>
+     <asp:UpdatePanel ID="updPanel" RenderMode="Inline" runat="server" UpdateMode="Conditional">
+      <ContentTemplate>
+        <asp:DropDownList runat="server" ID="ddlStockType" 
+                      DataSourceID="objStockTypeList"
+                      DataTextField="DefaultLookUpText"
+                      DataValueField="StockTypeId"
+                      AutoPostBack="True"
+                      EnableViewState="true"
+                      CssClass="xTextBox"
+        OnSelectedIndexChanged="ddlStockType_SelectedIndexChanged">
+        </asp:DropDownList>
+        &nbsp;
+        <asp:DropDownList ID="ddlSubStockType" Visible="false"
+                      DataTextField="DefaultLookUpText"
+                      DataValueField="StockTypeId"
+                      EnableViewState="true"
+                      runat="server"
+                      CssClass="xTextBox">
+        </asp:DropDownList>
+      </ContentTemplate>
+     </asp:UpdatePanel>
+ </ItemTemplate>
+</asp:TemplateField>
+</Columns>
+<EmptyDataTemplate>
+<strong>No Goods to show.</strong>
+</EmptyDataTemplate>
+</asp:GridView> <asp:ObjectDataSource ID="objLocationList" runat="server" 
+    SelectMethod="GetLocationsStatusWithSpace"
+    TypeName="QI.BLL.WMS.Location">
+    <SelectParameters>
+      <asp:Parameter Name="status" Type="String" DefaultValue="Active"  />
+      <asp:SessionParameter SessionField="WarehouseID" Name="warehouseSupplID" Type="Int64" />
+    </SelectParameters>
+    </asp:ObjectDataSource> <br /><div id="divNonprint"><asp:Button ID="btnPutaway"  ToolTip="Putway"  Text="Put Away" CssClass="xTextBox" runat="server" onclick="btnPutaway_Click" />&nbsp; <asp:Button ID="btnPrint" OnClientClick="javascript:parent.GetParentModelPopup1('Print LMID','<iframe src=\'Incoming/PrintLMID.aspx\' width=\'900px\' height=\'500px\' title=\'Print LMIDs\' ></iframe>'); return false;"  ToolTip="Print LMIDs"  Text="Print LMIDs" CssClass="xTextBox" runat="server"/>&nbsp; </div>
+    <asp:ObjectDataSource ID="objStockTypeList" runat="server" 
+    SelectMethod="GetStockTypes"
+    TypeName="QI.BLL.WMS.StockType"></asp:ObjectDataSource> <asp:ObjectDataSource ID="objOrderLine" runat="server" 
+        SelectMethod="GetOrderLines"
+        SelectCountMethod="GetOrderLinesCount"  
+        TypeName="QI.BLL.WMS.OrderLine" >
+       <SelectParameters>
+         <asp:QueryStringParameter Name="orderHeaderID" QueryStringField="vikatakavi" Type="Int64" />
+         <asp:Parameter Name="status" Type="String" DefaultValue="QCCompleted" />
+         <asp:SessionParameter SessionField="WarehouseID" Name="warehouseSupplimentID" Type="Int64" />          
+     </SelectParameters>   
+    </asp:ObjectDataSource>
+<script language="javascript" type="text/javascript">
+
+function CheckAll( checkAllBox )                     
+ {                             
+ //var frm = document.forms['aspnetForm'];         
+ var ChkState=checkAllBox.checked;
+
+ for(i=0;i< theForm.length;i++)                               
+ {                                                                
+        e=theForm.elements[i];                                 
+       if(e.type=='checkbox' && e.name.indexOf('chkCheck') != -1)
+           e.checked= ChkState ;     
+                           
+  }
+                                                             
+ }  
+ 
+ function CheckChanged()                                
+{                                                                
+// var frm = document.forms['aspnetForm'];                             
+  var boolAllChecked;                                         
+  boolAllChecked=true;
+                                   
+  for(i=0;i< theForm.length;i++)                               
+  {                                                               
+   e=theForm.elements[i];                                        
+  if ( e.type=='checkbox' && e.name.indexOf('chkCheck') != -1 )
+     if(e.checked== false)                               
+      {                                                            
+        boolAllChecked=false;                              
+        break;                                                  
+    }                                                            
+ }                                                                 
+
+     if( boolAllChecked==false) 
+      {     
+        document.getElementById("chkAll").checked= false ;                                       
+      }
+     else 
+      {                                                       
+        document.getElementById("chkAll").checked= true; 
+        
+      }                                                      
+ }
+ 
+ function printme()
+ {
+   document.getElementById("divNonprint").style.display="none";
+   window.print();
+   document.getElementById("divNonprint").style.display="inline";
+   return false;
+ }
+ function CheckSpace(src)
+ {
+ }
+ 
+ function CheckSpace1(src)
+ {
+    var gcntrl = "ctl00_MainContent_gvwOrderLine_" + src + "_";
+     
+    var qty =0;
+    var lspace=0;
+    var pspace =0;
+    
+    if(document.getElementById(gcntrl+"txtQuantity").value != "")
+      qty = document.getElementById(gcntrl+"txtQuantity").value;
+      
+    if(document.getElementById(gcntrl+"hdnSpaceRequired").value != "")
+      pspace = document.getElementById(gcntrl+"hdnSpaceRequired").value;
+      
+   if(document.getElementById(gcntrl+"ddlLocation").value != "")
+   {
+      lspace = document.getElementById(gcntrl+"ddlLocation").value;
+      
+      lspaceArr = lspace.split("$");
+      if(lspaceArr.length ==2)
+      {
+        if( parseFloat(qty) * parseFloat(pspace) > parseFloat(lspaceArr[1]))
+        {
+          //document.getElementById(gcntrl+"ddlLocation").value ="";
+          alert("You have insufficient space at selected location.");
+        }
+      }
+   }
+   else
+   {
+     document.getElementById(gcntrl+"ddlLocation").value ="";
+   }
+    
+ }
+ </script>
+ <asp:GridView ID="GridView1" runat="server">
+    </asp:GridView>
+</asp:Content>

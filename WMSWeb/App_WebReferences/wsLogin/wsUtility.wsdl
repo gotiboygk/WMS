@@ -1,0 +1,1223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.quest.net/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://www.quest.net/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.quest.net/">
+      <s:element name="ws2FACheckRequire2FA">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws2FACheckRequire2FAResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ws2FACheckRequire2FAResult" type="tns:TwoFactorCheckType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="TwoFactorCheckType">
+        <s:restriction base="s:string">
+          <s:enumeration value="None" />
+          <s:enumeration value="Hard" />
+          <s:enumeration value="Soft" />
+          <s:enumeration value="SMS" />
+          <s:enumeration value="WebServiceError" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ws2FACheckRequire2FAForStaff">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws2FACheckRequire2FAForStaffResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ws2FACheckRequire2FAForStaffResult" type="tns:TwoFactorCheckType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws2FAValidateTokenCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TokenCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TwoFactorType" type="tns:TwoFactorCheckType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws2FAValidateTokenCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ws2FAValidateTokenCodeResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws2FAValidateTokenCodeForStaff">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TokenCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TwoFactorType" type="tns:TwoFactorCheckType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws2FAValidateTokenCodeForStaffResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ws2FAValidateTokenCodeForStaffResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws2FAValidateTokenStaff">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TokenCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TwoFactorType" type="tns:TwoFactorCheckType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws2FAValidateTokenStaffResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ws2FAValidateTokenStaffResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsInsertAuditLogins">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IPAddress1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IPAddress2" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Status" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="recordURL" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StaffLoginFlag" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="StaffID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BrowserType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="LoginSuccess" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsInsertAuditLoginsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsInsertAuditLoginsResult" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsUpdateAuditLoginEndTime">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AuditID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="URL" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsUpdateAuditLoginEndTimeResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="wsGetStaffAttribute">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AttributeCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetStaffAttributeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetStaffAttributeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetStaffAttributeForASP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AttributeCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetStaffAttributeForASPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetStaffAttributeForASPResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetUniqueIDForClient">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="AttributeCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetUniqueIDForClientResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetUniqueIDForClientResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetUniqueIDForStaff">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="AttributeCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetUniqueIDForStaffResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetUniqueIDForStaffResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsActivate2FAToken">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CredentialID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TokenType" type="tns:TwoFactorCheckType" />
+            <s:element minOccurs="1" maxOccurs="1" name="DefaultEnableFlag" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RefNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remarks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StaffID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsActivate2FATokenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsActivate2FATokenResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsDeactivate2FAToken">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RefNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remarks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StaffID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsDeactivate2FATokenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsDeactivate2FATokenResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsActivate2FATokenForIR">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CredentialID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TokenType" type="tns:TwoFactorCheckType" />
+            <s:element minOccurs="1" maxOccurs="1" name="DefaultEnableFlag" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RefNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remarks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StaffID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsActivate2FATokenForIRResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsActivate2FATokenForIRResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsDeactivate2FATokenForIR">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RefNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remarks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StaffID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsDeactivate2FATokenForIRResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsDeactivate2FATokenForIRResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsInsertAuditWebService">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WSName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FuncName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="InputParameter" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartTime" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndTime" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="Status" type="tns:WebServiceResultType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="WebServiceResultType">
+        <s:restriction base="s:string">
+          <s:enumeration value="NoError" />
+          <s:enumeration value="UnhandledException" />
+          <s:enumeration value="Timeout" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="wsInsertAuditWebServiceResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="wsGetCountryCodeFromIP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetCountryCodeFromIPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetCountryCodeFromIPResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsAddTCOAttribute">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="prmTCO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmAttributeCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmNumericValue" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmTextValue" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmRemarks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmCreatedBy" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsAddTCOAttributeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsAddTCOAttributeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsInsertSecurityAttemptLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Type" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserInput" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="SuccessFlag" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsInsertSecurityAttemptLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsInsertSecurityAttemptLogResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetDefaultLanguage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetDefaultLanguageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetDefaultLanguageResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetAllTCOAttribute">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetAllTCOAttributeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetAllTCOAttributeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsConvertIPAddressToDecimalIP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsConvertIPAddressToDecimalIPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsConvertIPAddressToDecimalIPResult" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsCheckCredentialID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CredentialID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsCheckCredentialIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsCheckCredentialIDResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WSGetAllPInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="apptype" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="status" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WSGetAllPInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WSGetAllPInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WSUpdateAllPInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="apptype" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="status" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipaddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ipaddress2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="remarks" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WSUpdateAllPInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WSUpdateAllPInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetCRFMD5">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetCRFMD5Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetCRFMD5Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ws2FACheckRequire2FASoapIn">
+    <wsdl:part name="parameters" element="tns:ws2FACheckRequire2FA" />
+  </wsdl:message>
+  <wsdl:message name="ws2FACheckRequire2FASoapOut">
+    <wsdl:part name="parameters" element="tns:ws2FACheckRequire2FAResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws2FACheckRequire2FAForStaffSoapIn">
+    <wsdl:part name="parameters" element="tns:ws2FACheckRequire2FAForStaff" />
+  </wsdl:message>
+  <wsdl:message name="ws2FACheckRequire2FAForStaffSoapOut">
+    <wsdl:part name="parameters" element="tns:ws2FACheckRequire2FAForStaffResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws2FAValidateTokenCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:ws2FAValidateTokenCode" />
+  </wsdl:message>
+  <wsdl:message name="ws2FAValidateTokenCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:ws2FAValidateTokenCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws2FAValidateTokenCodeForStaffSoapIn">
+    <wsdl:part name="parameters" element="tns:ws2FAValidateTokenCodeForStaff" />
+  </wsdl:message>
+  <wsdl:message name="ws2FAValidateTokenCodeForStaffSoapOut">
+    <wsdl:part name="parameters" element="tns:ws2FAValidateTokenCodeForStaffResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws2FAValidateTokenStaffSoapIn">
+    <wsdl:part name="parameters" element="tns:ws2FAValidateTokenStaff" />
+  </wsdl:message>
+  <wsdl:message name="ws2FAValidateTokenStaffSoapOut">
+    <wsdl:part name="parameters" element="tns:ws2FAValidateTokenStaffResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsInsertAuditLoginsSoapIn">
+    <wsdl:part name="parameters" element="tns:wsInsertAuditLogins" />
+  </wsdl:message>
+  <wsdl:message name="wsInsertAuditLoginsSoapOut">
+    <wsdl:part name="parameters" element="tns:wsInsertAuditLoginsResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsUpdateAuditLoginEndTimeSoapIn">
+    <wsdl:part name="parameters" element="tns:wsUpdateAuditLoginEndTime" />
+  </wsdl:message>
+  <wsdl:message name="wsUpdateAuditLoginEndTimeSoapOut">
+    <wsdl:part name="parameters" element="tns:wsUpdateAuditLoginEndTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetStaffAttributeSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetStaffAttribute" />
+  </wsdl:message>
+  <wsdl:message name="wsGetStaffAttributeSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetStaffAttributeResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetStaffAttributeForASPSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetStaffAttributeForASP" />
+  </wsdl:message>
+  <wsdl:message name="wsGetStaffAttributeForASPSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetStaffAttributeForASPResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetUniqueIDForClientSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetUniqueIDForClient" />
+  </wsdl:message>
+  <wsdl:message name="wsGetUniqueIDForClientSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetUniqueIDForClientResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetUniqueIDForStaffSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetUniqueIDForStaff" />
+  </wsdl:message>
+  <wsdl:message name="wsGetUniqueIDForStaffSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetUniqueIDForStaffResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsActivate2FATokenSoapIn">
+    <wsdl:part name="parameters" element="tns:wsActivate2FAToken" />
+  </wsdl:message>
+  <wsdl:message name="wsActivate2FATokenSoapOut">
+    <wsdl:part name="parameters" element="tns:wsActivate2FATokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsDeactivate2FATokenSoapIn">
+    <wsdl:part name="parameters" element="tns:wsDeactivate2FAToken" />
+  </wsdl:message>
+  <wsdl:message name="wsDeactivate2FATokenSoapOut">
+    <wsdl:part name="parameters" element="tns:wsDeactivate2FATokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsActivate2FATokenForIRSoapIn">
+    <wsdl:part name="parameters" element="tns:wsActivate2FATokenForIR" />
+  </wsdl:message>
+  <wsdl:message name="wsActivate2FATokenForIRSoapOut">
+    <wsdl:part name="parameters" element="tns:wsActivate2FATokenForIRResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsDeactivate2FATokenForIRSoapIn">
+    <wsdl:part name="parameters" element="tns:wsDeactivate2FATokenForIR" />
+  </wsdl:message>
+  <wsdl:message name="wsDeactivate2FATokenForIRSoapOut">
+    <wsdl:part name="parameters" element="tns:wsDeactivate2FATokenForIRResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsInsertAuditWebServiceSoapIn">
+    <wsdl:part name="parameters" element="tns:wsInsertAuditWebService" />
+  </wsdl:message>
+  <wsdl:message name="wsInsertAuditWebServiceSoapOut">
+    <wsdl:part name="parameters" element="tns:wsInsertAuditWebServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCountryCodeFromIPSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetCountryCodeFromIP" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCountryCodeFromIPSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetCountryCodeFromIPResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsAddTCOAttributeSoapIn">
+    <wsdl:part name="parameters" element="tns:wsAddTCOAttribute" />
+  </wsdl:message>
+  <wsdl:message name="wsAddTCOAttributeSoapOut">
+    <wsdl:part name="parameters" element="tns:wsAddTCOAttributeResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsInsertSecurityAttemptLogSoapIn">
+    <wsdl:part name="parameters" element="tns:wsInsertSecurityAttemptLog" />
+  </wsdl:message>
+  <wsdl:message name="wsInsertSecurityAttemptLogSoapOut">
+    <wsdl:part name="parameters" element="tns:wsInsertSecurityAttemptLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetDefaultLanguageSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetDefaultLanguage" />
+  </wsdl:message>
+  <wsdl:message name="wsGetDefaultLanguageSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetDefaultLanguageResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetAllTCOAttributeSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetAllTCOAttribute" />
+  </wsdl:message>
+  <wsdl:message name="wsGetAllTCOAttributeSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetAllTCOAttributeResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsConvertIPAddressToDecimalIPSoapIn">
+    <wsdl:part name="parameters" element="tns:wsConvertIPAddressToDecimalIP" />
+  </wsdl:message>
+  <wsdl:message name="wsConvertIPAddressToDecimalIPSoapOut">
+    <wsdl:part name="parameters" element="tns:wsConvertIPAddressToDecimalIPResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsCheckCredentialIDSoapIn">
+    <wsdl:part name="parameters" element="tns:wsCheckCredentialID" />
+  </wsdl:message>
+  <wsdl:message name="wsCheckCredentialIDSoapOut">
+    <wsdl:part name="parameters" element="tns:wsCheckCredentialIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="WSGetAllPInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:WSGetAllPInfo" />
+  </wsdl:message>
+  <wsdl:message name="WSGetAllPInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:WSGetAllPInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="WSUpdateAllPInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:WSUpdateAllPInfo" />
+  </wsdl:message>
+  <wsdl:message name="WSUpdateAllPInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:WSUpdateAllPInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCRFMD5SoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetCRFMD5" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCRFMD5SoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetCRFMD5Response" />
+  </wsdl:message>
+  <wsdl:portType name="wsUtilitySoap">
+    <wsdl:operation name="ws2FACheckRequire2FA">
+      <wsdl:input message="tns:ws2FACheckRequire2FASoapIn" />
+      <wsdl:output message="tns:ws2FACheckRequire2FASoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws2FACheckRequire2FAForStaff">
+      <wsdl:input message="tns:ws2FACheckRequire2FAForStaffSoapIn" />
+      <wsdl:output message="tns:ws2FACheckRequire2FAForStaffSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenCode">
+      <wsdl:input message="tns:ws2FAValidateTokenCodeSoapIn" />
+      <wsdl:output message="tns:ws2FAValidateTokenCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenCodeForStaff">
+      <wsdl:input message="tns:ws2FAValidateTokenCodeForStaffSoapIn" />
+      <wsdl:output message="tns:ws2FAValidateTokenCodeForStaffSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenStaff">
+      <wsdl:input message="tns:ws2FAValidateTokenStaffSoapIn" />
+      <wsdl:output message="tns:ws2FAValidateTokenStaffSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertAuditLogins">
+      <wsdl:input message="tns:wsInsertAuditLoginsSoapIn" />
+      <wsdl:output message="tns:wsInsertAuditLoginsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsUpdateAuditLoginEndTime">
+      <wsdl:input message="tns:wsUpdateAuditLoginEndTimeSoapIn" />
+      <wsdl:output message="tns:wsUpdateAuditLoginEndTimeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetStaffAttribute">
+      <wsdl:input message="tns:wsGetStaffAttributeSoapIn" />
+      <wsdl:output message="tns:wsGetStaffAttributeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetStaffAttributeForASP">
+      <wsdl:input message="tns:wsGetStaffAttributeForASPSoapIn" />
+      <wsdl:output message="tns:wsGetStaffAttributeForASPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetUniqueIDForClient">
+      <wsdl:input message="tns:wsGetUniqueIDForClientSoapIn" />
+      <wsdl:output message="tns:wsGetUniqueIDForClientSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetUniqueIDForStaff">
+      <wsdl:input message="tns:wsGetUniqueIDForStaffSoapIn" />
+      <wsdl:output message="tns:wsGetUniqueIDForStaffSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsActivate2FAToken">
+      <wsdl:input message="tns:wsActivate2FATokenSoapIn" />
+      <wsdl:output message="tns:wsActivate2FATokenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsDeactivate2FAToken">
+      <wsdl:input message="tns:wsDeactivate2FATokenSoapIn" />
+      <wsdl:output message="tns:wsDeactivate2FATokenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsActivate2FATokenForIR">
+      <wsdl:input message="tns:wsActivate2FATokenForIRSoapIn" />
+      <wsdl:output message="tns:wsActivate2FATokenForIRSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsDeactivate2FATokenForIR">
+      <wsdl:input message="tns:wsDeactivate2FATokenForIRSoapIn" />
+      <wsdl:output message="tns:wsDeactivate2FATokenForIRSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertAuditWebService">
+      <wsdl:input message="tns:wsInsertAuditWebServiceSoapIn" />
+      <wsdl:output message="tns:wsInsertAuditWebServiceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCountryCodeFromIP">
+      <wsdl:input message="tns:wsGetCountryCodeFromIPSoapIn" />
+      <wsdl:output message="tns:wsGetCountryCodeFromIPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsAddTCOAttribute">
+      <wsdl:input message="tns:wsAddTCOAttributeSoapIn" />
+      <wsdl:output message="tns:wsAddTCOAttributeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertSecurityAttemptLog">
+      <wsdl:input message="tns:wsInsertSecurityAttemptLogSoapIn" />
+      <wsdl:output message="tns:wsInsertSecurityAttemptLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetDefaultLanguage">
+      <wsdl:input message="tns:wsGetDefaultLanguageSoapIn" />
+      <wsdl:output message="tns:wsGetDefaultLanguageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetAllTCOAttribute">
+      <wsdl:input message="tns:wsGetAllTCOAttributeSoapIn" />
+      <wsdl:output message="tns:wsGetAllTCOAttributeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsConvertIPAddressToDecimalIP">
+      <wsdl:input message="tns:wsConvertIPAddressToDecimalIPSoapIn" />
+      <wsdl:output message="tns:wsConvertIPAddressToDecimalIPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsCheckCredentialID">
+      <wsdl:input message="tns:wsCheckCredentialIDSoapIn" />
+      <wsdl:output message="tns:wsCheckCredentialIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WSGetAllPInfo">
+      <wsdl:input message="tns:WSGetAllPInfoSoapIn" />
+      <wsdl:output message="tns:WSGetAllPInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WSUpdateAllPInfo">
+      <wsdl:input message="tns:WSUpdateAllPInfoSoapIn" />
+      <wsdl:output message="tns:WSUpdateAllPInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCRFMD5">
+      <wsdl:input message="tns:wsGetCRFMD5SoapIn" />
+      <wsdl:output message="tns:wsGetCRFMD5SoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsUtilitySoap" type="tns:wsUtilitySoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ws2FACheckRequire2FA">
+      <soap:operation soapAction="http://www.quest.net/ws2FACheckRequire2FA" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws2FACheckRequire2FAForStaff">
+      <soap:operation soapAction="http://www.quest.net/ws2FACheckRequire2FAForStaff" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenCode">
+      <soap:operation soapAction="http://www.quest.net/ws2FAValidateTokenCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenCodeForStaff">
+      <soap:operation soapAction="http://www.quest.net/ws2FAValidateTokenCodeForStaff" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenStaff">
+      <soap:operation soapAction="http://www.quest.net/ws2FAValidateTokenStaff" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertAuditLogins">
+      <soap:operation soapAction="http://www.quest.net/wsInsertAuditLogins" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsUpdateAuditLoginEndTime">
+      <soap:operation soapAction="http://www.quest.net/wsUpdateAuditLoginEndTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetStaffAttribute">
+      <soap:operation soapAction="http://www.quest.net/wsGetStaffAttribute" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetStaffAttributeForASP">
+      <soap:operation soapAction="http://www.quest.net/wsGetStaffAttributeForASP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetUniqueIDForClient">
+      <soap:operation soapAction="http://www.quest.net/wsGetUniqueIDForClient" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetUniqueIDForStaff">
+      <soap:operation soapAction="http://www.quest.net/wsGetUniqueIDForStaff" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsActivate2FAToken">
+      <soap:operation soapAction="http://www.quest.net/wsActivate2FAToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsDeactivate2FAToken">
+      <soap:operation soapAction="http://www.quest.net/wsDeactivate2FAToken" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsActivate2FATokenForIR">
+      <soap:operation soapAction="http://www.quest.net/wsActivate2FATokenForIR" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsDeactivate2FATokenForIR">
+      <soap:operation soapAction="http://www.quest.net/wsDeactivate2FATokenForIR" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertAuditWebService">
+      <soap:operation soapAction="http://www.quest.net/wsInsertAuditWebService" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCountryCodeFromIP">
+      <soap:operation soapAction="http://www.quest.net/wsGetCountryCodeFromIP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsAddTCOAttribute">
+      <soap:operation soapAction="http://www.quest.net/wsAddTCOAttribute" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertSecurityAttemptLog">
+      <soap:operation soapAction="http://www.quest.net/wsInsertSecurityAttemptLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetDefaultLanguage">
+      <soap:operation soapAction="http://www.quest.net/wsGetDefaultLanguage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetAllTCOAttribute">
+      <soap:operation soapAction="http://www.quest.net/wsGetAllTCOAttribute" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsConvertIPAddressToDecimalIP">
+      <soap:operation soapAction="http://www.quest.net/wsConvertIPAddressToDecimalIP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsCheckCredentialID">
+      <soap:operation soapAction="http://www.quest.net/wsCheckCredentialID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WSGetAllPInfo">
+      <soap:operation soapAction="http://www.quest.net/WSGetAllPInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WSUpdateAllPInfo">
+      <soap:operation soapAction="http://www.quest.net/WSUpdateAllPInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCRFMD5">
+      <soap:operation soapAction="http://www.quest.net/wsGetCRFMD5" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsUtilitySoap12" type="tns:wsUtilitySoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ws2FACheckRequire2FA">
+      <soap12:operation soapAction="http://www.quest.net/ws2FACheckRequire2FA" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws2FACheckRequire2FAForStaff">
+      <soap12:operation soapAction="http://www.quest.net/ws2FACheckRequire2FAForStaff" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenCode">
+      <soap12:operation soapAction="http://www.quest.net/ws2FAValidateTokenCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenCodeForStaff">
+      <soap12:operation soapAction="http://www.quest.net/ws2FAValidateTokenCodeForStaff" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws2FAValidateTokenStaff">
+      <soap12:operation soapAction="http://www.quest.net/ws2FAValidateTokenStaff" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertAuditLogins">
+      <soap12:operation soapAction="http://www.quest.net/wsInsertAuditLogins" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsUpdateAuditLoginEndTime">
+      <soap12:operation soapAction="http://www.quest.net/wsUpdateAuditLoginEndTime" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetStaffAttribute">
+      <soap12:operation soapAction="http://www.quest.net/wsGetStaffAttribute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetStaffAttributeForASP">
+      <soap12:operation soapAction="http://www.quest.net/wsGetStaffAttributeForASP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetUniqueIDForClient">
+      <soap12:operation soapAction="http://www.quest.net/wsGetUniqueIDForClient" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetUniqueIDForStaff">
+      <soap12:operation soapAction="http://www.quest.net/wsGetUniqueIDForStaff" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsActivate2FAToken">
+      <soap12:operation soapAction="http://www.quest.net/wsActivate2FAToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsDeactivate2FAToken">
+      <soap12:operation soapAction="http://www.quest.net/wsDeactivate2FAToken" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsActivate2FATokenForIR">
+      <soap12:operation soapAction="http://www.quest.net/wsActivate2FATokenForIR" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsDeactivate2FATokenForIR">
+      <soap12:operation soapAction="http://www.quest.net/wsDeactivate2FATokenForIR" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertAuditWebService">
+      <soap12:operation soapAction="http://www.quest.net/wsInsertAuditWebService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCountryCodeFromIP">
+      <soap12:operation soapAction="http://www.quest.net/wsGetCountryCodeFromIP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsAddTCOAttribute">
+      <soap12:operation soapAction="http://www.quest.net/wsAddTCOAttribute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsInsertSecurityAttemptLog">
+      <soap12:operation soapAction="http://www.quest.net/wsInsertSecurityAttemptLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetDefaultLanguage">
+      <soap12:operation soapAction="http://www.quest.net/wsGetDefaultLanguage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetAllTCOAttribute">
+      <soap12:operation soapAction="http://www.quest.net/wsGetAllTCOAttribute" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsConvertIPAddressToDecimalIP">
+      <soap12:operation soapAction="http://www.quest.net/wsConvertIPAddressToDecimalIP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsCheckCredentialID">
+      <soap12:operation soapAction="http://www.quest.net/wsCheckCredentialID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WSGetAllPInfo">
+      <soap12:operation soapAction="http://www.quest.net/WSGetAllPInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WSUpdateAllPInfo">
+      <soap12:operation soapAction="http://www.quest.net/WSUpdateAllPInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCRFMD5">
+      <soap12:operation soapAction="http://www.quest.net/wsGetCRFMD5" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsUtility">
+    <wsdl:port name="wsUtilitySoap" binding="tns:wsUtilitySoap">
+      <soap:address location="http://192.168.6.67/QNWSUtility/wsUtility.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsUtilitySoap12" binding="tns:wsUtilitySoap12">
+      <soap12:address location="http://192.168.6.67/QNWSUtility/wsUtility.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

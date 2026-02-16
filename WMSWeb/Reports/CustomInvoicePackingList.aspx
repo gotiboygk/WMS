@@ -1,0 +1,129 @@
+<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="CustomInvoicePackingList.aspx.cs" Inherits="QI.UI.Admin.Outgoing_CustomInvoicePackingList" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">    
+    <div id="divNonprint">
+    <div class="Section">Invoice</div>    
+    Search by Ship No <asp:TextBox ID="txtSearch" CssClass="xTextBox" runat="server"></asp:TextBox> 
+    <asp:RegularExpressionValidator   ValidationGroup="vShip" ID="revSearchShip" EnableClientScript="true" SetFocusOnError="true" ValidationExpression=".{1,18}$" ControlToValidate="txtSearch" Display="None" ErrorMessage=" Field is greater than 18 characters" runat="server" />
+    <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevSearchShip" TargetControlID="revSearchShip" HighlightCssClass="xError" />
+    <asp:CompareValidator   ValidationGroup="vShip" ID="cvSearchShip" EnableClientScript="true" SetFocusOnError="true" Display="None" ControlToValidate="txtSearch" Operator="DataTypeCheck" Type="Double" ErrorMessage=" Please enter a valid numeric value" runat="server" />
+    <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvSearchShip" TargetControlID="cvSearchShip" HighlightCssClass="xError" />
+           
+     &nbsp; Process No <asp:TextBox ID="txtBatch" CssClass="xTextBox" runat="server"></asp:TextBox>   &nbsp;        
+<asp:Button ID="btnSearch" CssClass="xTextBox"  OnClick="btnSearch_Click" runat="server" Text="Search" />
+<asp:Button ID="Button1" OnClientClick="javascript:return printme();"  ToolTip="Print Invoice"  Width="60" Text="Print" 
+  CssClass="xTextBox" runat="server"/>
+   &nbsp;
+  <asp:Button ID="btnExport"  ToolTip="Export to Excel" OnClick="btnExport_Click" Width="60" Text="Export" 
+  CssClass="xTextBox" runat="server"/>
+ <br />
+  <br />
+  <asp:FileUpload   CssClass="xTextBox" ID="fuExcel" runat="server" /> &nbsp;
+  <asp:Button ID="btnBulk" CssClass="xTextBox"  Text="Upload Ship Nos" runat="server" onclick="btnBulk_Click"></asp:Button>
+   &nbsp;<asp:Button ID="btnDownload" CssClass="xTextBox"  Text="Download Search Template" runat="server" onclick="btnDownload_Click"></asp:Button>
+
+</div><p></p>
+<div class="repHeader">
+        <asp:Repeater ID="rptHeader" runat="server" 
+            onitemdatabound="rptHeader_ItemDataBound" >
+             <ItemTemplate>
+                    <asp:Literal ID="ltlBreak" runat="server"></asp:Literal>
+                      <tr>
+                        <td colspan="2" align="left">
+                            <div runat="server" id="divquex" >
+                            <asp:Image runat="server" ID="imgquex" ImageUrl="../Images/quex.png"  border="0" alt="logo" />
+                            </div> 
+                        </td>
+                      </tr>                      
+                      <tr style="height:30px">
+                        <td colspan="2">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td style="text-align:left;">
+                          <strong>Invoice No :   </strong> <%# Eval("OrderHeaderByOrderHeaderID.OrderNo")%> 
+                        </td>
+                        <td style="text-align:right">
+                           <strong>Date : </strong> <%# Eval("OrderHeaderByOrderHeaderID.OrderDate", "{0:d}")%> &nbsp;
+                        </td>
+                      </tr>
+                      <tr style="height:20px">
+                        <td colspan="2">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="text-align:center; font-size:14px;">
+                         <strong> PACKING LIST</strong>
+                        </td>
+                      </tr>                                           
+                      <tr style="height:20px">
+                        <td colspan="2">&nbsp;</td>
+                      </tr>
+                       <tr>
+                        <td colspan="2">
+                             <table cellpadding='4' cellspacing='0' width='100%' border='1' style='border-collapse:collapse;'>
+                               <asp:Literal ID="ltlRow" runat="server"></asp:Literal>
+                               <tr style="text-align:center" >
+                                 <td style="text-align:center">1</td>
+                                 <td style="text-align:left">
+                                   <%# Eval("ProductSupplimentBySubProductSupplimentID.ProductName")%> <br /> <%# Eval("ProductSupplimentBySubProductSupplimentID.ProductID")%>
+                                 </td>
+                                 <td >
+                                   <asp:Literal ID="ltlTotQtn" runat="server" ></asp:Literal>                                   
+                                 </td>
+                                 <td>
+                                    <asp:Literal ID="ltlQpC" runat="server" ></asp:Literal>
+                                 </td>
+                                 <td style="text-align:center">
+                                    <%# Eval("SubQuantity")%>
+                                 </td>
+                                 <td style="text-align:center" nowrap="nowrap">
+                                   <asp:Literal ID="ltlLWH" runat="server" ></asp:Literal>
+                                 </td>
+                                 <td style="text-align:center">
+                                   <asp:Literal ID="ltlWpC" runat="server" ></asp:Literal>
+                                 </td>
+                                 <td style="text-align:center">
+                                   <asp:Literal ID="ltlTotWht" runat="server" ></asp:Literal>
+                                 </td>
+                               </tr>                               
+                               <tr style="text-align:center">
+                                 <td colspan="2"></td>
+                                 <td><strong><asp:Literal ID="ltlTotQtn1" runat="server" ></asp:Literal> </strong></td>
+                                 <td></td>
+                                 <td><strong><%# Eval("SubQuantity")%></strong></td>
+                                 <td></td>
+                                 <td></td>
+                                 <td><strong><asp:Literal ID="ltlTotWht1" runat="server" ></asp:Literal></strong></td>
+                               </tr>
+                             </table>                                                       
+                        </td>
+                      </tr> 
+                      <tr>
+                        <tr>
+                         <td style="height:20px;"></td>
+                        </tr>
+                      </tr>
+                      <tr>
+                        <td colspan="2">
+                           Total <asp:Literal ID="ltlTotQtn2" runat="server" ></asp:Literal>                            
+                        </td>
+                      </tr>
+                       <tr>
+                        <td colspan="2">
+                           Total Weight : <asp:Literal ID="ltlTotWht2" runat="server" ></asp:Literal> kg(s)                           
+                        </td>
+                      </tr>
+                    </table>
+                </ItemTemplate>  
+         </asp:Repeater>
+   <p></p>
+  </div>
+  <script language="javascript" type="text/javascript">
+ function printme()
+ {
+   document.getElementById("divNonprint").style.display="none";
+   window.print();
+   document.getElementById("divNonprint").style.display="inline";
+   return false;
+ }
+ </script>
+</asp:Content>

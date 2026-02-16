@@ -1,0 +1,21 @@
+﻿1. 28/03/2009  "WMS_SP_QNDBSO_TO_WMSSO" stored procedure has been changed to enable OLD ISM shipments to Return.
+
+2. wsewsdl3 http://localhost/WMSService/WMSService.asmx?wsdl /o:c:\WMSServiceProxy.cs /l:cs /type:webClient
+   wsewsdl3 http://219.93.199.169/WMSService/WMSService.asmx?wsdl /o:c:\WMSServiceProxy.cs /l:cs /type:webClient
+   wsewsdl3 http://219.93.199.169/WMSService/WMSQNDBService.asmx?wsdl /o:c:\WMSQNDBServiceProxy.cs /l:cs /type:webClient
+
+
+
+------>  Audit, ChangeLog.
+
+
+"http://localhost:2869/WMSServices/WMSQNDBService.asmx";
+System.Configuration.ConfigurationManager.AppSettings["WMSQNDBWebService"].ToString();
+
+"http://localhost:2869/WMSServices/WMSService.asmx";
+System.Configuration.ConfigurationManager.AppSettings["WMSWebService"].ToString();  
+
+
+set { throw new InvalidOperationException("Cannot set read-only property 'DefaultLookUpText'"); }
+
+

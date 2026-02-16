@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="InventoryDatabase">
+  <DataContextMoniker Name="/InventoryDatabaseDataContext" />
+  <nestedChildShapes>
+    <classShape Id="e8a276ce-2526-4bc2-be2f-101fd19a2765" isExpanded="false" absoluteBounds="0.75, 1.5, 2, 0.45">
+      <DataClassMoniker Name="/InventoryDatabaseDataContext/ShipHeader" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d874a401-6dec-4c41-9293-cd8b5450ed64" absoluteBounds="0.76499999999999968, 1.96, 1.9700000000000002, 6.7876383463541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="78ece845-c171-43ce-9fa7-8c093720949c" isExpanded="false" absoluteBounds="3.5, 2.125, 2, 0.45">
+      <DataClassMoniker Name="/InventoryDatabaseDataContext/ShipDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a4460af7-285e-4b0e-9cb6-d1044d9b682f" absoluteBounds="3.5149999999999997, 2.585, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 1.95); (3.5 : 2.125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/InventoryDatabaseDataContext/ShipHeader/ShipHeader_ShipDetail" />
+      <nodes>
+        <classShapeMoniker Id="e8a276ce-2526-4bc2-be2f-101fd19a2765" />
+        <classShapeMoniker Id="78ece845-c171-43ce-9fa7-8c093720949c" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="c96e2178-0377-4fca-8720-1f2ac405a330" isExpanded="false" absoluteBounds="0.75, 3.125, 2, 0.45000000000000018">
+      <DataClassMoniker Name="/InventoryDatabaseDataContext/AWB" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3fbd8af3-963b-4b83-99a0-941baacaf94f" absoluteBounds="0.76499999999999968, 3.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="90f41649-6837-4059-bfe2-60f43deab329" isExpanded="false" absoluteBounds="3.5, 0.875, 2, 0.45000000000000018">
+      <DataClassMoniker Name="/InventoryDatabaseDataContext/ShipLog" />
+      <nestedChildShapes>
+        <elementListCompartment Id="781d9264-ef92-4935-98a8-87f974cb6313" absoluteBounds="3.515, 1.335, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 1.5); (3.5 : 1.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/InventoryDatabaseDataContext/ShipHeader/ShipHeader_ShipLog" />
+      <nodes>
+        <classShapeMoniker Id="e8a276ce-2526-4bc2-be2f-101fd19a2765" />
+        <classShapeMoniker Id="90f41649-6837-4059-bfe2-60f43deab329" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="3d0aa24e-a9c0-496c-9321-5f18ed203dde" isExpanded="false" absoluteBounds="3.5, 3.875, 2, 0.45000000000000018">
+      <DataClassMoniker Name="/InventoryDatabaseDataContext/LatestShipLog" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7d3ff45a-b7d2-400a-be11-bb4a83e8b2d5" absoluteBounds="3.515, 4.335, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e0f89371-e235-4112-85a0-09261036a171" isExpanded="false" absoluteBounds="0.75, 4.625, 2, 0.45">
+      <DataClassMoniker Name="/InventoryDatabaseDataContext/ShipChange" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0192194d-e6fb-4147-9d11-a9ca1cf7f050" absoluteBounds="0.76500000000000012, 5.085, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

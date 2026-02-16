@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+
+public partial class Reports_TcoDetails : System.Web.UI.Page
+{
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        string tco = Request.QueryString["tco"];
+        
+        DataSet ds = WMSQNDBServiceProxy.GetTCODetails(tco);
+        
+        if (ds.Tables.Count > 0)
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                DataRow dr = ds.Tables[0].Rows[0];
+
+                lblTco.Text = dr["TCO"].ToString();
+                lblAddr1.Text = dr["Address1"].ToString();
+                lblAddr2.Text = dr["Address2"].ToString();
+                lblCity.Text = dr["City"].ToString();
+                lblZipcode.Text = dr["Zipcode"].ToString();
+                lblState.Text = dr["state"].ToString();
+                lblCountry.Text = dr["Countryname"].ToString();
+                lblTconame.Text = dr["TCOName"].ToString();
+                lblhome.Text = dr["home"].ToString();
+                lblmobile.Text = dr["mobile"].ToString();
+
+            }
+
+    }
+
+    protected static QI.BLL.Inventory.WMSQNDBService WMSQNDBServiceProxy
+    {
+        get
+        {
+            QI.BLL.Inventory.WMSQNDBService proxy = null;
+
+            if (HttpContext.Current.User.Identity.IsAuthenticated)
+            {
+                if (HttpContext.Current.Cache["WMSQNDBProxy" + HttpContext.Current.User.Identity.Name] != null)
+                {
+                    proxy = (QI.BLL.Inventory.WMSQNDBService)HttpContext.Current.Cache["WMSQNDBProxy" + HttpContext.Current.User.Identity.Name];
+                }
+                else
+                    HttpContext.Current.Response.Redirect("Login.aspx");
+            }
+            else
+                HttpContext.Current.Response.Redirect("Login.aspx");
+
+            return proxy;
+        }
+    }
+}

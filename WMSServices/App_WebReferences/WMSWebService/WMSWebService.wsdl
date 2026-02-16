@@ -1,0 +1,4055 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/WMSWebService/WMSWebService" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/WMSWebService/WMSWebService" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/WMSWebService/WMSWebService">
+      <s:import namespace="http://www.w3.org/2001/XMLSchema" />
+      <s:element name="wsGetPO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SupplierID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DateFrom" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DateTo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Prodcode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="POStatus" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="PONo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetPOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetPOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipOut">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CourierID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipOutDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipOutResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsShipOutResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetShipmentInfo_bulk">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="SearchType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="GroupStatus" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetShipmentInfo_bulkResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetShipmentInfo_bulkResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetCourier">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CourierID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetCourierResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetCourierResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetCourierTemplate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CourierID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProdCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Country" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetCourierTemplateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetCourierTemplateResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipPack">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CourierID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipPackTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipPackResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsShipPackResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipReturn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ShipNo" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="Prodcode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipReturnResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsShipReturnResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReship">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ShipNo" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="Prodcode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReshipResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="wsReshipResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipUnPack">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipPackTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipUnPackResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsShipUnPackResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsTransferSalesOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipPackTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="Fromwarehouse" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Towarehouse" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="remark" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsTransferSalesOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsTransferSalesOrderResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Checkwarehouse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckwarehouseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckwarehouseResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckvalidWarehouse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckvalidWarehouseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckvalidWarehouseResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipmentCheckStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RptType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="ChkType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Status" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipmentCheckStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsShipmentCheckStatusResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsOutstandingbyWarehouse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Country" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Prodcode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GroupStatus" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Year" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="WeekFrom" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="WeekTo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsOutstandingbyWarehouseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsOutstandingbyWarehouseResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRepOfficeOutgoingForm_info">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRepOfficeOutgoingForm_infoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsRepOfficeOutgoingForm_infoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRepOfficeOutgoingForm_Add">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Recipitname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="PickUpdate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRepOfficeOutgoingForm_AddResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsRepOfficeOutgoingForm_AddResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRepOffice_Info">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OISNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRepOffice_InfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsRepOffice_InfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRepOffice_Update">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipRepTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AWB" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRepOffice_UpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsRepOffice_UpdateResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipRec">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Shipno" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipRecResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckShipRecResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReleaseHoldShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipReleaseTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReleaseHoldShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsReleaseHoldShipmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipNoWarehouse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Shipno" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipNoWarehouseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckShipNoWarehouseResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipHoldRec">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Shipno" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipHoldRecResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckShipHoldRecResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckDuplicateShipNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Shipno">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckDuplicateShipNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckDuplicateShipNoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsHoldShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipHoldTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsHoldShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsHoldShipmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReplaceShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipReplaceTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReplaceShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsReplaceShipmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReturnShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipReturnTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReturnShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsReturnShipmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipLostRec">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Shipno" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipLostRecResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckShipLostRecResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipReturnRec">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Shipno" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckShipReturnRecResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckShipReturnRecResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipReShipTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsReShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsReShipmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckReShipRec">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Shipno" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckReShipRecResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckReShipRecResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsStockistPickUp_info">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsStockistPickUp_infoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsStockistPickUp_infoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsStockistPicUp_Update">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipStockist">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="StatusID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsStockistPicUp_UpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsStockistPicUp_UpdateResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsOutstandingPickUp_Report">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Year" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="WeekFr" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="WeekTo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsOutstandingPickUp_ReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsOutstandingPickUp_ReportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsAdvanceShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Year" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Week" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProdCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Qty" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsAdvanceShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsAdvanceShipmentResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckvalidProduct">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Prodcode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckvalidProductResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckvalidProductResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsStockCard">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SubProdcode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="DateFrom" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="Dateto" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsStockCardResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsStockCardResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipRemarkAmend">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipReturnTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsShipRemarkAmendResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsShipRemarkAmendResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsCancelShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ShipCancelTable">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsCancelShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsCancelShipmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Ws_GetStockRelease">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Courier" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SRDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SRNo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Ws_GetStockReleaseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Ws_GetStockReleaseResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_Reserved">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ShipNo" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="ReservedStatus" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_ReservedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ws_ReservedResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WS_StarterKitLang">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchDetail">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WS_StarterKitLangResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WS_StarterKitLangResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Ws_GetReserveRecord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Shipno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Day" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Ws_GetReserveRecordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Ws_GetReserveRecordResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_IndiaSearch">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchDetail">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_IndiaSearchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_IndiaSearchResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_rptPreCall">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="DateFrom" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="DateTo" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="Type" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_rptPreCallResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_rptPreCallResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WS_GetRepOfficeAmend">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TCO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RSIDNO" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="warehouseid" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="SearchType" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WS_GetRepOfficeAmendResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WS_GetRepOfficeAmendResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WS_RepOfficePickAmend_Update">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="WS_RepOfficePickAmend_UpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WS_RepOfficePickAmend_UpdateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_GetEmailType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_GetEmailTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_GetEmailTypeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_GetAutoEmailHistory">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="SearchType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="EmailType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Day" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_GetAutoEmailHistoryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_GetAutoEmailHistoryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_GetAutoEmailSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="SearchType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="EmailType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Day" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_GetAutoEmailSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_GetAutoEmailSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_Update_AutoEmailSendFlag">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_Update_AutoEmailSendFlagResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_Update_AutoEmailSendFlagResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_UpdateTimeStamp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ShipNo" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_UpdateTimeStampResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_UpdateTimeStampResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_GetAutoEmailList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="SearchType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="SearchDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="0" maxOccurs="1" name="EmailType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Day" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_GetAutoEmailListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_GetAutoEmailListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_CheckTimeStamp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmTimeStamp" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ws_CheckTimeStampResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ws_CheckTimeStampResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateTimeStamp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateTimeStampResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateTimeStampResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetShipmentInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProdCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Country" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="YearFrom" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="YearTo" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="WeekFrom" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="WeekTo" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="ShipNo" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GroupStatus" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="OrderNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetShipmentInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetShipmentInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetProductChangeReport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProdCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="DayFr" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="DayTo" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetProductChangeReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetProductChangeReportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetReShipReport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProdCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="DayFr" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="DayTo" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsGetReShipReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsGetReShipReportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DataSet" nillable="true">
+        <s:complexType>
+          <s:sequence>
+            <s:element ref="s:schema" />
+            <s:any />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="int" type="s:int" />
+      <s:element name="boolean" type="s:boolean" />
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="anyType" nillable="true" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="wsGetPOSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetPO" />
+  </wsdl:message>
+  <wsdl:message name="wsGetPOSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetPOResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsShipOutSoapIn">
+    <wsdl:part name="parameters" element="tns:wsShipOut" />
+  </wsdl:message>
+  <wsdl:message name="wsShipOutSoapOut">
+    <wsdl:part name="parameters" element="tns:wsShipOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetShipmentInfo_bulkSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetShipmentInfo_bulk" />
+  </wsdl:message>
+  <wsdl:message name="wsGetShipmentInfo_bulkSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetShipmentInfo_bulkResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetCourier" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetCourierResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierTemplateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetCourierTemplate" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierTemplateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetCourierTemplateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsShipPackSoapIn">
+    <wsdl:part name="parameters" element="tns:wsShipPack" />
+  </wsdl:message>
+  <wsdl:message name="wsShipPackSoapOut">
+    <wsdl:part name="parameters" element="tns:wsShipPackResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsShipReturnSoapIn">
+    <wsdl:part name="parameters" element="tns:wsShipReturn" />
+  </wsdl:message>
+  <wsdl:message name="wsShipReturnSoapOut">
+    <wsdl:part name="parameters" element="tns:wsShipReturnResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsReshipSoapIn">
+    <wsdl:part name="parameters" element="tns:wsReship" />
+  </wsdl:message>
+  <wsdl:message name="wsReshipSoapOut">
+    <wsdl:part name="parameters" element="tns:wsReshipResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsShipUnPackSoapIn">
+    <wsdl:part name="parameters" element="tns:wsShipUnPack" />
+  </wsdl:message>
+  <wsdl:message name="wsShipUnPackSoapOut">
+    <wsdl:part name="parameters" element="tns:wsShipUnPackResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsTransferSalesOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:wsTransferSalesOrder" />
+  </wsdl:message>
+  <wsdl:message name="wsTransferSalesOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:wsTransferSalesOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckwarehouseSoapIn">
+    <wsdl:part name="parameters" element="tns:Checkwarehouse" />
+  </wsdl:message>
+  <wsdl:message name="CheckwarehouseSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckwarehouseResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidWarehouseSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckvalidWarehouse" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidWarehouseSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckvalidWarehouseResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsShipmentCheckStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:wsShipmentCheckStatus" />
+  </wsdl:message>
+  <wsdl:message name="wsShipmentCheckStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:wsShipmentCheckStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingbyWarehouseSoapIn">
+    <wsdl:part name="parameters" element="tns:wsOutstandingbyWarehouse" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingbyWarehouseSoapOut">
+    <wsdl:part name="parameters" element="tns:wsOutstandingbyWarehouseResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOfficeOutgoingForm_infoSoapIn">
+    <wsdl:part name="parameters" element="tns:wsRepOfficeOutgoingForm_info" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOfficeOutgoingForm_infoSoapOut">
+    <wsdl:part name="parameters" element="tns:wsRepOfficeOutgoingForm_infoResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOfficeOutgoingForm_AddSoapIn">
+    <wsdl:part name="parameters" element="tns:wsRepOfficeOutgoingForm_Add" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOfficeOutgoingForm_AddSoapOut">
+    <wsdl:part name="parameters" element="tns:wsRepOfficeOutgoingForm_AddResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOffice_InfoSoapIn">
+    <wsdl:part name="parameters" element="tns:wsRepOffice_Info" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOffice_InfoSoapOut">
+    <wsdl:part name="parameters" element="tns:wsRepOffice_InfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOffice_UpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsRepOffice_Update" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOffice_UpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsRepOffice_UpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipRecSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckShipRec" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipRecSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckShipRecResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsReleaseHoldShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:wsReleaseHoldShipment" />
+  </wsdl:message>
+  <wsdl:message name="wsReleaseHoldShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:wsReleaseHoldShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipNoWarehouseSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckShipNoWarehouse" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipNoWarehouseSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckShipNoWarehouseResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipHoldRecSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckShipHoldRec" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipHoldRecSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckShipHoldRecResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckDuplicateShipNoSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateShipNo" />
+  </wsdl:message>
+  <wsdl:message name="CheckDuplicateShipNoSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckDuplicateShipNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsHoldShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:wsHoldShipment" />
+  </wsdl:message>
+  <wsdl:message name="wsHoldShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:wsHoldShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsReplaceShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:wsReplaceShipment" />
+  </wsdl:message>
+  <wsdl:message name="wsReplaceShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:wsReplaceShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsReturnShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:wsReturnShipment" />
+  </wsdl:message>
+  <wsdl:message name="wsReturnShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:wsReturnShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipLostRecSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckShipLostRec" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipLostRecSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckShipLostRecResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipReturnRecSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckShipReturnRec" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipReturnRecSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckShipReturnRecResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsReShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:wsReShipment" />
+  </wsdl:message>
+  <wsdl:message name="wsReShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:wsReShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckReShipRecSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckReShipRec" />
+  </wsdl:message>
+  <wsdl:message name="CheckReShipRecSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckReShipRecResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsStockistPickUp_infoSoapIn">
+    <wsdl:part name="parameters" element="tns:wsStockistPickUp_info" />
+  </wsdl:message>
+  <wsdl:message name="wsStockistPickUp_infoSoapOut">
+    <wsdl:part name="parameters" element="tns:wsStockistPickUp_infoResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsStockistPicUp_UpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsStockistPicUp_Update" />
+  </wsdl:message>
+  <wsdl:message name="wsStockistPicUp_UpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsStockistPicUp_UpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingPickUp_ReportSoapIn">
+    <wsdl:part name="parameters" element="tns:wsOutstandingPickUp_Report" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingPickUp_ReportSoapOut">
+    <wsdl:part name="parameters" element="tns:wsOutstandingPickUp_ReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsAdvanceShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:wsAdvanceShipment" />
+  </wsdl:message>
+  <wsdl:message name="wsAdvanceShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:wsAdvanceShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidProductSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckvalidProduct" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidProductSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckvalidProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsStockCardSoapIn">
+    <wsdl:part name="parameters" element="tns:wsStockCard" />
+  </wsdl:message>
+  <wsdl:message name="wsStockCardSoapOut">
+    <wsdl:part name="parameters" element="tns:wsStockCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsShipRemarkAmendSoapIn">
+    <wsdl:part name="parameters" element="tns:wsShipRemarkAmend" />
+  </wsdl:message>
+  <wsdl:message name="wsShipRemarkAmendSoapOut">
+    <wsdl:part name="parameters" element="tns:wsShipRemarkAmendResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsCancelShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:wsCancelShipment" />
+  </wsdl:message>
+  <wsdl:message name="wsCancelShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:wsCancelShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetStockReleaseSoapIn">
+    <wsdl:part name="parameters" element="tns:Ws_GetStockRelease" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetStockReleaseSoapOut">
+    <wsdl:part name="parameters" element="tns:Ws_GetStockReleaseResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_ReservedSoapIn">
+    <wsdl:part name="parameters" element="tns:ws_Reserved" />
+  </wsdl:message>
+  <wsdl:message name="ws_ReservedSoapOut">
+    <wsdl:part name="parameters" element="tns:ws_ReservedResponse" />
+  </wsdl:message>
+  <wsdl:message name="WS_StarterKitLangSoapIn">
+    <wsdl:part name="parameters" element="tns:WS_StarterKitLang" />
+  </wsdl:message>
+  <wsdl:message name="WS_StarterKitLangSoapOut">
+    <wsdl:part name="parameters" element="tns:WS_StarterKitLangResponse" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetReserveRecordSoapIn">
+    <wsdl:part name="parameters" element="tns:Ws_GetReserveRecord" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetReserveRecordSoapOut">
+    <wsdl:part name="parameters" element="tns:Ws_GetReserveRecordResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_IndiaSearchSoapIn">
+    <wsdl:part name="parameters" element="tns:ws_IndiaSearch" />
+  </wsdl:message>
+  <wsdl:message name="ws_IndiaSearchSoapOut">
+    <wsdl:part name="parameters" element="tns:ws_IndiaSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_rptPreCallSoapIn">
+    <wsdl:part name="parameters" element="tns:ws_rptPreCall" />
+  </wsdl:message>
+  <wsdl:message name="ws_rptPreCallSoapOut">
+    <wsdl:part name="parameters" element="tns:ws_rptPreCallResponse" />
+  </wsdl:message>
+  <wsdl:message name="WS_GetRepOfficeAmendSoapIn">
+    <wsdl:part name="parameters" element="tns:WS_GetRepOfficeAmend" />
+  </wsdl:message>
+  <wsdl:message name="WS_GetRepOfficeAmendSoapOut">
+    <wsdl:part name="parameters" element="tns:WS_GetRepOfficeAmendResponse" />
+  </wsdl:message>
+  <wsdl:message name="WS_RepOfficePickAmend_UpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:WS_RepOfficePickAmend_Update" />
+  </wsdl:message>
+  <wsdl:message name="WS_RepOfficePickAmend_UpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:WS_RepOfficePickAmend_UpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetEmailTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:ws_GetEmailType" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetEmailTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:ws_GetEmailTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetAutoEmailHistorySoapIn">
+    <wsdl:part name="parameters" element="tns:ws_GetAutoEmailHistory" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetAutoEmailHistorySoapOut">
+    <wsdl:part name="parameters" element="tns:ws_GetAutoEmailHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetAutoEmailSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:ws_GetAutoEmailSummary" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetAutoEmailSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:ws_GetAutoEmailSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_Update_AutoEmailSendFlagSoapIn">
+    <wsdl:part name="parameters" element="tns:ws_Update_AutoEmailSendFlag" />
+  </wsdl:message>
+  <wsdl:message name="ws_Update_AutoEmailSendFlagSoapOut">
+    <wsdl:part name="parameters" element="tns:ws_Update_AutoEmailSendFlagResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_UpdateTimeStampSoapIn">
+    <wsdl:part name="parameters" element="tns:ws_UpdateTimeStamp" />
+  </wsdl:message>
+  <wsdl:message name="ws_UpdateTimeStampSoapOut">
+    <wsdl:part name="parameters" element="tns:ws_UpdateTimeStampResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetAutoEmailListSoapIn">
+    <wsdl:part name="parameters" element="tns:ws_GetAutoEmailList" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetAutoEmailListSoapOut">
+    <wsdl:part name="parameters" element="tns:ws_GetAutoEmailListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ws_CheckTimeStampSoapIn">
+    <wsdl:part name="parameters" element="tns:ws_CheckTimeStamp" />
+  </wsdl:message>
+  <wsdl:message name="ws_CheckTimeStampSoapOut">
+    <wsdl:part name="parameters" element="tns:ws_CheckTimeStampResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateTimeStampSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateTimeStamp" />
+  </wsdl:message>
+  <wsdl:message name="UpdateTimeStampSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateTimeStampResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetShipmentInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetShipmentInfo" />
+  </wsdl:message>
+  <wsdl:message name="wsGetShipmentInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetShipmentInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetProductChangeReportSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetProductChangeReport" />
+  </wsdl:message>
+  <wsdl:message name="wsGetProductChangeReportSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetProductChangeReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetReShipReportSoapIn">
+    <wsdl:part name="parameters" element="tns:wsGetReShipReport" />
+  </wsdl:message>
+  <wsdl:message name="wsGetReShipReportSoapOut">
+    <wsdl:part name="parameters" element="tns:wsGetReShipReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsGetPOHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="SupplierID" type="s:string" />
+    <wsdl:part name="DateFrom" type="s:string" />
+    <wsdl:part name="DateTo" type="s:string" />
+    <wsdl:part name="Prodcode" type="s:string" />
+    <wsdl:part name="POStatus" type="s:string" />
+    <wsdl:part name="PONo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetPOHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="CourierID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierTemplateHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="CourierID" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="Country" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierTemplateHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsShipReturnHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+    <wsdl:part name="Prodcode" type="s:string" />
+    <wsdl:part name="Remark" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsShipReturnHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="wsReshipHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+    <wsdl:part name="Prodcode" type="s:string" />
+    <wsdl:part name="Remark" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsReshipHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="CheckwarehouseHttpGetIn">
+    <wsdl:part name="warehouseid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckwarehouseHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidWarehouseHttpGetIn">
+    <wsdl:part name="warehouseid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidWarehouseHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingbyWarehouseHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="Country" type="s:string" />
+    <wsdl:part name="Prodcode" type="s:string" />
+    <wsdl:part name="GroupStatus" type="s:string" />
+    <wsdl:part name="Year" type="s:string" />
+    <wsdl:part name="WeekFrom" type="s:string" />
+    <wsdl:part name="WeekTo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingbyWarehouseHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOfficeOutgoingForm_infoHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOfficeOutgoingForm_infoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOffice_InfoHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+    <wsdl:part name="OISNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOffice_InfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipRecHttpGetIn">
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipRecHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipNoWarehouseHttpGetIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipNoWarehouseHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipHoldRecHttpGetIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipHoldRecHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipLostRecHttpGetIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipLostRecHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipReturnRecHttpGetIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipReturnRecHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckReShipRecHttpGetIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckReShipRecHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="wsStockistPickUp_infoHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsStockistPickUp_infoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingPickUp_ReportHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+    <wsdl:part name="Year" type="s:string" />
+    <wsdl:part name="WeekFr" type="s:string" />
+    <wsdl:part name="WeekTo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingPickUp_ReportHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsAdvanceShipmentHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="ShipType" type="s:string" />
+    <wsdl:part name="Year" type="s:string" />
+    <wsdl:part name="Week" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="Qty" type="s:string" />
+    <wsdl:part name="Remark" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsAdvanceShipmentHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidProductHttpGetIn">
+    <wsdl:part name="Prodcode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidProductHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="wsStockCardHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="SubProdcode" type="s:string" />
+    <wsdl:part name="DateFrom" type="s:string" />
+    <wsdl:part name="Dateto" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsStockCardHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetStockReleaseHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+    <wsdl:part name="Courier" type="s:string" />
+    <wsdl:part name="SRDate" type="s:string" />
+    <wsdl:part name="SRNo" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetStockReleaseHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="ws_ReservedHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+    <wsdl:part name="ReservedStatus" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_ReservedHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetReserveRecordHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+    <wsdl:part name="Shipno" type="s:string" />
+    <wsdl:part name="TCO" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="Type" type="s:string" />
+    <wsdl:part name="Day" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetReserveRecordHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="ws_rptPreCallHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+    <wsdl:part name="DateFrom" type="s:string" />
+    <wsdl:part name="DateTo" type="s:string" />
+    <wsdl:part name="Type" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_rptPreCallHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="WS_GetRepOfficeAmendHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+    <wsdl:part name="TCO" type="s:string" />
+    <wsdl:part name="RSIDNO" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="SearchType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="WS_GetRepOfficeAmendHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetEmailTypeHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetEmailTypeHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="ws_Update_AutoEmailSendFlagHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="ID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_Update_AutoEmailSendFlagHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_UpdateTimeStampHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_UpdateTimeStampHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_CheckTimeStampHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="prmShipNo" type="s:string" />
+    <wsdl:part name="prmTimeStamp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_CheckTimeStampHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateTimeStampHttpGetIn">
+    <wsdl:part name="prmShipNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateTimeStampHttpGetOut">
+    <wsdl:part name="Body" element="tns:anyType" />
+  </wsdl:message>
+  <wsdl:message name="wsGetShipmentInfoHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="Country" type="s:string" />
+    <wsdl:part name="YearFrom" type="s:string" />
+    <wsdl:part name="YearTo" type="s:string" />
+    <wsdl:part name="WeekFrom" type="s:string" />
+    <wsdl:part name="WeekTo" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+    <wsdl:part name="GroupStatus" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="OrderNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetShipmentInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetProductChangeReportHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="DayFr" type="s:string" />
+    <wsdl:part name="DayTo" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetProductChangeReportHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetReShipReportHttpGetIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="DayFr" type="s:string" />
+    <wsdl:part name="DayTo" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetReShipReportHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetPOHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="SupplierID" type="s:string" />
+    <wsdl:part name="DateFrom" type="s:string" />
+    <wsdl:part name="DateTo" type="s:string" />
+    <wsdl:part name="Prodcode" type="s:string" />
+    <wsdl:part name="POStatus" type="s:string" />
+    <wsdl:part name="PONo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetPOHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="CourierID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierTemplateHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="CourierID" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="Country" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetCourierTemplateHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsShipReturnHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+    <wsdl:part name="Prodcode" type="s:string" />
+    <wsdl:part name="Remark" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsShipReturnHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="wsReshipHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+    <wsdl:part name="Prodcode" type="s:string" />
+    <wsdl:part name="Remark" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsReshipHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="CheckwarehouseHttpPostIn">
+    <wsdl:part name="warehouseid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckwarehouseHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidWarehouseHttpPostIn">
+    <wsdl:part name="warehouseid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidWarehouseHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingbyWarehouseHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="Country" type="s:string" />
+    <wsdl:part name="Prodcode" type="s:string" />
+    <wsdl:part name="GroupStatus" type="s:string" />
+    <wsdl:part name="Year" type="s:string" />
+    <wsdl:part name="WeekFrom" type="s:string" />
+    <wsdl:part name="WeekTo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingbyWarehouseHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOfficeOutgoingForm_infoHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOfficeOutgoingForm_infoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOffice_InfoHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+    <wsdl:part name="OISNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsRepOffice_InfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipRecHttpPostIn">
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipRecHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipNoWarehouseHttpPostIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipNoWarehouseHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipHoldRecHttpPostIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipHoldRecHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipLostRecHttpPostIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipLostRecHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipReturnRecHttpPostIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckShipReturnRecHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CheckReShipRecHttpPostIn">
+    <wsdl:part name="Shipno" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckReShipRecHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="wsStockistPickUp_infoHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsStockistPickUp_infoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingPickUp_ReportHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+    <wsdl:part name="Year" type="s:string" />
+    <wsdl:part name="WeekFr" type="s:string" />
+    <wsdl:part name="WeekTo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsOutstandingPickUp_ReportHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsAdvanceShipmentHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="ShipType" type="s:string" />
+    <wsdl:part name="Year" type="s:string" />
+    <wsdl:part name="Week" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="Qty" type="s:string" />
+    <wsdl:part name="Remark" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsAdvanceShipmentHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidProductHttpPostIn">
+    <wsdl:part name="Prodcode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CheckvalidProductHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="wsStockCardHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="SubProdcode" type="s:string" />
+    <wsdl:part name="DateFrom" type="s:string" />
+    <wsdl:part name="Dateto" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsStockCardHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetStockReleaseHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+    <wsdl:part name="Courier" type="s:string" />
+    <wsdl:part name="SRDate" type="s:string" />
+    <wsdl:part name="SRNo" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetStockReleaseHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="ws_ReservedHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+    <wsdl:part name="ReservedStatus" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_ReservedHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetReserveRecordHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+    <wsdl:part name="Shipno" type="s:string" />
+    <wsdl:part name="TCO" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="Type" type="s:string" />
+    <wsdl:part name="Day" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="Ws_GetReserveRecordHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="ws_rptPreCallHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+    <wsdl:part name="DateFrom" type="s:string" />
+    <wsdl:part name="DateTo" type="s:string" />
+    <wsdl:part name="Type" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_rptPreCallHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="WS_GetRepOfficeAmendHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+    <wsdl:part name="TCO" type="s:string" />
+    <wsdl:part name="RSIDNO" type="s:string" />
+    <wsdl:part name="warehouseid" type="s:string" />
+    <wsdl:part name="SearchType" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="WS_GetRepOfficeAmendHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetEmailTypeHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="userid" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_GetEmailTypeHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="ws_Update_AutoEmailSendFlagHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="ID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_Update_AutoEmailSendFlagHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_UpdateTimeStampHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_UpdateTimeStampHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_CheckTimeStampHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="UserID" type="s:string" />
+    <wsdl:part name="prmShipNo" type="s:string" />
+    <wsdl:part name="prmTimeStamp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ws_CheckTimeStampHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateTimeStampHttpPostIn">
+    <wsdl:part name="prmShipNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateTimeStampHttpPostOut">
+    <wsdl:part name="Body" element="tns:anyType" />
+  </wsdl:message>
+  <wsdl:message name="wsGetShipmentInfoHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="Country" type="s:string" />
+    <wsdl:part name="YearFrom" type="s:string" />
+    <wsdl:part name="YearTo" type="s:string" />
+    <wsdl:part name="WeekFrom" type="s:string" />
+    <wsdl:part name="WeekTo" type="s:string" />
+    <wsdl:part name="ShipNo" type="s:string" />
+    <wsdl:part name="IRID" type="s:string" />
+    <wsdl:part name="GroupStatus" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+    <wsdl:part name="OrderNo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetShipmentInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetProductChangeReportHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="DayFr" type="s:string" />
+    <wsdl:part name="DayTo" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetProductChangeReportHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="wsGetReShipReportHttpPostIn">
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="ProdCode" type="s:string" />
+    <wsdl:part name="DayFr" type="s:string" />
+    <wsdl:part name="DayTo" type="s:string" />
+    <wsdl:part name="WarehouseID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="wsGetReShipReportHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:portType name="WMSWebServiceSoap">
+    <wsdl:operation name="wsGetPO">
+      <wsdl:input message="tns:wsGetPOSoapIn" />
+      <wsdl:output message="tns:wsGetPOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsShipOut">
+      <wsdl:input message="tns:wsShipOutSoapIn" />
+      <wsdl:output message="tns:wsShipOutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetShipmentInfo_bulk">
+      <wsdl:input message="tns:wsGetShipmentInfo_bulkSoapIn" />
+      <wsdl:output message="tns:wsGetShipmentInfo_bulkSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourier">
+      <wsdl:input message="tns:wsGetCourierSoapIn" />
+      <wsdl:output message="tns:wsGetCourierSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourierTemplate">
+      <wsdl:input message="tns:wsGetCourierTemplateSoapIn" />
+      <wsdl:output message="tns:wsGetCourierTemplateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsShipPack">
+      <wsdl:input message="tns:wsShipPackSoapIn" />
+      <wsdl:output message="tns:wsShipPackSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsShipReturn">
+      <wsdl:input message="tns:wsShipReturnSoapIn" />
+      <wsdl:output message="tns:wsShipReturnSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsReship">
+      <wsdl:input message="tns:wsReshipSoapIn" />
+      <wsdl:output message="tns:wsReshipSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsShipUnPack">
+      <wsdl:input message="tns:wsShipUnPackSoapIn" />
+      <wsdl:output message="tns:wsShipUnPackSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsTransferSalesOrder">
+      <wsdl:input message="tns:wsTransferSalesOrderSoapIn" />
+      <wsdl:output message="tns:wsTransferSalesOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Checkwarehouse">
+      <wsdl:input message="tns:CheckwarehouseSoapIn" />
+      <wsdl:output message="tns:CheckwarehouseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidWarehouse">
+      <wsdl:input message="tns:CheckvalidWarehouseSoapIn" />
+      <wsdl:output message="tns:CheckvalidWarehouseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsShipmentCheckStatus">
+      <wsdl:input message="tns:wsShipmentCheckStatusSoapIn" />
+      <wsdl:output message="tns:wsShipmentCheckStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingbyWarehouse">
+      <wsdl:input message="tns:wsOutstandingbyWarehouseSoapIn" />
+      <wsdl:output message="tns:wsOutstandingbyWarehouseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOfficeOutgoingForm_info">
+      <wsdl:input message="tns:wsRepOfficeOutgoingForm_infoSoapIn" />
+      <wsdl:output message="tns:wsRepOfficeOutgoingForm_infoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOfficeOutgoingForm_Add">
+      <wsdl:input message="tns:wsRepOfficeOutgoingForm_AddSoapIn" />
+      <wsdl:output message="tns:wsRepOfficeOutgoingForm_AddSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOffice_Info">
+      <wsdl:input message="tns:wsRepOffice_InfoSoapIn" />
+      <wsdl:output message="tns:wsRepOffice_InfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOffice_Update">
+      <wsdl:input message="tns:wsRepOffice_UpdateSoapIn" />
+      <wsdl:output message="tns:wsRepOffice_UpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipRec">
+      <wsdl:input message="tns:CheckShipRecSoapIn" />
+      <wsdl:output message="tns:CheckShipRecSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsReleaseHoldShipment">
+      <wsdl:input message="tns:wsReleaseHoldShipmentSoapIn" />
+      <wsdl:output message="tns:wsReleaseHoldShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipNoWarehouse">
+      <wsdl:input message="tns:CheckShipNoWarehouseSoapIn" />
+      <wsdl:output message="tns:CheckShipNoWarehouseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipHoldRec">
+      <wsdl:input message="tns:CheckShipHoldRecSoapIn" />
+      <wsdl:output message="tns:CheckShipHoldRecSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateShipNo">
+      <wsdl:input message="tns:CheckDuplicateShipNoSoapIn" />
+      <wsdl:output message="tns:CheckDuplicateShipNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsHoldShipment">
+      <wsdl:input message="tns:wsHoldShipmentSoapIn" />
+      <wsdl:output message="tns:wsHoldShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsReplaceShipment">
+      <wsdl:input message="tns:wsReplaceShipmentSoapIn" />
+      <wsdl:output message="tns:wsReplaceShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsReturnShipment">
+      <wsdl:input message="tns:wsReturnShipmentSoapIn" />
+      <wsdl:output message="tns:wsReturnShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipLostRec">
+      <wsdl:input message="tns:CheckShipLostRecSoapIn" />
+      <wsdl:output message="tns:CheckShipLostRecSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipReturnRec">
+      <wsdl:input message="tns:CheckShipReturnRecSoapIn" />
+      <wsdl:output message="tns:CheckShipReturnRecSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsReShipment">
+      <wsdl:input message="tns:wsReShipmentSoapIn" />
+      <wsdl:output message="tns:wsReShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckReShipRec">
+      <wsdl:input message="tns:CheckReShipRecSoapIn" />
+      <wsdl:output message="tns:CheckReShipRecSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsStockistPickUp_info">
+      <wsdl:input message="tns:wsStockistPickUp_infoSoapIn" />
+      <wsdl:output message="tns:wsStockistPickUp_infoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsStockistPicUp_Update">
+      <wsdl:input message="tns:wsStockistPicUp_UpdateSoapIn" />
+      <wsdl:output message="tns:wsStockistPicUp_UpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingPickUp_Report">
+      <wsdl:input message="tns:wsOutstandingPickUp_ReportSoapIn" />
+      <wsdl:output message="tns:wsOutstandingPickUp_ReportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsAdvanceShipment">
+      <wsdl:input message="tns:wsAdvanceShipmentSoapIn" />
+      <wsdl:output message="tns:wsAdvanceShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidProduct">
+      <wsdl:input message="tns:CheckvalidProductSoapIn" />
+      <wsdl:output message="tns:CheckvalidProductSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsStockCard">
+      <wsdl:input message="tns:wsStockCardSoapIn" />
+      <wsdl:output message="tns:wsStockCardSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsShipRemarkAmend">
+      <wsdl:input message="tns:wsShipRemarkAmendSoapIn" />
+      <wsdl:output message="tns:wsShipRemarkAmendSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsCancelShipment">
+      <wsdl:input message="tns:wsCancelShipmentSoapIn" />
+      <wsdl:output message="tns:wsCancelShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetStockRelease">
+      <wsdl:input message="tns:Ws_GetStockReleaseSoapIn" />
+      <wsdl:output message="tns:Ws_GetStockReleaseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_Reserved">
+      <wsdl:input message="tns:ws_ReservedSoapIn" />
+      <wsdl:output message="tns:ws_ReservedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WS_StarterKitLang">
+      <wsdl:input message="tns:WS_StarterKitLangSoapIn" />
+      <wsdl:output message="tns:WS_StarterKitLangSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetReserveRecord">
+      <wsdl:input message="tns:Ws_GetReserveRecordSoapIn" />
+      <wsdl:output message="tns:Ws_GetReserveRecordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_IndiaSearch">
+      <wsdl:input message="tns:ws_IndiaSearchSoapIn" />
+      <wsdl:output message="tns:ws_IndiaSearchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_rptPreCall">
+      <wsdl:input message="tns:ws_rptPreCallSoapIn" />
+      <wsdl:output message="tns:ws_rptPreCallSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WS_GetRepOfficeAmend">
+      <wsdl:input message="tns:WS_GetRepOfficeAmendSoapIn" />
+      <wsdl:output message="tns:WS_GetRepOfficeAmendSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WS_RepOfficePickAmend_Update">
+      <wsdl:input message="tns:WS_RepOfficePickAmend_UpdateSoapIn" />
+      <wsdl:output message="tns:WS_RepOfficePickAmend_UpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetEmailType">
+      <wsdl:input message="tns:ws_GetEmailTypeSoapIn" />
+      <wsdl:output message="tns:ws_GetEmailTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetAutoEmailHistory">
+      <wsdl:input message="tns:ws_GetAutoEmailHistorySoapIn" />
+      <wsdl:output message="tns:ws_GetAutoEmailHistorySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetAutoEmailSummary">
+      <wsdl:input message="tns:ws_GetAutoEmailSummarySoapIn" />
+      <wsdl:output message="tns:ws_GetAutoEmailSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_Update_AutoEmailSendFlag">
+      <wsdl:input message="tns:ws_Update_AutoEmailSendFlagSoapIn" />
+      <wsdl:output message="tns:ws_Update_AutoEmailSendFlagSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_UpdateTimeStamp">
+      <wsdl:input message="tns:ws_UpdateTimeStampSoapIn" />
+      <wsdl:output message="tns:ws_UpdateTimeStampSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetAutoEmailList">
+      <wsdl:input message="tns:ws_GetAutoEmailListSoapIn" />
+      <wsdl:output message="tns:ws_GetAutoEmailListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_CheckTimeStamp">
+      <wsdl:input message="tns:ws_CheckTimeStampSoapIn" />
+      <wsdl:output message="tns:ws_CheckTimeStampSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTimeStamp">
+      <wsdl:input message="tns:UpdateTimeStampSoapIn" />
+      <wsdl:output message="tns:UpdateTimeStampSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetShipmentInfo">
+      <wsdl:input message="tns:wsGetShipmentInfoSoapIn" />
+      <wsdl:output message="tns:wsGetShipmentInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetProductChangeReport">
+      <wsdl:input message="tns:wsGetProductChangeReportSoapIn" />
+      <wsdl:output message="tns:wsGetProductChangeReportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetReShipReport">
+      <wsdl:input message="tns:wsGetReShipReportSoapIn" />
+      <wsdl:output message="tns:wsGetReShipReportSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="WMSWebServiceHttpGet">
+    <wsdl:operation name="wsGetPO">
+      <wsdl:input message="tns:wsGetPOHttpGetIn" />
+      <wsdl:output message="tns:wsGetPOHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourier">
+      <wsdl:input message="tns:wsGetCourierHttpGetIn" />
+      <wsdl:output message="tns:wsGetCourierHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourierTemplate">
+      <wsdl:input message="tns:wsGetCourierTemplateHttpGetIn" />
+      <wsdl:output message="tns:wsGetCourierTemplateHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsShipReturn">
+      <wsdl:input message="tns:wsShipReturnHttpGetIn" />
+      <wsdl:output message="tns:wsShipReturnHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsReship">
+      <wsdl:input message="tns:wsReshipHttpGetIn" />
+      <wsdl:output message="tns:wsReshipHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Checkwarehouse">
+      <wsdl:input message="tns:CheckwarehouseHttpGetIn" />
+      <wsdl:output message="tns:CheckwarehouseHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidWarehouse">
+      <wsdl:input message="tns:CheckvalidWarehouseHttpGetIn" />
+      <wsdl:output message="tns:CheckvalidWarehouseHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingbyWarehouse">
+      <wsdl:input message="tns:wsOutstandingbyWarehouseHttpGetIn" />
+      <wsdl:output message="tns:wsOutstandingbyWarehouseHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOfficeOutgoingForm_info">
+      <wsdl:input message="tns:wsRepOfficeOutgoingForm_infoHttpGetIn" />
+      <wsdl:output message="tns:wsRepOfficeOutgoingForm_infoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOffice_Info">
+      <wsdl:input message="tns:wsRepOffice_InfoHttpGetIn" />
+      <wsdl:output message="tns:wsRepOffice_InfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipRec">
+      <wsdl:input message="tns:CheckShipRecHttpGetIn" />
+      <wsdl:output message="tns:CheckShipRecHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipNoWarehouse">
+      <wsdl:input message="tns:CheckShipNoWarehouseHttpGetIn" />
+      <wsdl:output message="tns:CheckShipNoWarehouseHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipHoldRec">
+      <wsdl:input message="tns:CheckShipHoldRecHttpGetIn" />
+      <wsdl:output message="tns:CheckShipHoldRecHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipLostRec">
+      <wsdl:input message="tns:CheckShipLostRecHttpGetIn" />
+      <wsdl:output message="tns:CheckShipLostRecHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipReturnRec">
+      <wsdl:input message="tns:CheckShipReturnRecHttpGetIn" />
+      <wsdl:output message="tns:CheckShipReturnRecHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckReShipRec">
+      <wsdl:input message="tns:CheckReShipRecHttpGetIn" />
+      <wsdl:output message="tns:CheckReShipRecHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsStockistPickUp_info">
+      <wsdl:input message="tns:wsStockistPickUp_infoHttpGetIn" />
+      <wsdl:output message="tns:wsStockistPickUp_infoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingPickUp_Report">
+      <wsdl:input message="tns:wsOutstandingPickUp_ReportHttpGetIn" />
+      <wsdl:output message="tns:wsOutstandingPickUp_ReportHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsAdvanceShipment">
+      <wsdl:input message="tns:wsAdvanceShipmentHttpGetIn" />
+      <wsdl:output message="tns:wsAdvanceShipmentHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidProduct">
+      <wsdl:input message="tns:CheckvalidProductHttpGetIn" />
+      <wsdl:output message="tns:CheckvalidProductHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsStockCard">
+      <wsdl:input message="tns:wsStockCardHttpGetIn" />
+      <wsdl:output message="tns:wsStockCardHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetStockRelease">
+      <wsdl:input message="tns:Ws_GetStockReleaseHttpGetIn" />
+      <wsdl:output message="tns:Ws_GetStockReleaseHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_Reserved">
+      <wsdl:input message="tns:ws_ReservedHttpGetIn" />
+      <wsdl:output message="tns:ws_ReservedHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetReserveRecord">
+      <wsdl:input message="tns:Ws_GetReserveRecordHttpGetIn" />
+      <wsdl:output message="tns:Ws_GetReserveRecordHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_rptPreCall">
+      <wsdl:input message="tns:ws_rptPreCallHttpGetIn" />
+      <wsdl:output message="tns:ws_rptPreCallHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WS_GetRepOfficeAmend">
+      <wsdl:input message="tns:WS_GetRepOfficeAmendHttpGetIn" />
+      <wsdl:output message="tns:WS_GetRepOfficeAmendHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetEmailType">
+      <wsdl:input message="tns:ws_GetEmailTypeHttpGetIn" />
+      <wsdl:output message="tns:ws_GetEmailTypeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_Update_AutoEmailSendFlag">
+      <wsdl:input message="tns:ws_Update_AutoEmailSendFlagHttpGetIn" />
+      <wsdl:output message="tns:ws_Update_AutoEmailSendFlagHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_UpdateTimeStamp">
+      <wsdl:input message="tns:ws_UpdateTimeStampHttpGetIn" />
+      <wsdl:output message="tns:ws_UpdateTimeStampHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_CheckTimeStamp">
+      <wsdl:input message="tns:ws_CheckTimeStampHttpGetIn" />
+      <wsdl:output message="tns:ws_CheckTimeStampHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTimeStamp">
+      <wsdl:input message="tns:UpdateTimeStampHttpGetIn" />
+      <wsdl:output message="tns:UpdateTimeStampHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetShipmentInfo">
+      <wsdl:input message="tns:wsGetShipmentInfoHttpGetIn" />
+      <wsdl:output message="tns:wsGetShipmentInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetProductChangeReport">
+      <wsdl:input message="tns:wsGetProductChangeReportHttpGetIn" />
+      <wsdl:output message="tns:wsGetProductChangeReportHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetReShipReport">
+      <wsdl:input message="tns:wsGetReShipReportHttpGetIn" />
+      <wsdl:output message="tns:wsGetReShipReportHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="WMSWebServiceHttpPost">
+    <wsdl:operation name="wsGetPO">
+      <wsdl:input message="tns:wsGetPOHttpPostIn" />
+      <wsdl:output message="tns:wsGetPOHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourier">
+      <wsdl:input message="tns:wsGetCourierHttpPostIn" />
+      <wsdl:output message="tns:wsGetCourierHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourierTemplate">
+      <wsdl:input message="tns:wsGetCourierTemplateHttpPostIn" />
+      <wsdl:output message="tns:wsGetCourierTemplateHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsShipReturn">
+      <wsdl:input message="tns:wsShipReturnHttpPostIn" />
+      <wsdl:output message="tns:wsShipReturnHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsReship">
+      <wsdl:input message="tns:wsReshipHttpPostIn" />
+      <wsdl:output message="tns:wsReshipHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Checkwarehouse">
+      <wsdl:input message="tns:CheckwarehouseHttpPostIn" />
+      <wsdl:output message="tns:CheckwarehouseHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidWarehouse">
+      <wsdl:input message="tns:CheckvalidWarehouseHttpPostIn" />
+      <wsdl:output message="tns:CheckvalidWarehouseHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingbyWarehouse">
+      <wsdl:input message="tns:wsOutstandingbyWarehouseHttpPostIn" />
+      <wsdl:output message="tns:wsOutstandingbyWarehouseHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOfficeOutgoingForm_info">
+      <wsdl:input message="tns:wsRepOfficeOutgoingForm_infoHttpPostIn" />
+      <wsdl:output message="tns:wsRepOfficeOutgoingForm_infoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOffice_Info">
+      <wsdl:input message="tns:wsRepOffice_InfoHttpPostIn" />
+      <wsdl:output message="tns:wsRepOffice_InfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipRec">
+      <wsdl:input message="tns:CheckShipRecHttpPostIn" />
+      <wsdl:output message="tns:CheckShipRecHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipNoWarehouse">
+      <wsdl:input message="tns:CheckShipNoWarehouseHttpPostIn" />
+      <wsdl:output message="tns:CheckShipNoWarehouseHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipHoldRec">
+      <wsdl:input message="tns:CheckShipHoldRecHttpPostIn" />
+      <wsdl:output message="tns:CheckShipHoldRecHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipLostRec">
+      <wsdl:input message="tns:CheckShipLostRecHttpPostIn" />
+      <wsdl:output message="tns:CheckShipLostRecHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipReturnRec">
+      <wsdl:input message="tns:CheckShipReturnRecHttpPostIn" />
+      <wsdl:output message="tns:CheckShipReturnRecHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckReShipRec">
+      <wsdl:input message="tns:CheckReShipRecHttpPostIn" />
+      <wsdl:output message="tns:CheckReShipRecHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsStockistPickUp_info">
+      <wsdl:input message="tns:wsStockistPickUp_infoHttpPostIn" />
+      <wsdl:output message="tns:wsStockistPickUp_infoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingPickUp_Report">
+      <wsdl:input message="tns:wsOutstandingPickUp_ReportHttpPostIn" />
+      <wsdl:output message="tns:wsOutstandingPickUp_ReportHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsAdvanceShipment">
+      <wsdl:input message="tns:wsAdvanceShipmentHttpPostIn" />
+      <wsdl:output message="tns:wsAdvanceShipmentHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidProduct">
+      <wsdl:input message="tns:CheckvalidProductHttpPostIn" />
+      <wsdl:output message="tns:CheckvalidProductHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsStockCard">
+      <wsdl:input message="tns:wsStockCardHttpPostIn" />
+      <wsdl:output message="tns:wsStockCardHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetStockRelease">
+      <wsdl:input message="tns:Ws_GetStockReleaseHttpPostIn" />
+      <wsdl:output message="tns:Ws_GetStockReleaseHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_Reserved">
+      <wsdl:input message="tns:ws_ReservedHttpPostIn" />
+      <wsdl:output message="tns:ws_ReservedHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetReserveRecord">
+      <wsdl:input message="tns:Ws_GetReserveRecordHttpPostIn" />
+      <wsdl:output message="tns:Ws_GetReserveRecordHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_rptPreCall">
+      <wsdl:input message="tns:ws_rptPreCallHttpPostIn" />
+      <wsdl:output message="tns:ws_rptPreCallHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WS_GetRepOfficeAmend">
+      <wsdl:input message="tns:WS_GetRepOfficeAmendHttpPostIn" />
+      <wsdl:output message="tns:WS_GetRepOfficeAmendHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetEmailType">
+      <wsdl:input message="tns:ws_GetEmailTypeHttpPostIn" />
+      <wsdl:output message="tns:ws_GetEmailTypeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_Update_AutoEmailSendFlag">
+      <wsdl:input message="tns:ws_Update_AutoEmailSendFlagHttpPostIn" />
+      <wsdl:output message="tns:ws_Update_AutoEmailSendFlagHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_UpdateTimeStamp">
+      <wsdl:input message="tns:ws_UpdateTimeStampHttpPostIn" />
+      <wsdl:output message="tns:ws_UpdateTimeStampHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ws_CheckTimeStamp">
+      <wsdl:input message="tns:ws_CheckTimeStampHttpPostIn" />
+      <wsdl:output message="tns:ws_CheckTimeStampHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTimeStamp">
+      <wsdl:input message="tns:UpdateTimeStampHttpPostIn" />
+      <wsdl:output message="tns:UpdateTimeStampHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetShipmentInfo">
+      <wsdl:input message="tns:wsGetShipmentInfoHttpPostIn" />
+      <wsdl:output message="tns:wsGetShipmentInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetProductChangeReport">
+      <wsdl:input message="tns:wsGetProductChangeReportHttpPostIn" />
+      <wsdl:output message="tns:wsGetProductChangeReportHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsGetReShipReport">
+      <wsdl:input message="tns:wsGetReShipReportHttpPostIn" />
+      <wsdl:output message="tns:wsGetReShipReportHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WMSWebServiceSoap" type="tns:WMSWebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="wsGetPO">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsGetPO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsShipOut">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsShipOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetShipmentInfo_bulk">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsGetShipmentInfo_bulk" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourier">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsGetCourier" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourierTemplate">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsGetCourierTemplate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsShipPack">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsShipPack" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsShipReturn">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsShipReturn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsReship">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsReship" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsShipUnPack">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsShipUnPack" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsTransferSalesOrder">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsTransferSalesOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Checkwarehouse">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/Checkwarehouse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidWarehouse">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckvalidWarehouse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsShipmentCheckStatus">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsShipmentCheckStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingbyWarehouse">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsOutstandingbyWarehouse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOfficeOutgoingForm_info">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsRepOfficeOutgoingForm_info" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOfficeOutgoingForm_Add">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsRepOfficeOutgoingForm_Add" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOffice_Info">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsRepOffice_Info" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOffice_Update">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsRepOffice_Update" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipRec">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckShipRec" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsReleaseHoldShipment">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsReleaseHoldShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipNoWarehouse">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckShipNoWarehouse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipHoldRec">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckShipHoldRec" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckDuplicateShipNo">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckDuplicateShipNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsHoldShipment">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsHoldShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsReplaceShipment">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsReplaceShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsReturnShipment">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsReturnShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipLostRec">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckShipLostRec" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipReturnRec">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckShipReturnRec" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsReShipment">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsReShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckReShipRec">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckReShipRec" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsStockistPickUp_info">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsStockistPickUp_info" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsStockistPicUp_Update">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsStockistPicUp_Update" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingPickUp_Report">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsOutstandingPickUp_Report" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsAdvanceShipment">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsAdvanceShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidProduct">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/CheckvalidProduct" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsStockCard">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsStockCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsShipRemarkAmend">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsShipRemarkAmend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsCancelShipment">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsCancelShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetStockRelease">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/Ws_GetStockRelease" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_Reserved">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_Reserved" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WS_StarterKitLang">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/WS_StarterKitLang" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetReserveRecord">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/Ws_GetReserveRecord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_IndiaSearch">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_IndiaSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_rptPreCall">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_rptPreCall" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WS_GetRepOfficeAmend">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/WS_GetRepOfficeAmend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WS_RepOfficePickAmend_Update">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/WS_RepOfficePickAmend_Update" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetEmailType">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_GetEmailType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetAutoEmailHistory">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_GetAutoEmailHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetAutoEmailSummary">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_GetAutoEmailSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_Update_AutoEmailSendFlag">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_Update_AutoEmailSendFlag" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_UpdateTimeStamp">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_UpdateTimeStamp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetAutoEmailList">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_GetAutoEmailList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_CheckTimeStamp">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/ws_CheckTimeStamp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTimeStamp">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/UpdateTimeStamp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetShipmentInfo">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsGetShipmentInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetProductChangeReport">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsGetProductChangeReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetReShipReport">
+      <soap:operation soapAction="http://tempuri.org/WMSWebService/WMSWebService/wsGetReShipReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WMSWebServiceHttpGet" type="tns:WMSWebServiceHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="wsGetPO">
+      <http:operation location="/wsGetPO" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourier">
+      <http:operation location="/wsGetCourier" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourierTemplate">
+      <http:operation location="/wsGetCourierTemplate" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsShipReturn">
+      <http:operation location="/wsShipReturn" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsReship">
+      <http:operation location="/wsReship" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Checkwarehouse">
+      <http:operation location="/Checkwarehouse" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidWarehouse">
+      <http:operation location="/CheckvalidWarehouse" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingbyWarehouse">
+      <http:operation location="/wsOutstandingbyWarehouse" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOfficeOutgoingForm_info">
+      <http:operation location="/wsRepOfficeOutgoingForm_info" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOffice_Info">
+      <http:operation location="/wsRepOffice_Info" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipRec">
+      <http:operation location="/CheckShipRec" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipNoWarehouse">
+      <http:operation location="/CheckShipNoWarehouse" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipHoldRec">
+      <http:operation location="/CheckShipHoldRec" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipLostRec">
+      <http:operation location="/CheckShipLostRec" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipReturnRec">
+      <http:operation location="/CheckShipReturnRec" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckReShipRec">
+      <http:operation location="/CheckReShipRec" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsStockistPickUp_info">
+      <http:operation location="/wsStockistPickUp_info" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingPickUp_Report">
+      <http:operation location="/wsOutstandingPickUp_Report" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsAdvanceShipment">
+      <http:operation location="/wsAdvanceShipment" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidProduct">
+      <http:operation location="/CheckvalidProduct" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsStockCard">
+      <http:operation location="/wsStockCard" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetStockRelease">
+      <http:operation location="/Ws_GetStockRelease" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_Reserved">
+      <http:operation location="/ws_Reserved" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetReserveRecord">
+      <http:operation location="/Ws_GetReserveRecord" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_rptPreCall">
+      <http:operation location="/ws_rptPreCall" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WS_GetRepOfficeAmend">
+      <http:operation location="/WS_GetRepOfficeAmend" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetEmailType">
+      <http:operation location="/ws_GetEmailType" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_Update_AutoEmailSendFlag">
+      <http:operation location="/ws_Update_AutoEmailSendFlag" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_UpdateTimeStamp">
+      <http:operation location="/ws_UpdateTimeStamp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_CheckTimeStamp">
+      <http:operation location="/ws_CheckTimeStamp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTimeStamp">
+      <http:operation location="/UpdateTimeStamp" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetShipmentInfo">
+      <http:operation location="/wsGetShipmentInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetProductChangeReport">
+      <http:operation location="/wsGetProductChangeReport" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetReShipReport">
+      <http:operation location="/wsGetReShipReport" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WMSWebServiceHttpPost" type="tns:WMSWebServiceHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="wsGetPO">
+      <http:operation location="/wsGetPO" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourier">
+      <http:operation location="/wsGetCourier" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetCourierTemplate">
+      <http:operation location="/wsGetCourierTemplate" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsShipReturn">
+      <http:operation location="/wsShipReturn" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsReship">
+      <http:operation location="/wsReship" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Checkwarehouse">
+      <http:operation location="/Checkwarehouse" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidWarehouse">
+      <http:operation location="/CheckvalidWarehouse" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingbyWarehouse">
+      <http:operation location="/wsOutstandingbyWarehouse" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOfficeOutgoingForm_info">
+      <http:operation location="/wsRepOfficeOutgoingForm_info" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRepOffice_Info">
+      <http:operation location="/wsRepOffice_Info" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipRec">
+      <http:operation location="/CheckShipRec" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipNoWarehouse">
+      <http:operation location="/CheckShipNoWarehouse" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipHoldRec">
+      <http:operation location="/CheckShipHoldRec" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipLostRec">
+      <http:operation location="/CheckShipLostRec" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckShipReturnRec">
+      <http:operation location="/CheckShipReturnRec" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckReShipRec">
+      <http:operation location="/CheckReShipRec" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsStockistPickUp_info">
+      <http:operation location="/wsStockistPickUp_info" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsOutstandingPickUp_Report">
+      <http:operation location="/wsOutstandingPickUp_Report" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsAdvanceShipment">
+      <http:operation location="/wsAdvanceShipment" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckvalidProduct">
+      <http:operation location="/CheckvalidProduct" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsStockCard">
+      <http:operation location="/wsStockCard" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetStockRelease">
+      <http:operation location="/Ws_GetStockRelease" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_Reserved">
+      <http:operation location="/ws_Reserved" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Ws_GetReserveRecord">
+      <http:operation location="/Ws_GetReserveRecord" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_rptPreCall">
+      <http:operation location="/ws_rptPreCall" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WS_GetRepOfficeAmend">
+      <http:operation location="/WS_GetRepOfficeAmend" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_GetEmailType">
+      <http:operation location="/ws_GetEmailType" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_Update_AutoEmailSendFlag">
+      <http:operation location="/ws_Update_AutoEmailSendFlag" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_UpdateTimeStamp">
+      <http:operation location="/ws_UpdateTimeStamp" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ws_CheckTimeStamp">
+      <http:operation location="/ws_CheckTimeStamp" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTimeStamp">
+      <http:operation location="/UpdateTimeStamp" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetShipmentInfo">
+      <http:operation location="/wsGetShipmentInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetProductChangeReport">
+      <http:operation location="/wsGetProductChangeReport" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsGetReShipReport">
+      <http:operation location="/wsGetReShipReport" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WMSWebService">
+    <wsdl:port name="WMSWebServiceSoap" binding="tns:WMSWebServiceSoap">
+      <soap:address location="http://192.168.6.67/SOMSQNWebService/WMSWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WMSWebServiceHttpGet" binding="tns:WMSWebServiceHttpGet">
+      <http:address location="http://192.168.6.67/SOMSQNWebService/WMSWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WMSWebServiceHttpPost" binding="tns:WMSWebServiceHttpPost">
+      <http:address location="http://192.168.6.67/SOMSQNWebService/WMSWebService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,30 @@
+//--------------------------------------------------------------------------------
+// <Customization> 
+//     Created: Tuesday October 21, 2008  
+//
+//     This file can be used to save custom user code and 
+//     won't be over-written in subsequent runs if renamed 
+//     from SqlInventoryProvider.txt 
+//
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//
+// </Customization>  
+//--------------------------------------------------------------------------------
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using QI;
+
+namespace QI.DAL.Entity
+{
+    internal partial class DNHeaderDetails : DataAccess
+    {
+        #region ListDNHeaderDetails custom collection
+        public partial class ListDNHeaderDetails : List<DNHeaderDetails>
+        {
+		// your user cutom code for ListDNHeader goes here
+        }
+        #endregion  
+    }
+}

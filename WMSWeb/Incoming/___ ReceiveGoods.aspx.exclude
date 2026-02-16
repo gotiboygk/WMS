@@ -1,0 +1,326 @@
+<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="___ ReceiveGoods.aspx.cs" Inherits="QI.UI.Admin.Admin_Incoming_Receive_goods" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">
+    <div class="Section">Receive Goods</div>
+     <asp:Button id="btnAdd" Text="Back to list" CausesValidation="false" CssClass="xTextBox" runat="server" ToolTip="Back to list" OnClick="btnAdd_Click" />
+    <p></p>
+     
+         <p></p>
+        <asp:Repeater ID="rptHeader" runat="server" DataSourceID="objOrderHeader">
+             <ItemTemplate>
+                    <table style="border-collapse:collapse;"  cellpadding="4" cellspacing="4" border="0" width="100%" >
+                      <tr>
+                        <td colspan="2">
+                          <strong>Trans ID : <font color="red"><%# Eval("OrderNo") %>  </font> </strong>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2">
+                          <strong>Supplier :</strong>  <%# Convert.ToInt32(Eval("SubOrderType"))==Convert.ToInt32(QI.SubOrderType.StockTransferIn) ?  Eval("WarehouseSupplimentByToWarehouseSupplimentID.DefaultLookUpText") : Eval("SupplierBySupplierID.DefaultLookUpText") %>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td width="50%">
+                          <strong>Receive Date : </strong> <%# Eval("OrderDate", "{0:d}") %> 
+                        </td>
+                        <td >
+                          <strong>Document Ref. : </strong> <%# Eval("DocumentReference")%> 
+                        </td>
+                      </tr>
+                      <tr>
+                        <td width="50%">
+                          <strong>External Ref. :</strong>  <%# Eval("ExternalReference") %> 
+                        </td>
+                        <td >
+                          <strong>Air Way Bill No. : </strong> <%# Eval("ForwardOrderRef")%> 
+                        </td>
+                      </tr>
+                    </table>           
+                </ItemTemplate>  
+         </asp:Repeater>         
+         <p></p>
+          <asp:ObjectDataSource ID="objOrderHeader" runat="server" 
+            SelectMethod="GetOrderHeaderByID"  
+            TypeName="QI.BLL.WMS.OrderHeader" > 
+         <SelectParameters>
+           <asp:QueryStringParameter Name="orderHeaderID" QueryStringField="vikatakavi" Type="Int64" />
+         </SelectParameters>       
+        </asp:ObjectDataSource> 
+    
+<asp:UpdatePanel ID="updPanel" RenderMode="Inline" runat="server" UpdateMode="Conditional">
+    <ContentTemplate>
+     
+   <asp:GridView ID="gvwOrderLine" runat="server" DataKeyNames="OrderLineID" 
+          AutoGenerateColumns="False" DataSourceID="objOrderLine" 
+          BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view" 
+          OnRowCreated="gvwOrderLine_RowCreated" 
+          OnRowCommand="gvwOrderLine_RowCommand"
+          OnDataBound="gvwOrderLine_DataBound"
+          onrowdatabound="gvwOrderLine_RowDataBound" >
+          <RowStyle VerticalAlign="top" />
+          <Columns>
+             <asp:TemplateField >
+               <HeaderTemplate>
+                  <input id="chkAll"  onclick="CheckAll(this);" type="checkbox" />
+               </HeaderTemplate>
+               <ItemStyle HorizontalAlign="Center" />
+                <ItemTemplate>
+                    <asp:CheckBox  onclick="CheckChanged();" ID="chkCheck" runat="server" />                    
+                </ItemTemplate>
+            </asp:TemplateField>
+            <asp:TemplateField>
+             <ItemTemplate>
+                 <asp:HiddenField ID="hdnRemarks"  runat="server" />
+                 <asp:Button ID="btnSplit"   runat="server" CausesValidation="false" CssClass="xTextBox" Text="Remarks" />
+                  <asp:Button ID="btnSplit1" OnClientClick='<%# ViewShip(Eval("OrderLineID").ToString()) %>' runat="server" CausesValidation="false" CssClass="xTextBox" Text="Split" />
+             </ItemTemplate>            
+            </asp:TemplateField>   
+<asp:TemplateField  HeaderText="Product" SortExpression="ProductSupplimentID"><ItemTemplate>
+   <a class="PopInventory" href="javascript:parent.GetInventoryPopup('<%# Eval("ProductSupplimentID") %>');" >
+       <%#Eval("ProductSupplimentByProductSupplimentID.DefaultLookUpText")%>
+   </a>       
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Qty" SortExpression="Quantity" ><ItemTemplate>
+                    <asp:Label ID="lblQuantity" Text='<%# Eval("Quantity") %>' runat="server" ></asp:Label>
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Sub Product" SortExpression="SubProductSupplimentID"><ItemTemplate>
+   <a class="PopInventory" href="javascript:parent.GetInventoryPopup('<%# Eval("SubProductSupplimentID") %>');" >
+       <%#Eval("ProductSupplimentBySubProductSupplimentID.DefaultLookUpText")%>
+   </a>         
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Sub Qty" SortExpression="Quantity" ><ItemTemplate>
+                    <asp:Label ID="lblSubQuantity" Text='<%# Eval("SubQuantity") %>' runat="server" ></asp:Label>  <%#Eval("ProductSupplimentBySubProductSupplimentID.UnitOfMeasureByStorageUOM.DefaultLookUpText")%>
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Confirm Qty" SortExpression="Status" >
+<ItemTemplate>
+<asp:TextBox id="txtQuantity" ReadOnly="false" Text='<%# Eval("SubQuantity") %>'  Columns="6" Rows="1" TextMode="SingleLine" MaxLength="10" CssClass="xTextBox" runat="server"/> 
+<asp:RegularExpressionValidator ID="revQuantity" EnableClientScript="true" SetFocusOnError="true"
+ ValidationExpression=".{1,10}$" ControlToValidate="txtQuantity" Display="None" 
+ ErrorMessage=" Field is greater than 10 characters" runat="server" /> 
+ <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevQuantity" TargetControlID="revQuantity" 
+ HighlightCssClass="xError" /> <asp:CompareValidator ID="cvQuantity" EnableClientScript="true" 
+ SetFocusOnError="true" Display="None" ControlToValidate="txtQuantity" Operator="DataTypeCheck" 
+ Type="Integer" ErrorMessage=" Please enter a valid Integer datatype" runat="server" />
+  <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvQuantity" TargetControlID="cvQuantity" 
+  HighlightCssClass="xError" /> 
+  <asp:CompareValidator ID="cvQty" EnableClientScript="true" 
+  SetFocusOnError="true" Display="None" ControlToValidate="txtQuantity" Operator="LessThanEqual" 
+  Type="Integer" ErrorMessage='<%# String.Format("You can not receive more than {0} Items",Convert.ToInt32(Eval("OrderLineByParentID.SubQuantity")) - (Convert.ToInt32(Eval("OrderLineByParentID.ReceivedQty")) - Convert.ToInt32(Eval("SubQuantity")))) %>' runat="server" valuetocompare='<%# String.Format("{0}",Convert.ToInt32(Eval("OrderLineByParentID.SubQuantity")) - (Convert.ToInt32(Eval("OrderLineByParentID.ReceivedQty"))- Convert.ToInt32(Eval("SubQuantity")))) %>' />
+   <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvQty" TargetControlID="cvQty" HighlightCssClass="xError" />
+   
+   <asp:CompareValidator ID="cvAboveZero" EnableClientScript="true" 
+  SetFocusOnError="true" Display="None" ControlToValidate="txtQuantity" Operator="GreaterThanEqual" 
+  Type="Integer" ErrorMessage="You can not receive less than Zero items" runat="server" valuetocompare="0" />
+   <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvAboveZero" TargetControlID="cvAboveZero" HighlightCssClass="xError" />
+    
+</ItemTemplate>
+</asp:TemplateField>
+ <asp:TemplateField HeaderText="UOM">
+ <ItemTemplate>
+     <asp:DropDownList ID="ddlUOM" runat="server"  CssClass="xTextBox"
+      DataTextField="UOM"
+                      DataValueField="UOMID">  
+          
+     </asp:DropDownList>
+ </ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField HeaderText="Storage Type">
+ <ItemTemplate>
+    <asp:UpdatePanel ID="updPanelLoc" RenderMode="Inline" runat="server" UpdateMode="Conditional">
+      <ContentTemplate>
+        <div>
+         <asp:DropDownList ID = "ddlStorageType"
+                      DataSourceID="objStorageTypeList"
+                      DataTextField="DefaultLookUpText"
+                      DataValueField="StorageTypeID"
+                      AutoPostBack="True"
+                      EnableViewState="true"
+                      runat="server"
+                      CssClass="xTextBox"
+                      OnSelectedIndexChanged="ddlStorageType_SelectedIndexChanged"
+                      AppendDataBoundItems="true" >
+                      <asp:ListItem Value="">Select Here</asp:ListItem>
+        </asp:DropDownList>
+        <asp:DropDownList ID = "ddlLocation" Visible="false"
+                      DataTextField="DefaultLookUpTextWithSpace"
+                      DataValueField="LocationID"
+                      AutoPostBack="False"
+                      EnableViewState="true"
+                      runat="server"
+                      CssClass="xTextBox"
+                      AppendDataBoundItems="true" >
+                      <asp:ListItem Value="">Auto Location</asp:ListItem>
+    </asp:DropDownList> 
+       </div>
+      </ContentTemplate>
+    </asp:UpdatePanel>
+ </ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField HeaderText="Stock Type">
+ <ItemTemplate>
+     <asp:UpdatePanel ID="updPanel" RenderMode="Inline" runat="server" UpdateMode="Conditional">
+      <ContentTemplate>
+        <asp:DropDownList runat="server" ID="ddlStockType" 
+                      DataSourceID="objStockTypeList"
+                      DataTextField="DefaultLookUpText"
+                      DataValueField="StockTypeId"
+                      AutoPostBack="True"
+                      EnableViewState="true"
+                      CssClass="xTextBox"
+                      AppendDataBoundItems="true"
+        OnSelectedIndexChanged="ddlStockType_SelectedIndexChanged">
+        <asp:ListItem Value="">Select Here</asp:ListItem>
+        </asp:DropDownList>
+        <asp:DropDownList ID="ddlSubStockType" Visible="false"
+                      DataTextField="DefaultLookUpText"
+                      DataValueField="StockTypeId"
+                      EnableViewState="true"
+                      runat="server"
+                      CssClass="xTextBox">
+        </asp:DropDownList>
+      </ContentTemplate>
+     </asp:UpdatePanel>
+ </ItemTemplate>
+</asp:TemplateField>
+
+
+<asp:TemplateField  HeaderText="Batch No">
+<ItemTemplate>
+    <asp:TextBox ID="txtBatchNo" MaxLength="10" Width="50px"  CssClass="xTextBox" runat="server"></asp:TextBox>
+</ItemTemplate>
+</asp:TemplateField>
+
+<asp:TemplateField  HeaderText="Lot No">
+<ItemTemplate>
+    <asp:TextBox ID="txtLotNo" MaxLength="10" Width="50px"  CssClass="xTextBox" runat="server"></asp:TextBox>
+</ItemTemplate>
+</asp:TemplateField>
+
+
+<asp:TemplateField  HeaderText="Status" SortExpression="Status" >
+<ItemTemplate>
+   <asp:Label ID="lblStatus" Text='<%# Eval("Status") %>' runat="server" ></asp:Label>
+ </ItemTemplate>
+ </asp:TemplateField>
+</Columns>
+<EmptyDataTemplate>
+<strong>No Unloaded Goods to show.</strong>
+</EmptyDataTemplate>
+</asp:GridView>
+
+ <asp:ObjectDataSource ID="objOrderLine" runat="server" 
+        SelectMethod="GetOrderLines"
+        SelectCountMethod="GetOrderLinesCount"  
+        TypeName="QI.BLL.WMS.OrderLine" >
+       <SelectParameters>
+         <asp:QueryStringParameter Name="orderHeaderID" QueryStringField="vikatakavi" />
+         <asp:Parameter Name="status" Type="String" DefaultValue="Unloaded" />
+         <asp:SessionParameter SessionField="WarehouseID" Name="warehouseSupplimentID" Type="Int64" />          
+     </SelectParameters>   
+    </asp:ObjectDataSource>
+    
+     <asp:ObjectDataSource ID="objStorageTypeList" runat="server" 
+        SelectMethod="GetStorageTypes"
+        TypeName="QI.BLL.WMS.StorageType"></asp:ObjectDataSource>
+        
+        <asp:ObjectDataSource ID="objStockTypeList" runat="server" 
+    SelectMethod="GetStockTypes"
+    TypeName="QI.BLL.WMS.StockType"></asp:ObjectDataSource> 
+    
+  </ContentTemplate> 
+    <Triggers>
+        <asp:AsyncPostBackTrigger ControlID="btnRefresh" />
+     </Triggers>
+</asp:UpdatePanel>
+     <asp:UpdateProgress ID="udProgress" runat="server" DisplayAfter="100" Visible="true" DynamicLayout="true">
+                <ProgressTemplate>
+                    <img border="0" src="../Images/Global/ProgressIndicator.gif" />
+                </ProgressTemplate>
+            </asp:UpdateProgress>                
+ <br />
+ 
+ <asp:Button ID="btnPrint"  ToolTip="Unload List"  Text="Print Unload List" CssClass="xTextBox" runat="server"/>
+ &nbsp;
+ <asp:Button ID="btnPutawayList"  Visible="false" ToolTip="Putaway list"  Text="Print Putaway List" CssClass="xTextBox" runat="server"/>
+ &nbsp;
+ <asp:Button ID="btnReceive"  Font-Bold="true" ToolTip="Items Received"  Text="Putaway" CssClass="xTextBox" runat="server" onclick="btnReceive_Click" />  
+ &nbsp;
+ <asp:Button ID="btnLMID"  Visible="false" ToolTip="Putaway LMID"  Text="Print Putaway LMID" CssClass="xTextBox" runat="server"/>
+   <asp:Button ID="btnRefresh" style="display:none;" runat="server" CausesValidation="false" CssClass="xTextBox" Text="Refresh" OnClick="btnRefresh_Click" />
+ <script language="javascript" type="text/javascript">
+
+function CheckAll( checkAllBox )                     
+ {                             
+ //var frm = document.forms['aspnetForm'];         
+ var ChkState=checkAllBox.checked;
+
+ for(i=0;i< theForm.length;i++)                               
+ {                                                                
+        e=theForm.elements[i];                                 
+       if(e.type=='checkbox' && e.name.indexOf('chkCheck') != -1)
+           e.checked= ChkState ;     
+                           
+  }
+                                                             
+ }  
+ 
+ function CheckChanged()                                
+{                                                                
+// var frm = document.forms['aspnetForm'];                             
+  var boolAllChecked;                                         
+  boolAllChecked=true;
+                                   
+  for(i=0;i< theForm.length;i++)                               
+  {                                                               
+   e=theForm.elements[i];                                        
+  if ( e.type=='checkbox' && e.name.indexOf('chkCheck') != -1 )
+     if(e.checked== false)                               
+      {                                                            
+        boolAllChecked=false;                              
+        break;                                                  
+    }                                                            
+ }                                                                 
+
+     if( boolAllChecked==false) 
+      {     
+        document.getElementById("chkAll").checked= false ;                                       
+      }
+     else 
+      {                                                       
+        document.getElementById("chkAll").checked= true; 
+        
+      }                                                      
+ }
+ 
+ function printme()
+ {
+   document.getElementById("divNonprint").style.display="none";
+   window.print();
+   document.getElementById("divNonprint").style.display="inline";
+   return false;
+ }
+ 
+  function OrderSplit(src)
+  {
+    parent.GetParentModelPopup1("Split Orderline","<iframe src='Incoming/SplitOrder.aspx?chld_id="+ window.frameElement.id +"&vikatakavi=" + src + "' width='100%' height='500px' title='PO received details' ></iframe>"); 
+    return false;
+  }    
+      
+ function openWindow(src)
+ {
+   window.open("../Reports/LineRemarks.aspx?client=" + src, src, "height=250px, width=220px,scrollbars=no, toolbar=no,location=no, resizable=0");
+ }
+ </script>
+<script language="javascript" type="text/javascript" >
+          function Refresh()
+          {
+            document.getElementById("ctl00_MainContent_btnRefresh").click();
+          }
+        </script>
+</asp:Content>

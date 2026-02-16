@@ -1,0 +1,2345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="wsProcessGI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGIResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIPickup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIPickupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGIPickupResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsCompleteGI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsCompleteGIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsCompleteGIResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIReverse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIReverseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGIReverseResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIReturnFromCust">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="giDetails">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIReturnFromCustResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGIReturnFromCustResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIStockScrapping">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="giDetails">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIStockScrappingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGIStockScrappingResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIPost">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="giPosts" type="tns:ArrayOfGIPost" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfGIPost">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GIPost" nillable="true" type="tns:GIPost" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GIPost">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:UpdateWSBase">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="DeliveryOrder" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Remarks" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SAPItemNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StorageLocation" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CourierID" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+              <s:element minOccurs="0" maxOccurs="1" name="AirWayBillNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SORefNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="UpdateWSBase">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="SOMSID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorDesc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GRUpdate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:UpdateWSBase">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="MovementType" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MovementCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MovementDoc" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialDocumentNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="OrgMaterialDocumentNo" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="PONo" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="ItemNoOfPO" type="s:long" />
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialCodeFG" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialCodeComponent" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="QuantityFG" type="s:decimal" />
+              <s:element minOccurs="1" maxOccurs="1" name="QuantityComponent" type="s:decimal" />
+              <s:element minOccurs="0" maxOccurs="1" name="StorageLoc" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Plant" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="wsProcessGIPostResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGIPostResult" type="tns:ArrayOfGIPost" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGIUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="giUpdates" type="tns:ArrayOfGIUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfGIUpdate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GIUpdate" nillable="true" type="tns:GIUpdate" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GIUpdate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:UpdateWSBase">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="MovementType" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShipmentNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Indictor" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SalesOrderNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SalesOrderMaterialNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Quantity" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StorageLocation" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DONo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="PGINo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DocNo" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="wsProcessGIUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGIUpdateResult" type="tns:ArrayOfGIUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsCheckAllowGIDeliveryOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="items" type="tns:ArrayOfSOListDisplayDTO" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSOListDisplayDTO">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SOListDisplayDTO" nillable="true" type="tns:SOListDisplayDTO" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SOListDisplayDTO">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ShipNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RowIndex" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsError" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ToolTip" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="wsCheckAllowGIDeliveryOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsCheckAllowGIDeliveryOrderResult" type="tns:ArrayOfSOListDisplayDTO" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGR">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="movementType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataSet">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGRResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGRResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGRWORef">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataSet">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGRWORefResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGRWORefResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessGRUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mySAPGoodsReceipts" type="tns:ArrayOfGRUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfGRUpdate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GRUpdate" nillable="true" type="tns:GRUpdate" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="wsProcessGRUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessGRUpdateResult" type="tns:ArrayOfGRUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessKitting">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessKittingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessKittingResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessKittingUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mySAPKittings" type="tns:ArrayOfKTUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfKTUpdate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="KTUpdate" nillable="true" type="tns:KTUpdate" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="KTUpdate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:UpdateWSBase">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="DocNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MovementType" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Plant" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="MaterialCode" type="s:long" />
+              <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:decimal" />
+              <s:element minOccurs="0" maxOccurs="1" name="UnitOfMeasurement" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StorageLoc" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="wsProcessKittingUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessKittingUpdateResult" type="tns:ArrayOfKTUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessST">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="movementType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSTResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSTUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mySAPStocksTransfers" type="tns:ArrayOfSTUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTUpdate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STUpdate" nillable="true" type="tns:STUpdate" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STUpdate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:UpdateWSBase">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="MovementType" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MovementCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MovementDoc" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="MaterialCode" type="s:long" />
+              <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:decimal" />
+              <s:element minOccurs="0" maxOccurs="1" name="SenderPlant" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SenderStorageLoc" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReceivingPlant" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ReceivingStorageLoc" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialDocumentNo" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="wsProcessSTUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSTUpdateResult" type="tns:ArrayOfSTUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessPO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="poDetails" type="tns:ArrayOfPODetail" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfPODetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PODetail" nillable="true" type="tns:PODetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PODetail">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PODoc" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="PODocDetail" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="POType" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="VendorAcctNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="VendorName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemNoOfPO" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReturnIndicator" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeleteIndicator" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MaterialCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MaterialDesc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemCat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AcctCat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StorageLocation" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="POQty" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="POUOM" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorDesc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="wsProcessPOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessPOResult" type="tns:ArrayOfPODetail" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSOPost">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="soPostUpdates" type="tns:ArrayOfSOPostUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSOPostUpdate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SOPostUpdate" nillable="true" type="tns:SOPostUpdate" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SOPostUpdate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:UpdateWSBase">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="DocType" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SOMSRefNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Currency" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address1" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Address2" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ZipCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="OutputTaxCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="OutputTax" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DiscountCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Discount" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ShippingCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Shipping" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ItemRefNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ComboProductCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ItemCategory" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Quantity" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="UnitOfMeasure" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="MaterialAmount" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="LineDiscountCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="LineDiscount" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="StorageLocation" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SONo" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="wsProcessSOPostResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSOPostResult" type="tns:ArrayOfSOPostUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSOUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="soPostUpdates" type="tns:ArrayOfSOPostUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSOUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSOUpdateResult" type="tns:ArrayOfSOPostUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesOrderSAP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesOrderSAPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSalesOrderSAPResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesEVO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesEVOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSalesEVOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesMigration">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesMigrationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSalesMigrationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSAPVirtual">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSAPVirtualResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSAPVirtualResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessShipmentReturn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dsDataSet">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessShipmentReturnResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessShipmentReturnResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessReshipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessReshipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessReshipmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessReshipmentByOldShipNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessReshipmentByOldShipNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessReshipmentByOldShipNoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesOrderExport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesOrderExportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSalesOrderExportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesOrderExportByShipNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessSalesOrderExportByShipNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessSalesOrderExportByShipNoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRetrieveSOMSSalesOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="auditlogID" nillable="true" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="startdate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="enddate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsRetrieveSOMSSalesOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsRetrieveSOMSSalesOrderResult" type="tns:ArrayOfSOMS_Export_SalesOrder" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSOMS_Export_SalesOrder">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SOMS_Export_SalesOrder" nillable="true" type="tns:SOMS_Export_SalesOrder" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SOMS_Export_SalesOrder">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SOMSID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AuditLogNo_X" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="SOMSReferrenceNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IRID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerCode" type="s1:char" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Currency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Addr1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Addr2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Zipcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OutputTaxCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="OutputTax" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="DiscountCodeHeader" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Discountheader" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ShippingCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ShippingAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="Itemno" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="MaterialCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ComboProduct" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemCategory" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UnitMeasurement" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MaterialAmount" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="DiscountCodeline" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DiscountLine" nillable="true" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="StorageLocation" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ShipNo" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="wsProcessMaintainSalesOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="auditlogID" nillable="true" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="startdate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="enddate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessMaintainSalesOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessMaintainSalesOrderResult" type="tns:ArrayOfSOMS_Export_SalesOrder" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessIRCA">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessIRCAResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessIRCAResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessIRCAUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="irAddressUpdate" type="tns:ArrayOfIRAddressUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfIRAddressUpdate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="IRAddressUpdate" nillable="true" type="tns:IRAddressUpdate" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="IRAddressUpdate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:SOMSEntityBase">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="mySAP_IRAddressID" type="s:long" />
+              <s:element minOccurs="0" maxOccurs="1" name="SAPSalesOrderNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Addr1" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="Addr2" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="ZipCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DocumentNo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="TransactionDate" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="SOMSEntityBase" abstract="true">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SOMSID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorDesc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="wsProcessIRCAUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessIRCAUpdateResult" type="tns:ArrayOfIRAddressUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessChgSLoc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="dataset">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="updatedBy" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessChgSLocResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessChgSLocResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsProcessChgSLocUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="chgSLocUpdates" type="tns:ArrayOfChgSLocUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfChgSLocUpdate">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ChgSLocUpdate" nillable="true" type="tns:ChgSLocUpdate" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ChgSLocUpdate">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:SOMSEntityBase">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="SAPSONo" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="SAPSOMaterialNo" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="MaterialCode" type="s:long" />
+              <s:element minOccurs="0" maxOccurs="1" name="StoargeLocation" type="s:string" />
+              <s:element minOccurs="0" maxOccurs="1" name="DocumentNo" type="s:string" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="wsProcessChgSLocUpdateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsProcessChgSLocUpdateResult" type="tns:ArrayOfChgSLocUpdate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsMaterialMaster">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MMDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsMaterialMasterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsMaterialMasterResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsVendorMaster">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="VMDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsVendorMasterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsVendorMasterResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsBOMMaster">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MaterialCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MaterialDesc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BOM" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BOMDetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="wsBOMMasterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="wsBOMMasterResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="char">
+        <s:restriction base="s:unsignedShort" />
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="wsProcessGISoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGI" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGISoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGIResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIPickupSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGIPickup" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIPickupSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGIPickupResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsCompleteGISoapIn">
+    <wsdl:part name="parameters" element="tns:wsCompleteGI" />
+  </wsdl:message>
+  <wsdl:message name="wsCompleteGISoapOut">
+    <wsdl:part name="parameters" element="tns:wsCompleteGIResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIReverseSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGIReverse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIReverseSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGIReverseResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIReturnFromCustSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGIReturnFromCust" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIReturnFromCustSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGIReturnFromCustResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIStockScrappingSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGIStockScrapping" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIStockScrappingSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGIStockScrappingResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIPostSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGIPost" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIPostSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGIPostResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGIUpdate" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGIUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGIUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsCheckAllowGIDeliveryOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:wsCheckAllowGIDeliveryOrder" />
+  </wsdl:message>
+  <wsdl:message name="wsCheckAllowGIDeliveryOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:wsCheckAllowGIDeliveryOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGRSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGR" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGRSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGRResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGRWORefSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGRWORef" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGRWORefSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGRWORefResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGRUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessGRUpdate" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessGRUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessGRUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessKittingSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessKitting" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessKittingSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessKittingResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessKittingUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessKittingUpdate" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessKittingUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessKittingUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSTSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessST" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSTSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSTResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSTUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSTUpdate" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSTUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSTUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessPOSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessPO" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessPOSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessPOResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSOSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSO" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSOSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSOResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSOPostSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSOPost" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSOPostSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSOPostResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSOUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSOUpdate" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSOUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSOUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesOrderSAPSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesOrderSAP" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesOrderSAPSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesOrderSAPResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesEVOSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesEVO" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesEVOSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesEVOResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesMigrationSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesMigration" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesMigrationSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesMigrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSAPVirtualSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSAPVirtual" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSAPVirtualSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSAPVirtualResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessShipmentReturnSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessShipmentReturn" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessShipmentReturnSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessShipmentReturnResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessReshipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessReshipment" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessReshipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessReshipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessReshipmentByOldShipNoSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessReshipmentByOldShipNo" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessReshipmentByOldShipNoSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessReshipmentByOldShipNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesOrderExportSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesOrderExport" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesOrderExportSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesOrderExportResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesOrderExportByShipNoSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesOrderExportByShipNo" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessSalesOrderExportByShipNoSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessSalesOrderExportByShipNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsRetrieveSOMSSalesOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:wsRetrieveSOMSSalesOrder" />
+  </wsdl:message>
+  <wsdl:message name="wsRetrieveSOMSSalesOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:wsRetrieveSOMSSalesOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessMaintainSalesOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessMaintainSalesOrder" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessMaintainSalesOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessMaintainSalesOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessIRCASoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessIRCA" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessIRCASoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessIRCAResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessIRCAUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessIRCAUpdate" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessIRCAUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessIRCAUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessChgSLocSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessChgSLoc" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessChgSLocSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessChgSLocResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessChgSLocUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:wsProcessChgSLocUpdate" />
+  </wsdl:message>
+  <wsdl:message name="wsProcessChgSLocUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:wsProcessChgSLocUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsMaterialMasterSoapIn">
+    <wsdl:part name="parameters" element="tns:wsMaterialMaster" />
+  </wsdl:message>
+  <wsdl:message name="wsMaterialMasterSoapOut">
+    <wsdl:part name="parameters" element="tns:wsMaterialMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsVendorMasterSoapIn">
+    <wsdl:part name="parameters" element="tns:wsVendorMaster" />
+  </wsdl:message>
+  <wsdl:message name="wsVendorMasterSoapOut">
+    <wsdl:part name="parameters" element="tns:wsVendorMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="wsBOMMasterSoapIn">
+    <wsdl:part name="parameters" element="tns:wsBOMMaster" />
+  </wsdl:message>
+  <wsdl:message name="wsBOMMasterSoapOut">
+    <wsdl:part name="parameters" element="tns:wsBOMMasterResponse" />
+  </wsdl:message>
+  <wsdl:portType name="SOMSServiceSoap">
+    <wsdl:operation name="wsProcessGI">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process the first step of Goods Issue</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGISoapIn" />
+      <wsdl:output message="tns:wsProcessGISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIPickup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process the first step of Goods Issue</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGIPickupSoapIn" />
+      <wsdl:output message="tns:wsProcessGIPickupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsCompleteGI">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process the final step of Goods Issue</wsdl:documentation>
+      <wsdl:input message="tns:wsCompleteGISoapIn" />
+      <wsdl:output message="tns:wsCompleteGISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIReverse">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process reverse of Goods Issue</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGIReverseSoapIn" />
+      <wsdl:output message="tns:wsProcessGIReverseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIReturnFromCust">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process return from customer of Goods Issue</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGIReturnFromCustSoapIn" />
+      <wsdl:output message="tns:wsProcessGIReturnFromCustSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIStockScrapping">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process stock scrapping of Goods Issue</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGIStockScrappingSoapIn" />
+      <wsdl:output message="tns:wsProcessGIStockScrappingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIPost">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Goods Issue Post from SOMS</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGIPostSoapIn" />
+      <wsdl:output message="tns:wsProcessGIPostSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIUpdate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Goods Issue Update from SAP to SOMS</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGIUpdateSoapIn" />
+      <wsdl:output message="tns:wsProcessGIUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsCheckAllowGIDeliveryOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Check is a shipment allowed to process delivery order or not</wsdl:documentation>
+      <wsdl:input message="tns:wsCheckAllowGIDeliveryOrderSoapIn" />
+      <wsdl:output message="tns:wsCheckAllowGIDeliveryOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGR">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process the first step of Goods Receipt</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGRSoapIn" />
+      <wsdl:output message="tns:wsProcessGRSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGRWORef">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Goods Receipt without reference</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGRWORefSoapIn" />
+      <wsdl:output message="tns:wsProcessGRWORefSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGRUpdate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Goods Receipt Update from SAP to SOMS</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessGRUpdateSoapIn" />
+      <wsdl:output message="tns:wsProcessGRUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessKitting">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Kittings</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessKittingSoapIn" />
+      <wsdl:output message="tns:wsProcessKittingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessKittingUpdate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Kitting Update from SAP to SOMS</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessKittingUpdateSoapIn" />
+      <wsdl:output message="tns:wsProcessKittingUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessST">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Stocks Transfer</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSTSoapIn" />
+      <wsdl:output message="tns:wsProcessSTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSTUpdate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Stocks Transfer Update from SAP to SOMS</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSTUpdateSoapIn" />
+      <wsdl:output message="tns:wsProcessSTUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessPO">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Purchase Order</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessPOSoapIn" />
+      <wsdl:output message="tns:wsProcessPOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSO">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Update</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSOSoapIn" />
+      <wsdl:output message="tns:wsProcessSOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSOPost">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Post From SOMS to SAP</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSOPostSoapIn" />
+      <wsdl:output message="tns:wsProcessSOPostSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSOUpdate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Update</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSOUpdateSoapIn" />
+      <wsdl:output message="tns:wsProcessSOUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderSAP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order SAP function</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSalesOrderSAPSoapIn" />
+      <wsdl:output message="tns:wsProcessSalesOrderSAPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesEVO">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order EVO function</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSalesEVOSoapIn" />
+      <wsdl:output message="tns:wsProcessSalesEVOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesMigration">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Migration function</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSalesMigrationSoapIn" />
+      <wsdl:output message="tns:wsProcessSalesMigrationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSAPVirtual">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order SAP Virtual </wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSAPVirtualSoapIn" />
+      <wsdl:output message="tns:wsProcessSAPVirtualSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessShipmentReturn">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Shipment Return</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessShipmentReturnSoapIn" />
+      <wsdl:output message="tns:wsProcessShipmentReturnSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessReshipment">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Reshipment</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessReshipmentSoapIn" />
+      <wsdl:output message="tns:wsProcessReshipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessReshipmentByOldShipNo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Reshipment By Old ShipNo</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessReshipmentByOldShipNoSoapIn" />
+      <wsdl:output message="tns:wsProcessReshipmentByOldShipNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderExport">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Export By Order no and Receipt no</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSalesOrderExportSoapIn" />
+      <wsdl:output message="tns:wsProcessSalesOrderExportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderExportByShipNo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Sales Order Export By Ship no</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessSalesOrderExportByShipNoSoapIn" />
+      <wsdl:output message="tns:wsProcessSalesOrderExportByShipNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsRetrieveSOMSSalesOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Retrieve SOMS Sales Order from contorl table</wsdl:documentation>
+      <wsdl:input message="tns:wsRetrieveSOMSSalesOrderSoapIn" />
+      <wsdl:output message="tns:wsRetrieveSOMSSalesOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessMaintainSalesOrder">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process maintain Sales Order</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessMaintainSalesOrderSoapIn" />
+      <wsdl:output message="tns:wsProcessMaintainSalesOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessIRCA">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process IR Change Address</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessIRCASoapIn" />
+      <wsdl:output message="tns:wsProcessIRCASoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessIRCAUpdate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process IR Change Address Update</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessIRCAUpdateSoapIn" />
+      <wsdl:output message="tns:wsProcessIRCAUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessChgSLoc">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Change Address</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessChgSLocSoapIn" />
+      <wsdl:output message="tns:wsProcessChgSLocSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessChgSLocUpdate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Change Storage Location Update from SAP to SOMS</wsdl:documentation>
+      <wsdl:input message="tns:wsProcessChgSLocUpdateSoapIn" />
+      <wsdl:output message="tns:wsProcessChgSLocUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsMaterialMaster">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Material Master</wsdl:documentation>
+      <wsdl:input message="tns:wsMaterialMasterSoapIn" />
+      <wsdl:output message="tns:wsMaterialMasterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsVendorMaster">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process Vendor Master</wsdl:documentation>
+      <wsdl:input message="tns:wsVendorMasterSoapIn" />
+      <wsdl:output message="tns:wsVendorMasterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="wsBOMMaster">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Process BOM Master</wsdl:documentation>
+      <wsdl:input message="tns:wsBOMMasterSoapIn" />
+      <wsdl:output message="tns:wsBOMMasterSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SOMSServiceSoap" type="tns:SOMSServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="wsProcessGI">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIPickup">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGIPickup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsCompleteGI">
+      <soap:operation soapAction="http://tempuri.org/wsCompleteGI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIReverse">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGIReverse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIReturnFromCust">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGIReturnFromCust" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIStockScrapping">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGIStockScrapping" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIPost">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGIPost" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIUpdate">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGIUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsCheckAllowGIDeliveryOrder">
+      <soap:operation soapAction="http://tempuri.org/wsCheckAllowGIDeliveryOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGR">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGR" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGRWORef">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGRWORef" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGRUpdate">
+      <soap:operation soapAction="http://tempuri.org/wsProcessGRUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessKitting">
+      <soap:operation soapAction="http://tempuri.org/wsProcessKitting" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessKittingUpdate">
+      <soap:operation soapAction="http://tempuri.org/wsProcessKittingUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessST">
+      <soap:operation soapAction="http://tempuri.org/wsProcessST" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSTUpdate">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSTUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessPO">
+      <soap:operation soapAction="http://tempuri.org/wsProcessPO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSO">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSOPost">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSOPost" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSOUpdate">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSOUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderSAP">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSalesOrderSAP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesEVO">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSalesEVO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesMigration">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSalesMigration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSAPVirtual">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSAPVirtual" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessShipmentReturn">
+      <soap:operation soapAction="http://tempuri.org/wsProcessShipmentReturn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessReshipment">
+      <soap:operation soapAction="http://tempuri.org/wsProcessReshipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessReshipmentByOldShipNo">
+      <soap:operation soapAction="http://tempuri.org/wsProcessReshipmentByOldShipNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderExport">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSalesOrderExport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderExportByShipNo">
+      <soap:operation soapAction="http://tempuri.org/wsProcessSalesOrderExportByShipNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRetrieveSOMSSalesOrder">
+      <soap:operation soapAction="http://tempuri.org/wsRetrieveSOMSSalesOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessMaintainSalesOrder">
+      <soap:operation soapAction="http://tempuri.org/wsProcessMaintainSalesOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessIRCA">
+      <soap:operation soapAction="http://tempuri.org/wsProcessIRCA" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessIRCAUpdate">
+      <soap:operation soapAction="http://tempuri.org/wsProcessIRCAUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessChgSLoc">
+      <soap:operation soapAction="http://tempuri.org/wsProcessChgSLoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessChgSLocUpdate">
+      <soap:operation soapAction="http://tempuri.org/wsProcessChgSLocUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsMaterialMaster">
+      <soap:operation soapAction="http://tempuri.org/wsMaterialMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsVendorMaster">
+      <soap:operation soapAction="http://tempuri.org/wsVendorMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsBOMMaster">
+      <soap:operation soapAction="http://tempuri.org/wsBOMMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SOMSServiceSoap12" type="tns:SOMSServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="wsProcessGI">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIPickup">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGIPickup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsCompleteGI">
+      <soap12:operation soapAction="http://tempuri.org/wsCompleteGI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIReverse">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGIReverse" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIReturnFromCust">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGIReturnFromCust" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIStockScrapping">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGIStockScrapping" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIPost">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGIPost" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGIUpdate">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGIUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsCheckAllowGIDeliveryOrder">
+      <soap12:operation soapAction="http://tempuri.org/wsCheckAllowGIDeliveryOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGR">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGR" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGRWORef">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGRWORef" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessGRUpdate">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessGRUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessKitting">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessKitting" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessKittingUpdate">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessKittingUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessST">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSTUpdate">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSTUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessPO">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessPO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSO">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSOPost">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSOPost" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSOUpdate">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSOUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderSAP">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSalesOrderSAP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesEVO">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSalesEVO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesMigration">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSalesMigration" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSAPVirtual">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSAPVirtual" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessShipmentReturn">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessShipmentReturn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessReshipment">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessReshipment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessReshipmentByOldShipNo">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessReshipmentByOldShipNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderExport">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSalesOrderExport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessSalesOrderExportByShipNo">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessSalesOrderExportByShipNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsRetrieveSOMSSalesOrder">
+      <soap12:operation soapAction="http://tempuri.org/wsRetrieveSOMSSalesOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessMaintainSalesOrder">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessMaintainSalesOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessIRCA">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessIRCA" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessIRCAUpdate">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessIRCAUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessChgSLoc">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessChgSLoc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsProcessChgSLocUpdate">
+      <soap12:operation soapAction="http://tempuri.org/wsProcessChgSLocUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsMaterialMaster">
+      <soap12:operation soapAction="http://tempuri.org/wsMaterialMaster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsVendorMaster">
+      <soap12:operation soapAction="http://tempuri.org/wsVendorMaster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="wsBOMMaster">
+      <soap12:operation soapAction="http://tempuri.org/wsBOMMaster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SOMSService">
+    <wsdl:port name="SOMSServiceSoap" binding="tns:SOMSServiceSoap">
+      <soap:address location="http://192.168.6.67/somsnonws/SOMSService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SOMSServiceSoap12" binding="tns:SOMSServiceSoap12">
+      <soap12:address location="http://192.168.6.67/somsnonws/SOMSService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

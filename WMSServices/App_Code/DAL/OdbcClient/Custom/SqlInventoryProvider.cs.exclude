@@ -1,0 +1,62 @@
+//--------------------------------------------------------------------------------
+// <Customization> 
+//     Created: Tuesday October 21, 2008  
+//
+//     This file can be used to save custom user code and 
+//     won't be over-written in subsequent runs if renamed 
+//     from SqlInventoryProvider.txt 
+//
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//
+// </Customization>  
+//--------------------------------------------------------------------------------
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Odbc;
+using QI.DAL.Entity;
+using QI.DAL.Provider;
+
+namespace QI.DAL.OdbcClient.Inventory
+{
+    internal partial class DataProvider : InventoryProvider
+    {
+        internal override ReturnListDetails.ListReturnDetails GetRptReturnList(string prodCode, string dayFr, string dayTo, string pType, int wareHouseId)
+        {
+            throw new NotImplementedException();
+        }
+
+        #region user content
+        // just rename this file to SqlInventoryProvider.cs and you're away
+        // this would probably contain the override methods as defined in your custom provider file.
+        #endregion
+
+        internal override ProdCombinationDetails.ListProdCombinationDetails GetProdCombinationByMainProdCode(string prodCode, string sortExpression, int pageIndex, int pageSize)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override int GetProdCombinationByMainProdCodeCount(string prodCode)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override string GetCoutryCode(string countryName)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+
+        internal override bool IsProductCodeAvailable(string prodCode)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+
+        internal override ProductDetails.ListProductDetails GetProductsQNDB()
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
+    }
+}

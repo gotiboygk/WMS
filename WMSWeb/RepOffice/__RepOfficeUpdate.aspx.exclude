@@ -1,0 +1,247 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="__RepOfficeUpdate.aspx.cs" Inherits="QI.UI.Admin.RepOffice_RepOfficeSearch_Update"  %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">
+<div class="Section">Outgoing Form Update</div><p></p>
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+ <tr>
+   <td>
+         IRID (TCO) <asp:TextBox ID="txtIRID"  CssClass="xTextBox" runat="server"></asp:TextBox>  
+         <asp:RequiredFieldValidator ID="rfvHeight" EnableClientScript="true" SetFocusOnError="true" 
+         ControlToValidate="txtIRID" Display="None" ValidationGroup="Search" 
+         ErrorMessage=" Please enter the IRID." runat="server" />
+        <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrfvHeight" 
+          TargetControlID="rfvHeight" HighlightCssClass="xError" /> 
+          
+         ORS No    <asp:DropDownList  ID="ddlOISNo" runat="server" AppendDataBoundItems="true"  CssClass="xTextBox">
+             <asp:ListItem Value="">Select Here</asp:ListItem>
+          </asp:DropDownList>         
+        <asp:Button runat="server" ID="btnSearchOISNO" Text="Search ORS NO" CssClass="xTextBox" 
+             onclick="btnSearchOISNO_Click" ValidationGroup="Search"  />&nbsp;&nbsp;
+        
+        <asp:Button runat="server" ID="btnSearch" Text="Search Shipments" CssClass="xTextBox" 
+             onclick="btnSearch_Click" ValidationGroup="Search"  />
+   </td>
+ </tr>
+</table>
+
+<br />
+ <asp:GridView ID="gvwOrderHeader" runat="server" 
+          AutoGenerateColumns="false" 
+          BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view"  DataKeyNames="shipno"
+          OnRowCreated="gvwOrderHeader_RowCreated" 
+          OnRowCommand="gvwOrderHeader_RowCommand"
+          OnDataBound="gvwOrderHeader_DataBound" >
+        <Columns>
+           <asp:TemplateField >
+               <HeaderTemplate>
+                  <input id="chkAll"  onclick="CheckAll(this);" type="checkbox" />
+               </HeaderTemplate>
+               <ItemStyle HorizontalAlign="Center" />
+                <ItemTemplate>
+                    <asp:CheckBox  onclick="CheckChanged();" ID="chkCheck" runat="server" />                    
+                </ItemTemplate>
+             </asp:TemplateField>
+          <asp:TemplateField HeaderText="ShipNo">
+             <ItemTemplate>
+               <asp:Label ID="lblShipNo" runat="server" Text='<%# Eval("shipno") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          <asp:TemplateField HeaderText="ORSNo">
+             <ItemTemplate>
+               <asp:Label ID="lblRSIDNO" runat="server" Text='<%# Eval("RSIDNo") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>          
+           <asp:TemplateField HeaderText="Product Code">
+             <ItemTemplate>
+               <asp:Label ID="lblProdCode" runat="server" Text='<%# Eval("prodcode") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Country">
+             <ItemTemplate>
+               <asp:Label ID="lblCountryName" runat="server" Text='<%# Eval("CountryName") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="TCO">
+             <ItemTemplate>
+               <asp:Label ID="lblIRID" runat="server" Text='<%# Eval("tco") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Itemno">
+             <ItemTemplate>
+               <asp:Label ID="lblTCOName" runat="server" Text='<%# Eval("Itemno") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Order No">
+             <ItemTemplate>
+               <asp:Label ID="lblOrderNo" runat="server" Text='<%# Eval("ordernum") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Status Desc">
+             <ItemTemplate>
+               <asp:Label ID="lblStatusDesc" runat="server" Text='<%# Eval("StatusDesc") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          <asp:TemplateField HeaderText="Remarks">
+             <ItemTemplate>
+               <asp:Label ID="lblRemarks" runat="server" Text='<%# Eval("Remark") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          
+         
+        </Columns>
+  </asp:GridView>
+  
+  <asp:Panel ID="panelButtons" runat="server" >
+    <br />
+    <table cellpadding="3" cellspacing="3"  border="0">    
+      <tr>
+        <td>Customer Name</td>
+        <td><asp:TextBox ID="txtCustomer" runat="server" MaxLength="30" ></asp:TextBox> </td>       
+         <td>Customer IC/Passport</td>
+        <td><asp:TextBox ID="txtCustIC" runat="server" MaxLength="30" ></asp:TextBox> </td>       
+      </tr>      
+      <tr>
+        <td>
+          Remarks
+        </td>     
+        <td colspan="3">
+           <asp:TextBox id="txtLineInfo" ReadOnly="false" Text='<%# Bind("LineInfo") %>' Columns="55" Height="50px" TextMode="MultiLine" MaxLength="2147483647" CssClass="xTextBox" runat="server"/>
+                <asp:RegularExpressionValidator ValidationGroup="submit"  ID="revLineInfo" EnableClientScript="true" SetFocusOnError="true" ValidationExpression=".{1,2147483647}$" ControlToValidate="txtLineInfo" Display="None" ErrorMessage=" Field is greater than 2147483647 characters" runat="server" />
+                <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevLineInfo" TargetControlID="revLineInfo" HighlightCssClass="xError" />
+                <asp:CompareValidator ID="cvLineInfo" ValidationGroup="submit"  EnableClientScript="true" SetFocusOnError="true" Display="None" ControlToValidate="txtLineInfo" Operator="DataTypeCheck" Type="String" ErrorMessage=" Please enter a valid String datatype" runat="server" />
+                <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvLineInfo" TargetControlID="cvLineInfo" HighlightCssClass="xError" />
+                
+                <asp:RequiredFieldValidator ID="rfvLineInfo" ValidationGroup="submit" EnableClientScript="true" SetFocusOnError="true" ControlToValidate="txtLineInfo" Display="None" ErrorMessage=" Please enter remarks" runat="server" /> 
+             <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrfvLineInfo" TargetControlID="rfvLineInfo" HighlightCssClass="xError" /> 
+        </td> 
+      </tr>
+    </table>
+    <br />
+    
+<table cellpadding="2" cellspacing="2" border="0" width="100%">
+  <tr>
+    <td>Attachment 1 : <asp:FileUpload ID="fuAttachment1" onchange="return validateFileUpload(this);" EnableViewState="true"  CssClass="xTextBox" runat="server"></asp:FileUpload>
+    </td>
+  </tr>
+  <tr>
+     <td>Attachment 2 : <asp:FileUpload ID="fuAttachment2" onchange="return validateFileUpload(this);"  EnableViewState="true"  CssClass="xTextBox" runat="server"></asp:FileUpload>
+  </td>
+</tr>
+</table>
+<br />
+    <asp:Button runat="server" ID="btnUpdate" CssClass="xTextBox"  ValidationGroup="submit" 
+          Text="Update Outgoing Slip" 
+          ToolTip="Generates Outgoing Slip for selected ship nos." 
+          onclick="btnUpdate_Click" />
+   
+  </asp:Panel>
+  
+  
+  <script language="javascript" type="text/javascript">
+
+ function CheckAll( checkAllBox )                     
+ {                             
+ //var frm = document.forms['aspnetForm'];         
+ var ChkState=checkAllBox.checked;
+
+ for(i=0;i< theForm.length;i++)                               
+ {                                                                
+        e=theForm.elements[i];                                 
+       if(e.type=='checkbox' && e.name.indexOf('chkCheck') != -1)
+           e.checked= ChkState ;     
+                           
+  }
+                                                             
+ }  
+ 
+ function CheckChanged()                                
+{                                                                
+// var frm = document.forms['aspnetForm'];                             
+  var boolAllChecked;                                         
+  boolAllChecked=true;
+                                   
+  for(i=0;i< theForm.length;i++)                               
+  {                                                               
+   e=theForm.elements[i];                                        
+  if ( e.type=='checkbox' && e.name.indexOf('chkCheck') != -1 )
+     if(e.checked== false)                               
+      {                                                            
+        boolAllChecked=false;                              
+        break;                                                  
+    }                                                            
+ }                                                                 
+
+     if( boolAllChecked==false) 
+      {     
+        document.getElementById("chkAll").checked= false ;                                       
+      }
+     else 
+      {                                                       
+        document.getElementById("chkAll").checked= true; 
+        
+      }                                                      
+ }
+ 
+ function printme()
+ {
+   document.getElementById("divNonprint").style.display="none";
+   window.print();
+   document.getElementById("divNonprint").style.display="inline";
+   return false;
+ }
+ </script>
+ 
+ <script type="text/javascript">    
+ function validateFileUpload(obj){        
+    var fileName = new String();        
+    var fileExtension = new String();                
+    
+    // store the file name into the variable        
+    fileName = obj.value;                
+    
+    if(fileName!="")
+    {
+        // extract and store the file extension into another variable        
+        fileExtension = fileName.substr(fileName.length - 3, 3);                
+        
+        // array of allowed file type extensions        
+        var validFileExtensions = new Array("jpg", "png", "gif", "doc", "docx", "xls", "xlsx", "pdf");                
+        var flag = false;                
+        
+        // loop over the valid file extensions to compare them with uploaded file        
+        for(var index = 0; index < validFileExtensions.length; index++){            
+        if(fileExtension.toLowerCase() == validFileExtensions[index].toString().toLowerCase()){               
+         flag = true;            
+         }        
+        }                
+        
+        // display the alert message box according to the flag value        
+        if(flag == false){  
+        obj.value ="";          
+        alert('Files with extension ".' + fileExtension.toUpperCase() + '" are not allowed.\n\nYou can upload the files with following extensions only:\n.jpg\n.png\n.gif\n.doc\n.docx\n.xls\n.xlsx\n.pdf\n');           
+         return false;       
+          }        
+          else{            
+           return true;        
+           }    
+       }
+       else
+        return true;
+     }
+     
+     function validateFileUploads(src1, src2)
+     {
+       var flag = true;
+       
+       flag = validateFileUpload(src1);
+       
+       if(flag)
+        flag = validateFileUpload(src2);
+        
+        return flag;
+     }
+     
+    </script>
+</asp:Content>
+

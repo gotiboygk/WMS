@@ -1,0 +1,158 @@
+<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="Copy of QCChecklist.aspx.cs" Inherits="QI.UI.Admin.Admin_Incoming_QC_checklist" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">
+    <div class="Section">QC Zone</div>   
+    <p></p>
+   <asp:GridView ID="gvwOrderLine" runat="server" DataKeyNames="OrderLineID,OrderHeaderID" 
+          AutoGenerateColumns="False" DataSourceID="objOrderLine" 
+          BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view" 
+          OnRowCreated="gvwOrderLine_RowCreated" 
+          OnRowCommand="gvwOrderLine_RowCommand"
+          OnDataBound="gvwOrderLine_DataBound"
+          onselectedindexchanged="gvwOrderLine_SelectedIndexChanged" >
+          <Columns>
+           <asp:TemplateField >
+               <HeaderTemplate>
+                 <input id="chkAll"  onclick="CheckAll(this);" type="checkbox" />
+               </HeaderTemplate>
+               <ItemStyle HorizontalAlign="Center" />
+                <ItemTemplate>
+                    <asp:CheckBox  onclick="CheckChanged();" ID="chkCheck" runat="server" />                    
+                </ItemTemplate>
+             </asp:TemplateField> 
+        <asp:TemplateField  HeaderText="PO No." ><ItemTemplate>
+                    <%#Eval("OrderHeaderByOrderHeaderID.OrderNo")%>
+                
+</ItemTemplate>
+</asp:TemplateField> 
+ <asp:TemplateField  HeaderText="Receive Date" >
+ <ItemTemplate>
+    <%#Eval("OrderHeaderByOrderHeaderID.OrderDate","{0:d}")%>                
+</ItemTemplate>
+</asp:TemplateField> 
+ <asp:TemplateField  HeaderText="Doc No" >
+ <ItemTemplate>
+      <%#Eval("OrderHeaderByOrderHeaderID.DocumentReference")%>                
+</ItemTemplate>
+</asp:TemplateField>
+ <asp:TemplateField  HeaderText="Extn Ref No" >
+ <ItemTemplate>
+      <%#Eval("OrderHeaderByOrderHeaderID.ExternalReference")%>                
+</ItemTemplate>
+</asp:TemplateField> 
+ <asp:TemplateField  HeaderText="AWB No" >
+ <ItemTemplate>
+      <%#Eval("OrderHeaderByOrderHeaderID.ForwardOrderRef")%>                
+</ItemTemplate>
+</asp:TemplateField> 
+     <asp:TemplateField  HeaderText="Product" ><ItemTemplate>
+     <a class="PopInventory" href="javascript:parent.GetInventoryPopup('<%# Eval("ProductSupplimentID") %>');" >
+       <%#Eval("ProductSupplimentByProductSupplimentID.DefaultLookUpText")%>
+     </a> 
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Qty" SortExpression="Quantity" ><ItemTemplate>
+                    <asp:Label ID="lblQuantity" Text='<%# Eval("Quantity") %>' runat="server" ></asp:Label>
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Sub Product" SortExpression="SubProductSupplimentID"><ItemTemplate>
+    <a class="PopInventory" href="javascript:parent.GetInventoryPopup('<%# Eval("SubProductSupplimentID") %>');" >
+       <%#Eval("ProductSupplimentBySubProductSupplimentID.DefaultLookUpText")%>
+   </a>   
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Subproduct Qty" SortExpression="Quantity" ><ItemTemplate>
+                    <asp:Label ID="lblSubQuantity" Text='<%# Eval("SubQuantity") %>' runat="server" ></asp:Label>
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="UOM" SortExpression="SUOM"><ItemTemplate>
+                    <%#Eval("UnitOfMeasureBySUOM.DefaultLookUpText")%>
+                
+</ItemTemplate>
+</asp:TemplateField>
+<asp:TemplateField  HeaderText="Status" SortExpression="Status" >
+<ItemTemplate>
+   <asp:Label ID="lblStatus" Text='<%# Eval("Status") %>' runat="server" ></asp:Label>
+ </ItemTemplate>
+ </asp:TemplateField>
+<asp:TemplateField  HeaderText="QC Note" >
+<ItemTemplate>
+   <asp:TextBox id="txtLineInfo" ReadOnly="false" Text='<%# Bind("LineInfo") %>' Columns="25" Rows="2" TextMode="MultiLine" MaxLength="2147483647" CssClass="xTextBox" runat="server"/>
+                    <asp:RegularExpressionValidator ID="revLineInfo" EnableClientScript="true" SetFocusOnError="true" ValidationExpression=".{1,2147483647}$" ControlToValidate="txtLineInfo" Display="None" ErrorMessage=" Field is greater than 2147483647 characters" runat="server" />
+                    <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevLineInfo" TargetControlID="revLineInfo" HighlightCssClass="xError" />
+                    <asp:CompareValidator ID="cvLineInfo" EnableClientScript="true" SetFocusOnError="true" Display="None" ControlToValidate="txtLineInfo" Operator="DataTypeCheck" Type="String" ErrorMessage=" Please enter a valid String datatype" runat="server" />
+                    <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvLineInfo" TargetControlID="cvLineInfo" HighlightCssClass="xError" />
+ </ItemTemplate>
+ </asp:TemplateField>
+</Columns>
+<EmptyDataTemplate>
+<strong>No Received Goods to show.</strong>
+</EmptyDataTemplate>
+</asp:GridView> 
+<br />
+
+ <asp:Button ID="btnPrint" OnClientClick="javascript:parent.GetParentModelPopup1('QC Picklist','<iframe src=\'Incoming/PrintQCchecklist.aspx\' width=\'100%\' height=\'500px\' title=\'Print QC Checklist\' ></iframe>'); return false;"  ToolTip="Print QC Picklist"  Text="Print QC Picklist" CssClass="xTextBox" runat="server"/>&nbsp; 
+ &nbsp;
+ 
+ <asp:Button ID="btnGenerate"  ToolTip="Proceed to QC"  Text="Proceed to QC" CssClass="xTextBox" runat="server" onclick="btnGenerate_Click" />
+ 
+<asp:ObjectDataSource ID="objOrderLine" runat="server" 
+        SelectMethod="GetOrderLines"
+        SelectCountMethod="GetOrderLinesCount"  
+        TypeName="QI.BLL.WMS.OrderLine" >
+       <SelectParameters>
+         <asp:Parameter Name="status" Type="String" DefaultValue="Received" />
+         <asp:SessionParameter SessionField="WarehouseID" Name="warehouseSupplimentID" Type="Int64" />          
+     </SelectParameters>   
+    </asp:ObjectDataSource>
+ <script language="javascript" type="text/javascript">
+
+function CheckAll( checkAllBox )                     
+ {                             
+ //var frm = document.forms['aspnetForm'];         
+ var ChkState=checkAllBox.checked;
+
+ for(i=0;i< theForm.length;i++)                               
+ {                                                                
+        e=theForm.elements[i];                                 
+       if(e.type=='checkbox' && e.name.indexOf('chkCheck') != -1)
+           e.checked= ChkState ;     
+                           
+  }
+                                                             
+ }  
+ 
+ function CheckChanged()                                
+{                                                                
+// var frm = document.forms['aspnetForm'];                             
+  var boolAllChecked;                                         
+  boolAllChecked=true;
+                                   
+  for(i=0;i< theForm.length;i++)                               
+  {                                                               
+   e=theForm.elements[i];                                        
+  if ( e.type=='checkbox' && e.name.indexOf('chkCheck') != -1 )
+     if(e.checked== false)                               
+      {                                                            
+        boolAllChecked=false;                              
+        break;                                                  
+    }                                                            
+ }                                                                 
+
+     if( boolAllChecked==false) 
+      {     
+        document.getElementById("chkAll").checked= false ;                                       
+      }
+     else 
+      {                                                       
+        document.getElementById("chkAll").checked= true; 
+        
+      }                                                      
+ }
+ </script>
+
+</asp:Content>

@@ -1,0 +1,2187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="ShipExport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProdCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Country" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Courier" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Year" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="FrWk" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="ToWk" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DateFrom" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="DateTo" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="extype" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="warehouseid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ShipExportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ShipExportResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RealTimePickUp">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OrderNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReceiptNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RealTimePickUpResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RealTimePickUpResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SAP_Y101">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dsShipNoAll">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SAP_Y101Response">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SAP_Y101Result" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RepOffice_SearchDownloadShipment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OrderNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReceiptNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RepOffice_SearchDownloadShipmentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RepOffice_SearchDownloadShipmentResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RepOffice_DownloadShipmentRealTime">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OrderNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReceiptNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RepOffice_DownloadShipmentRealTimeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RepOffice_DownloadShipmentRealTimeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTransactionView">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfAnyType">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="anyType" nillable="true" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTransactionViewResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTransactionViewResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="chkType" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChkUserResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Login">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LoginResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserRoles">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserRolesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserRolesResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserInfoResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserInfoDataSet">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserInfoDataSetResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserInfoDataSetResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllowedRoles">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FormName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllowedRolesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllowedRolesResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkAccess">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="strURL" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="IsValid" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkAccessResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChkAccessResult" />
+            <s:element minOccurs="1" maxOccurs="1" name="IsValid" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Chkstaffwarehouseid">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkstaffwarehouseidResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChkstaffwarehouseidResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLatestShipStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLatestShipStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLatestShipStatusResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckValidTCType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckValidTCTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckValidTCTypeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddVerificationLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmDeptID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmStatusID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmStaffID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmRemark" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="prmIsTC" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddVerificationLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddVerificationLogResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetVerificaitonLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="tns:ArrayOfAnyType" />
+            <s:element minOccurs="0" maxOccurs="1" name="warehouseid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetVerificaitonLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetVerificaitonLogResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDepartmentVerification">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ShipNo" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDepartmentVerificationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDepartmentVerificationResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserStatusGroup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="staffID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserStatusGroupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserStatusGroupResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserGroupStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="group" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserGroupStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserGroupStatusResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserShipType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserShipTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserShipTypeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOSSearch">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SearchType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProdCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CountryCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOSSearchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetOSSearchResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllProducts">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="warehouseid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllProductsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllProductsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCourier">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCourierResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCourierResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllCountrys">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllCountrysResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllCountrysResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllShipTypes">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllShipTypesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllShipTypesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOrderDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="prmOrderNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOrderDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetOrderDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPaymentDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="prmOrderNo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="prmItemNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPaymentDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPaymentDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShipLogByShipNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ShipNo" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShipLogByShipNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShipLogByShipNoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShipmentDetail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ShipNo" type="s:decimal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetShipmentDetailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetShipmentDetailResult" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCourierTrackingURL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="courierID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCourierTrackingURLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCourierTrackingURLResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckWatchListTCO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckWatchListTCOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckWatchListTCOResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTCODetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTCODetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTCODetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckHotList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmHotType" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="prmHotDetails" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckHotListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckHotListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckWatchListName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="prmName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckWatchListNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckWatchListNameResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckWatchListReferrer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckWatchListReferrerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckWatchListReferrerResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCCDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCCDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCCDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Decrypt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="inp" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DecryptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DecryptResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckWatchListCC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CCNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckWatchListCCResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckWatchListCCResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckVerificationStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="prmShipNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckVerificationStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckVerificationStatusResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VServer_AddVerificationLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Parameters" type="tns:ArrayOfAnyType" />
+            <s:element minOccurs="0" maxOccurs="1" name="returnedString" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VServer_AddVerificationLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="returnedString" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddVerificationLogOK">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Parameters" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddVerificationLogOKResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddVerificationLogOKResult" type="tns:ReturnedCode" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ReturnedCode">
+        <s:restriction base="s:string">
+          <s:enumeration value="OK" />
+          <s:enumeration value="VerifiedByOtherParty" />
+          <s:enumeration value="AWBAssigned" />
+          <s:enumeration value="NotValidShipNo" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetAllRNFCases">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllRNFCasesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllRNFCasesResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckUserDept">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="prmUserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckUserDeptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckUserDeptResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFormURL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="form" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFormURLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFormURLResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ShipExportSoapIn">
+    <wsdl:part name="parameters" element="tns:ShipExport" />
+  </wsdl:message>
+  <wsdl:message name="ShipExportSoapOut">
+    <wsdl:part name="parameters" element="tns:ShipExportResponse" />
+  </wsdl:message>
+  <wsdl:message name="RealTimePickUpSoapIn">
+    <wsdl:part name="parameters" element="tns:RealTimePickUp" />
+  </wsdl:message>
+  <wsdl:message name="RealTimePickUpSoapOut">
+    <wsdl:part name="parameters" element="tns:RealTimePickUpResponse" />
+  </wsdl:message>
+  <wsdl:message name="SAP_Y101SoapIn">
+    <wsdl:part name="parameters" element="tns:SAP_Y101" />
+  </wsdl:message>
+  <wsdl:message name="SAP_Y101SoapOut">
+    <wsdl:part name="parameters" element="tns:SAP_Y101Response" />
+  </wsdl:message>
+  <wsdl:message name="RepOffice_SearchDownloadShipmentSoapIn">
+    <wsdl:part name="parameters" element="tns:RepOffice_SearchDownloadShipment" />
+  </wsdl:message>
+  <wsdl:message name="RepOffice_SearchDownloadShipmentSoapOut">
+    <wsdl:part name="parameters" element="tns:RepOffice_SearchDownloadShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="RepOffice_DownloadShipmentRealTimeSoapIn">
+    <wsdl:part name="parameters" element="tns:RepOffice_DownloadShipmentRealTime" />
+  </wsdl:message>
+  <wsdl:message name="RepOffice_DownloadShipmentRealTimeSoapOut">
+    <wsdl:part name="parameters" element="tns:RepOffice_DownloadShipmentRealTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionViewSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTransactionView" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionViewSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTransactionViewResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChkUserSoapIn">
+    <wsdl:part name="parameters" element="tns:ChkUser" />
+  </wsdl:message>
+  <wsdl:message name="ChkUserSoapOut">
+    <wsdl:part name="parameters" element="tns:ChkUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapIn">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserRolesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserRoles" />
+  </wsdl:message>
+  <wsdl:message name="GetUserRolesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserRolesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetUserInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserInfoDataSetSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserInfoDataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetUserInfoDataSetSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserInfoDataSetResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllowedRolesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllowedRoles" />
+  </wsdl:message>
+  <wsdl:message name="GetAllowedRolesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllowedRolesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChkAccessSoapIn">
+    <wsdl:part name="parameters" element="tns:ChkAccess" />
+  </wsdl:message>
+  <wsdl:message name="ChkAccessSoapOut">
+    <wsdl:part name="parameters" element="tns:ChkAccessResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChkstaffwarehouseidSoapIn">
+    <wsdl:part name="parameters" element="tns:Chkstaffwarehouseid" />
+  </wsdl:message>
+  <wsdl:message name="ChkstaffwarehouseidSoapOut">
+    <wsdl:part name="parameters" element="tns:ChkstaffwarehouseidResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLatestShipStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLatestShipStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetLatestShipStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLatestShipStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckValidTCTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckValidTCType" />
+  </wsdl:message>
+  <wsdl:message name="CheckValidTCTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckValidTCTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddVerificationLogSoapIn">
+    <wsdl:part name="parameters" element="tns:AddVerificationLog" />
+  </wsdl:message>
+  <wsdl:message name="AddVerificationLogSoapOut">
+    <wsdl:part name="parameters" element="tns:AddVerificationLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetVerificaitonLogSoapIn">
+    <wsdl:part name="parameters" element="tns:GetVerificaitonLog" />
+  </wsdl:message>
+  <wsdl:message name="GetVerificaitonLogSoapOut">
+    <wsdl:part name="parameters" element="tns:GetVerificaitonLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDepartmentVerificationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDepartmentVerification" />
+  </wsdl:message>
+  <wsdl:message name="GetDepartmentVerificationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDepartmentVerificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserStatusGroupSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserStatusGroup" />
+  </wsdl:message>
+  <wsdl:message name="GetUserStatusGroupSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserStatusGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserGroupStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserGroupStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetUserGroupStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserGroupStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserShipTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserShipType" />
+  </wsdl:message>
+  <wsdl:message name="GetUserShipTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserShipTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetOSSearchSoapIn">
+    <wsdl:part name="parameters" element="tns:GetOSSearch" />
+  </wsdl:message>
+  <wsdl:message name="GetOSSearchSoapOut">
+    <wsdl:part name="parameters" element="tns:GetOSSearchResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllProductsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllProducts" />
+  </wsdl:message>
+  <wsdl:message name="GetAllProductsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllProductsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCourierSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCourier" />
+  </wsdl:message>
+  <wsdl:message name="GetCourierSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCourierResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllCountrysSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllCountrys" />
+  </wsdl:message>
+  <wsdl:message name="GetAllCountrysSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllCountrysResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllShipTypesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllShipTypes" />
+  </wsdl:message>
+  <wsdl:message name="GetAllShipTypesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllShipTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetOrderDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetOrderDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetOrderDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetOrderDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPaymentDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetPaymentDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPaymentDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShipLogByShipNoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShipLogByShipNo" />
+  </wsdl:message>
+  <wsdl:message name="GetShipLogByShipNoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShipLogByShipNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetShipmentDetailSoapIn">
+    <wsdl:part name="parameters" element="tns:GetShipmentDetail" />
+  </wsdl:message>
+  <wsdl:message name="GetShipmentDetailSoapOut">
+    <wsdl:part name="parameters" element="tns:GetShipmentDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCourierTrackingURLSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCourierTrackingURL" />
+  </wsdl:message>
+  <wsdl:message name="GetCourierTrackingURLSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCourierTrackingURLResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckWatchListTCOSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckWatchListTCO" />
+  </wsdl:message>
+  <wsdl:message name="CheckWatchListTCOSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckWatchListTCOResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTCODetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTCODetails" />
+  </wsdl:message>
+  <wsdl:message name="GetTCODetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTCODetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckHotListSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckHotList" />
+  </wsdl:message>
+  <wsdl:message name="CheckHotListSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckHotListResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckWatchListNameSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckWatchListName" />
+  </wsdl:message>
+  <wsdl:message name="CheckWatchListNameSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckWatchListNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckWatchListReferrerSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckWatchListReferrer" />
+  </wsdl:message>
+  <wsdl:message name="CheckWatchListReferrerSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckWatchListReferrerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCCDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCCDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetCCDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCCDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DecryptSoapIn">
+    <wsdl:part name="parameters" element="tns:Decrypt" />
+  </wsdl:message>
+  <wsdl:message name="DecryptSoapOut">
+    <wsdl:part name="parameters" element="tns:DecryptResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckWatchListCCSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckWatchListCC" />
+  </wsdl:message>
+  <wsdl:message name="CheckWatchListCCSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckWatchListCCResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckVerificationStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckVerificationStatus" />
+  </wsdl:message>
+  <wsdl:message name="CheckVerificationStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckVerificationStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="VServer_AddVerificationLogSoapIn">
+    <wsdl:part name="parameters" element="tns:VServer_AddVerificationLog" />
+  </wsdl:message>
+  <wsdl:message name="VServer_AddVerificationLogSoapOut">
+    <wsdl:part name="parameters" element="tns:VServer_AddVerificationLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddVerificationLogOKSoapIn">
+    <wsdl:part name="parameters" element="tns:AddVerificationLogOK" />
+  </wsdl:message>
+  <wsdl:message name="AddVerificationLogOKSoapOut">
+    <wsdl:part name="parameters" element="tns:AddVerificationLogOKResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRNFCasesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllRNFCases" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRNFCasesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllRNFCasesResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckUserDeptSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckUserDept" />
+  </wsdl:message>
+  <wsdl:message name="CheckUserDeptSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckUserDeptResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFormURLSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFormURL" />
+  </wsdl:message>
+  <wsdl:message name="GetFormURLSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFormURLResponse" />
+  </wsdl:message>
+  <wsdl:portType name="SOMSWebServiceSoap">
+    <wsdl:operation name="ShipExport">
+      <wsdl:input message="tns:ShipExportSoapIn" />
+      <wsdl:output message="tns:ShipExportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RealTimePickUp">
+      <wsdl:input message="tns:RealTimePickUpSoapIn" />
+      <wsdl:output message="tns:RealTimePickUpSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SAP_Y101">
+      <wsdl:input message="tns:SAP_Y101SoapIn" />
+      <wsdl:output message="tns:SAP_Y101SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RepOffice_SearchDownloadShipment">
+      <wsdl:input message="tns:RepOffice_SearchDownloadShipmentSoapIn" />
+      <wsdl:output message="tns:RepOffice_SearchDownloadShipmentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RepOffice_DownloadShipmentRealTime">
+      <wsdl:input message="tns:RepOffice_DownloadShipmentRealTimeSoapIn" />
+      <wsdl:output message="tns:RepOffice_DownloadShipmentRealTimeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionView">
+      <wsdl:input message="tns:GetTransactionViewSoapIn" />
+      <wsdl:output message="tns:GetTransactionViewSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChkUser">
+      <wsdl:input message="tns:ChkUserSoapIn" />
+      <wsdl:output message="tns:ChkUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input message="tns:LoginSoapIn" />
+      <wsdl:output message="tns:LoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserRoles">
+      <wsdl:input message="tns:GetUserRolesSoapIn" />
+      <wsdl:output message="tns:GetUserRolesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo">
+      <wsdl:input message="tns:GetUserInfoSoapIn" />
+      <wsdl:output message="tns:GetUserInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfoDataSet">
+      <wsdl:input message="tns:GetUserInfoDataSetSoapIn" />
+      <wsdl:output message="tns:GetUserInfoDataSetSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllowedRoles">
+      <wsdl:input message="tns:GetAllowedRolesSoapIn" />
+      <wsdl:output message="tns:GetAllowedRolesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChkAccess">
+      <wsdl:input message="tns:ChkAccessSoapIn" />
+      <wsdl:output message="tns:ChkAccessSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Chkstaffwarehouseid">
+      <wsdl:input message="tns:ChkstaffwarehouseidSoapIn" />
+      <wsdl:output message="tns:ChkstaffwarehouseidSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestShipStatus">
+      <wsdl:input message="tns:GetLatestShipStatusSoapIn" />
+      <wsdl:output message="tns:GetLatestShipStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckValidTCType">
+      <wsdl:input message="tns:CheckValidTCTypeSoapIn" />
+      <wsdl:output message="tns:CheckValidTCTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddVerificationLog">
+      <wsdl:input message="tns:AddVerificationLogSoapIn" />
+      <wsdl:output message="tns:AddVerificationLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVerificaitonLog">
+      <wsdl:input message="tns:GetVerificaitonLogSoapIn" />
+      <wsdl:output message="tns:GetVerificaitonLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDepartmentVerification">
+      <wsdl:input message="tns:GetDepartmentVerificationSoapIn" />
+      <wsdl:output message="tns:GetDepartmentVerificationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserStatusGroup">
+      <wsdl:input message="tns:GetUserStatusGroupSoapIn" />
+      <wsdl:output message="tns:GetUserStatusGroupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserGroupStatus">
+      <wsdl:input message="tns:GetUserGroupStatusSoapIn" />
+      <wsdl:output message="tns:GetUserGroupStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserShipType">
+      <wsdl:input message="tns:GetUserShipTypeSoapIn" />
+      <wsdl:output message="tns:GetUserShipTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOSSearch">
+      <wsdl:input message="tns:GetOSSearchSoapIn" />
+      <wsdl:output message="tns:GetOSSearchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProducts">
+      <wsdl:input message="tns:GetAllProductsSoapIn" />
+      <wsdl:output message="tns:GetAllProductsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCourier">
+      <wsdl:input message="tns:GetCourierSoapIn" />
+      <wsdl:output message="tns:GetCourierSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllCountrys">
+      <wsdl:input message="tns:GetAllCountrysSoapIn" />
+      <wsdl:output message="tns:GetAllCountrysSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllShipTypes">
+      <wsdl:input message="tns:GetAllShipTypesSoapIn" />
+      <wsdl:output message="tns:GetAllShipTypesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderDetails">
+      <wsdl:input message="tns:GetOrderDetailsSoapIn" />
+      <wsdl:output message="tns:GetOrderDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentDetails">
+      <wsdl:input message="tns:GetPaymentDetailsSoapIn" />
+      <wsdl:output message="tns:GetPaymentDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShipLogByShipNo">
+      <wsdl:input message="tns:GetShipLogByShipNoSoapIn" />
+      <wsdl:output message="tns:GetShipLogByShipNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentDetail">
+      <wsdl:input message="tns:GetShipmentDetailSoapIn" />
+      <wsdl:output message="tns:GetShipmentDetailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCourierTrackingURL">
+      <wsdl:input message="tns:GetCourierTrackingURLSoapIn" />
+      <wsdl:output message="tns:GetCourierTrackingURLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListTCO">
+      <wsdl:input message="tns:CheckWatchListTCOSoapIn" />
+      <wsdl:output message="tns:CheckWatchListTCOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTCODetails">
+      <wsdl:input message="tns:GetTCODetailsSoapIn" />
+      <wsdl:output message="tns:GetTCODetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckHotList">
+      <wsdl:input message="tns:CheckHotListSoapIn" />
+      <wsdl:output message="tns:CheckHotListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListName">
+      <wsdl:input message="tns:CheckWatchListNameSoapIn" />
+      <wsdl:output message="tns:CheckWatchListNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListReferrer">
+      <wsdl:input message="tns:CheckWatchListReferrerSoapIn" />
+      <wsdl:output message="tns:CheckWatchListReferrerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCCDetails">
+      <wsdl:input message="tns:GetCCDetailsSoapIn" />
+      <wsdl:output message="tns:GetCCDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <wsdl:input message="tns:DecryptSoapIn" />
+      <wsdl:output message="tns:DecryptSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListCC">
+      <wsdl:input message="tns:CheckWatchListCCSoapIn" />
+      <wsdl:output message="tns:CheckWatchListCCSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckVerificationStatus">
+      <wsdl:input message="tns:CheckVerificationStatusSoapIn" />
+      <wsdl:output message="tns:CheckVerificationStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VServer_AddVerificationLog">
+      <wsdl:input message="tns:VServer_AddVerificationLogSoapIn" />
+      <wsdl:output message="tns:VServer_AddVerificationLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddVerificationLogOK">
+      <wsdl:input message="tns:AddVerificationLogOKSoapIn" />
+      <wsdl:output message="tns:AddVerificationLogOKSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRNFCases">
+      <wsdl:input message="tns:GetAllRNFCasesSoapIn" />
+      <wsdl:output message="tns:GetAllRNFCasesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserDept">
+      <wsdl:input message="tns:CheckUserDeptSoapIn" />
+      <wsdl:output message="tns:CheckUserDeptSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFormURL">
+      <wsdl:input message="tns:GetFormURLSoapIn" />
+      <wsdl:output message="tns:GetFormURLSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SOMSWebServiceSoap" type="tns:SOMSWebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ShipExport">
+      <soap:operation soapAction="http://tempuri.org/ShipExport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RealTimePickUp">
+      <soap:operation soapAction="http://tempuri.org/RealTimePickUp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SAP_Y101">
+      <soap:operation soapAction="http://tempuri.org/SAP_Y101" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RepOffice_SearchDownloadShipment">
+      <soap:operation soapAction="http://tempuri.org/RepOffice_SearchDownloadShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RepOffice_DownloadShipmentRealTime">
+      <soap:operation soapAction="http://tempuri.org/RepOffice_DownloadShipmentRealTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionView">
+      <soap:operation soapAction="http://tempuri.org/GetTransactionView" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkUser">
+      <soap:operation soapAction="http://tempuri.org/ChkUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://tempuri.org/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserRoles">
+      <soap:operation soapAction="http://tempuri.org/GetUserRoles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo">
+      <soap:operation soapAction="http://tempuri.org/GetUserInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfoDataSet">
+      <soap:operation soapAction="http://tempuri.org/GetUserInfoDataSet" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllowedRoles">
+      <soap:operation soapAction="http://tempuri.org/GetAllowedRoles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkAccess">
+      <soap:operation soapAction="http://tempuri.org/ChkAccess" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Chkstaffwarehouseid">
+      <soap:operation soapAction="http://tempuri.org/Chkstaffwarehouseid" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestShipStatus">
+      <soap:operation soapAction="http://tempuri.org/GetLatestShipStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckValidTCType">
+      <soap:operation soapAction="http://tempuri.org/CheckValidTCType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddVerificationLog">
+      <soap:operation soapAction="http://tempuri.org/AddVerificationLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVerificaitonLog">
+      <soap:operation soapAction="http://tempuri.org/GetVerificaitonLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDepartmentVerification">
+      <soap:operation soapAction="http://tempuri.org/GetDepartmentVerification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserStatusGroup">
+      <soap:operation soapAction="http://tempuri.org/GetUserStatusGroup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserGroupStatus">
+      <soap:operation soapAction="http://tempuri.org/GetUserGroupStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserShipType">
+      <soap:operation soapAction="http://tempuri.org/GetUserShipType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOSSearch">
+      <soap:operation soapAction="http://tempuri.org/GetOSSearch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProducts">
+      <soap:operation soapAction="http://tempuri.org/GetAllProducts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCourier">
+      <soap:operation soapAction="http://tempuri.org/GetCourier" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllCountrys">
+      <soap:operation soapAction="http://tempuri.org/GetAllCountrys" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllShipTypes">
+      <soap:operation soapAction="http://tempuri.org/GetAllShipTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderDetails">
+      <soap:operation soapAction="http://tempuri.org/GetOrderDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentDetails">
+      <soap:operation soapAction="http://tempuri.org/GetPaymentDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipLogByShipNo">
+      <soap:operation soapAction="http://tempuri.org/GetShipLogByShipNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentDetail">
+      <soap:operation soapAction="http://tempuri.org/GetShipmentDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCourierTrackingURL">
+      <soap:operation soapAction="http://tempuri.org/GetCourierTrackingURL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListTCO">
+      <soap:operation soapAction="http://tempuri.org/CheckWatchListTCO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTCODetails">
+      <soap:operation soapAction="http://tempuri.org/GetTCODetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckHotList">
+      <soap:operation soapAction="http://tempuri.org/CheckHotList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListName">
+      <soap:operation soapAction="http://tempuri.org/CheckWatchListName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListReferrer">
+      <soap:operation soapAction="http://tempuri.org/CheckWatchListReferrer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCCDetails">
+      <soap:operation soapAction="http://tempuri.org/GetCCDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <soap:operation soapAction="http://tempuri.org/Decrypt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListCC">
+      <soap:operation soapAction="http://tempuri.org/CheckWatchListCC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckVerificationStatus">
+      <soap:operation soapAction="http://tempuri.org/CheckVerificationStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VServer_AddVerificationLog">
+      <soap:operation soapAction="http://tempuri.org/VServer_AddVerificationLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddVerificationLogOK">
+      <soap:operation soapAction="http://tempuri.org/AddVerificationLogOK" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRNFCases">
+      <soap:operation soapAction="http://tempuri.org/GetAllRNFCases" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserDept">
+      <soap:operation soapAction="http://tempuri.org/CheckUserDept" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFormURL">
+      <soap:operation soapAction="http://tempuri.org/GetFormURL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SOMSWebServiceSoap12" type="tns:SOMSWebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ShipExport">
+      <soap12:operation soapAction="http://tempuri.org/ShipExport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RealTimePickUp">
+      <soap12:operation soapAction="http://tempuri.org/RealTimePickUp" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SAP_Y101">
+      <soap12:operation soapAction="http://tempuri.org/SAP_Y101" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RepOffice_SearchDownloadShipment">
+      <soap12:operation soapAction="http://tempuri.org/RepOffice_SearchDownloadShipment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RepOffice_DownloadShipmentRealTime">
+      <soap12:operation soapAction="http://tempuri.org/RepOffice_DownloadShipmentRealTime" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionView">
+      <soap12:operation soapAction="http://tempuri.org/GetTransactionView" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkUser">
+      <soap12:operation soapAction="http://tempuri.org/ChkUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap12:operation soapAction="http://tempuri.org/Login" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserRoles">
+      <soap12:operation soapAction="http://tempuri.org/GetUserRoles" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfo">
+      <soap12:operation soapAction="http://tempuri.org/GetUserInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserInfoDataSet">
+      <soap12:operation soapAction="http://tempuri.org/GetUserInfoDataSet" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllowedRoles">
+      <soap12:operation soapAction="http://tempuri.org/GetAllowedRoles" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkAccess">
+      <soap12:operation soapAction="http://tempuri.org/ChkAccess" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Chkstaffwarehouseid">
+      <soap12:operation soapAction="http://tempuri.org/Chkstaffwarehouseid" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLatestShipStatus">
+      <soap12:operation soapAction="http://tempuri.org/GetLatestShipStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckValidTCType">
+      <soap12:operation soapAction="http://tempuri.org/CheckValidTCType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddVerificationLog">
+      <soap12:operation soapAction="http://tempuri.org/AddVerificationLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVerificaitonLog">
+      <soap12:operation soapAction="http://tempuri.org/GetVerificaitonLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDepartmentVerification">
+      <soap12:operation soapAction="http://tempuri.org/GetDepartmentVerification" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserStatusGroup">
+      <soap12:operation soapAction="http://tempuri.org/GetUserStatusGroup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserGroupStatus">
+      <soap12:operation soapAction="http://tempuri.org/GetUserGroupStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserShipType">
+      <soap12:operation soapAction="http://tempuri.org/GetUserShipType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOSSearch">
+      <soap12:operation soapAction="http://tempuri.org/GetOSSearch" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllProducts">
+      <soap12:operation soapAction="http://tempuri.org/GetAllProducts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCourier">
+      <soap12:operation soapAction="http://tempuri.org/GetCourier" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllCountrys">
+      <soap12:operation soapAction="http://tempuri.org/GetAllCountrys" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllShipTypes">
+      <soap12:operation soapAction="http://tempuri.org/GetAllShipTypes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetOrderDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetPaymentDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipLogByShipNo">
+      <soap12:operation soapAction="http://tempuri.org/GetShipLogByShipNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentDetail">
+      <soap12:operation soapAction="http://tempuri.org/GetShipmentDetail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCourierTrackingURL">
+      <soap12:operation soapAction="http://tempuri.org/GetCourierTrackingURL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListTCO">
+      <soap12:operation soapAction="http://tempuri.org/CheckWatchListTCO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTCODetails">
+      <soap12:operation soapAction="http://tempuri.org/GetTCODetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckHotList">
+      <soap12:operation soapAction="http://tempuri.org/CheckHotList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListName">
+      <soap12:operation soapAction="http://tempuri.org/CheckWatchListName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListReferrer">
+      <soap12:operation soapAction="http://tempuri.org/CheckWatchListReferrer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCCDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetCCDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Decrypt">
+      <soap12:operation soapAction="http://tempuri.org/Decrypt" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckWatchListCC">
+      <soap12:operation soapAction="http://tempuri.org/CheckWatchListCC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckVerificationStatus">
+      <soap12:operation soapAction="http://tempuri.org/CheckVerificationStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VServer_AddVerificationLog">
+      <soap12:operation soapAction="http://tempuri.org/VServer_AddVerificationLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddVerificationLogOK">
+      <soap12:operation soapAction="http://tempuri.org/AddVerificationLogOK" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRNFCases">
+      <soap12:operation soapAction="http://tempuri.org/GetAllRNFCases" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserDept">
+      <soap12:operation soapAction="http://tempuri.org/CheckUserDept" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFormURL">
+      <soap12:operation soapAction="http://tempuri.org/GetFormURL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SOMSWebService">
+    <wsdl:port name="SOMSWebServiceSoap" binding="tns:SOMSWebServiceSoap">
+      <soap:address location="http://192.168.6.67/SOMS_PSWebService/SOMSWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SOMSWebServiceSoap12" binding="tns:SOMSWebServiceSoap12">
+      <soap12:address location="http://192.168.6.67/SOMS_PSWebService/SOMSWebService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

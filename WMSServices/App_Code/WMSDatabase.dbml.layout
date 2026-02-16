@@ -1,0 +1,794 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 20, 22.375" name="WMSDatabase">
+  <DataContextMoniker Name="/WMSDatabaseDataContext" />
+  <nestedChildShapes>
+    <classShape Id="ad95a008-2d68-48c8-a24e-6c2840070147" isExpanded="false" absoluteBounds="0.75, 2.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/mySAP_CSLoc" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f94d55f1-d47d-4083-a191-2d3352af3007" absoluteBounds="0.765, 3.21, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6f1cb6b9-7c8d-46a8-9576-fd30cbccd951" isExpanded="false" absoluteBounds="0.75, 4.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/mySAP_StocksTransfer" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f1ff2864-c2a9-441f-b957-7d63829f981b" absoluteBounds="0.76500000000000012, 5.21, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="71a16674-208a-4810-9ac9-678326f817dc" isExpanded="false" absoluteBounds="6.75, 0.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/mySAP_GoodsIssue" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f1f064ea-7272-4e60-ac0f-67fbb7796cba" absoluteBounds="6.765, 1.21, 1.9700000000000002, 4.672322591145833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="40b6e31d-7f97-413c-b060-a3bf1551ae9d" isExpanded="false" absoluteBounds="0.75, 6.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/mySAP_GoodsReceipt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ec814b3e-6c2f-48d4-b9f6-05f40d4642e1" absoluteBounds="0.76499999999999968, 7.21, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0c1d5d94-dbfd-48e9-90d9-92a97bfff282" isExpanded="false" absoluteBounds="0.75, 8.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/mySAP_IRAddress" />
+      <nestedChildShapes>
+        <elementListCompartment Id="326c3aa0-7c4f-41dc-ac38-6de2cafc75fd" absoluteBounds="0.76500000000000057, 9.21, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4686e658-35ca-42b6-a477-4fb302a02456" isExpanded="false" absoluteBounds="3.75, 8.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/mySAP_Kitting" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ede5a34b-0f0e-47d0-92ae-7d1ee90bde90" absoluteBounds="3.7650000000000006, 9.21, 1.9700000000000002, 3.518513997395833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4fca4a81-0f19-4c85-b652-0ba6af194a18" isExpanded="false" absoluteBounds="8.75, 5.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/mySAP_SalesOrder" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fcbafa59-347b-4400-9043-4bb9a41d7394" absoluteBounds="8.765, 6.2100000000000009, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="589b78d8-62c0-40ca-98ad-b41334d37578" isExpanded="false" absoluteBounds="9.75, 0.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/mySAP_SOGI" />
+      <nestedChildShapes>
+        <elementListCompartment Id="591a313e-a3b9-4a0b-9584-f7bc4d5b485c" absoluteBounds="9.765, 1.2100000000000009, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8bbf515e-a6fa-4f9c-b727-0924164af935" isExpanded="false" absoluteBounds="0.75, 10.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/SysParameter" />
+      <nestedChildShapes>
+        <elementListCompartment Id="62a30966-0cc2-43eb-8bd7-779df13ee26b" absoluteBounds="0.76500000000000057, 11.21, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="066dba2f-6b07-4171-b428-18eb10511bd7" isExpanded="false" absoluteBounds="9, 12.25, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_ProductSuppliment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e04f124a-88b1-4951-b98f-1b5e3aaada19" absoluteBounds="9.0150000005960464, 12.71000000089407, 1.9700000000000002, 9.6721598307291661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7b72c0f8-bc47-468b-bcce-b796d6a8d65a" isExpanded="false" absoluteBounds="0.75, 12.125, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_AccountStatus" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0c86cd20-a292-4579-963d-6d2300653d39" absoluteBounds="0.76500000059604645, 12.58500000089407, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="97cddbf2-d546-4a88-9699-513c7d99b95f" isExpanded="false" absoluteBounds="6.25, 10.875, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_AlertType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="df048be2-3c34-4c4f-8f89-9a4b36bf4a5d" absoluteBounds="6.2650000005960464, 11.33500000089407, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d55e0516-b0d5-4933-95fd-32d4e6daaf43" isExpanded="false" absoluteBounds="9, 17.125, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Audit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="42185fc0-4ac6-407b-9a87-c65b03fdb3fb" absoluteBounds="9.0150000005960464, 17.58500000089407, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e3b8cd04-c39b-4cef-a92a-926e590b3010" isExpanded="false" absoluteBounds="11.75, 12.25, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_BOM" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2d1c0a12-23a2-4266-82a2-b2a2dffb40b6" absoluteBounds="11.765000000596046, 12.71000000089407, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1ccc7f33-690e-4760-bc97-87a51bdf8852" isExpanded="false" absoluteBounds="6.25, 6.125, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Category" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5d3a1bfc-1000-4938-bb55-d28aeca8654c" absoluteBounds="6.2650000005960464, 6.58500000089407, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="91c56c9a-b845-4b94-8699-54a8025ee491" isExpanded="false" absoluteBounds="9, 8.5, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_ChangeLog" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8f56448f-b70e-4ac2-9cc2-f7f7a91ad092" absoluteBounds="9.0150000005960464, 8.96000000089407, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="69d5da48-89ce-4e99-bbb8-04631b2b51c4" isExpanded="false" absoluteBounds="6.25, 7.25, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_ClassOfGood" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f3c5799a-3d2b-4a00-8d3c-c6d04d4aae01" absoluteBounds="6.2650000005960464, 7.71000000089407, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1be7f2d7-1b84-457c-9364-4696b586e49c" isExpanded="false" absoluteBounds="0.75, 0.875, 2, 0.44999999925494194">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_CustomBOMmst" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a534dc32-2751-4c9c-aa42-4416f03d981e" absoluteBounds="0.76500000059604645, 1.3350000008940697, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a4eff8ae-d6c9-49dd-a502-8b1d406ec8cb" isExpanded="false" absoluteBounds="3.5, 0.875, 2, 0.44999999925494194">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_CustomKitDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1baa577d-0cd5-4f28-8db6-2f63d862e9cb" absoluteBounds="3.5150000005960464, 1.3350000008940697, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="365ec848-5563-4c14-af32-c9d0e92c803b" isExpanded="false" absoluteBounds="11.75, 2.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_CustomKitFGTran" />
+      <nestedChildShapes>
+        <elementListCompartment Id="449dcb0e-ce43-49dc-9dc7-94330d7fce98" absoluteBounds="11.765, 3.2100000000000009, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7fd702ec-67fc-40d9-8433-5cda7a415d70" isExpanded="false" absoluteBounds="11.75, 4.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_CustomKitStatus" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9e6982e6-aec7-4e07-8c97-036f64070e85" absoluteBounds="11.765, 5.2100000000000009, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6b634ec0-ae1b-4134-b547-b94a548297ae" isExpanded="false" absoluteBounds="11.75, 6.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_INDDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2fa5a03e-df4b-415a-b4e2-36076b07691e" absoluteBounds="11.765, 7.2100000000000009, 1.9700000000000002, 6.0184326171875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="abb2b1a2-10db-4a40-9de6-2a7a576d02d6" isExpanded="false" absoluteBounds="11.75, 8.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_INDHeader" />
+      <nestedChildShapes>
+        <elementListCompartment Id="84a63d96-3f3d-4f63-9aef-66656b9bb235" absoluteBounds="11.765, 9.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" isExpanded="false" absoluteBounds="11.75, 15.625, 2, 0.45000000000000107">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Inventory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7dcd182f-39dc-4768-86e2-6140ec3567b7" absoluteBounds="11.765000000596046, 16.08500000089407, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="563cc827-3e42-4b9e-94c4-0d1b32164613" isExpanded="false" absoluteBounds="9, 15.625, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Location" />
+      <nestedChildShapes>
+        <elementListCompartment Id="28756dfe-e373-4b3c-8b48-9b5010bcf098" absoluteBounds="9.0150000005960464, 16.08500000089407, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b4c26437-927b-4d14-a200-ad5ca2ed1c04" isExpanded="false" absoluteBounds="6.25, 4.875, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Module" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f598f3c1-5509-4bbc-9b05-210e818e98e5" absoluteBounds="6.2650000005960464, 5.33500000089407, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="955c96d2-c2c3-4ef8-b0cf-d1bc1229fab4" isExpanded="false" absoluteBounds="11.75, 17.5, 2, 0.45">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_OrderHeader" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a6113f61-3f74-4c64-a5d8-7c552f1a619c" absoluteBounds="11.765000000596046, 17.96000000089407, 1.9700000000000002, 5.249226888020833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3c2d8d8e-0604-41fa-94ae-47b002520f96" isExpanded="false" absoluteBounds="9, 18.25, 2, 0.45">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_OrderLine" />
+      <nestedChildShapes>
+        <elementListCompartment Id="06e50f3e-b385-4bec-8a8b-01d3c92f7d75" absoluteBounds="9.0150000005960464, 18.71000000089407, 1.9700000000000002, 6.0184326171875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="db8bb455-c354-482e-9eb7-66e921f46619" isExpanded="false" absoluteBounds="6.25, 12.125, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_OrderStatus" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3fc2e716-9b9d-47a1-a335-2af295b914d6" absoluteBounds="6.2650000005960464, 12.58500000089407, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="75bc231b-b2eb-40b0-93ab-58b3e3373bfb" isExpanded="false" absoluteBounds="12.75, 0.75, 2, 0.45000000000000018">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_OrderType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="008c49fa-eaa0-468f-be05-a79dac1d62cb" absoluteBounds="12.765, 1.2100000000000009, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="317c76ec-fe3f-467f-a30b-14939e2488ef" isExpanded="false" absoluteBounds="9, 10.25, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Privilege" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e3ebecdf-480c-40c3-8ef4-5f48a9366633" absoluteBounds="9.0150000005960464, 10.71000000089407, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7e7a2665-f12c-475c-855b-dd31f9802c3d" isExpanded="false" absoluteBounds="0.75, 13.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Product" />
+      <nestedChildShapes>
+        <elementListCompartment Id="785f72a1-52e6-456b-a377-cb0913dd6b2f" absoluteBounds="0.76500000000000057, 14.21, 1.9700000000000002, 7.941446940104167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7c596c83-0115-4e38-bc3a-99207f92d901" isExpanded="false" absoluteBounds="14.75, 2.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_ProductPrice" />
+      <nestedChildShapes>
+        <elementListCompartment Id="794948e6-4970-4346-81aa-f336dbdd3cd0" absoluteBounds="14.765, 3.2100000000000009, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(11 : 12.475); (11.3229166666667 : 12.475 : JumpStart); (11.7395833333333 : 12.475 : JumpEnd); (11.75 : 12.475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_ProductSuppliment/WMS_ProductSuppliment_WMS_BOM" />
+      <nodes>
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+        <classShapeMoniker Id="e3b8cd04-c39b-4cef-a92a-926e590b3010" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 12.3); (11.3229166666667 : 12.3 : JumpStart); (11.7395833333333 : 12.3 : JumpEnd); (11.75 : 12.3)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_ProductSuppliment/WMS_ProductSuppliment_WMS_BOM1" />
+      <nodes>
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+        <classShapeMoniker Id="e3b8cd04-c39b-4cef-a92a-926e590b3010" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 6.575); (8.44107443490112 : 6.76607443490112 : JumpStart); (8.55892556509888 : 6.88392556509888 : JumpEnd); (8.875 : 7.2); (8.875 : 12.1173856153846); (9.00761438461539 : 12.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Category/WMS_Category_WMS_ProductSuppliment" />
+      <nodes>
+        <classShapeMoniker Id="1ccc7f33-690e-4760-bc97-87a51bdf8852" />
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 7.67784515384616); (8.44107443490112 : 7.86891958874728 : JumpStart); (8.55892556509888 : 7.98677071894504 : JumpEnd); (8.65625 : 8.08409515384616); (8.65625 : 11.9135192307692); (8.70669943490112 : 11.9639686656703 : JumpStart); (8.82455056509888 : 12.0818197958681 : JumpEnd); (9 : 12.2572692307692)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_ClassOfGood/WMS_ClassOfGood_WMS_ProductSuppliment" />
+      <nodes>
+        <classShapeMoniker Id="69d5da48-89ce-4e99-bbb8-04631b2b51c4" />
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 1.09999999962747); (3.5 : 1.09999999962747)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_CustomBOMmst/WMS_CustomBOMmst_WMS_CustomKitDetail" />
+      <nodes>
+        <classShapeMoniker Id="1be7f2d7-1b84-457c-9364-4696b586e49c" />
+        <classShapeMoniker Id="a4eff8ae-d6c9-49dd-a502-8b1d406ec8cb" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 12.6844220769231); (11.3473244349011 : 13.0317465118242 : JumpStart); (11.5120505650989 : 13.196472642022 : JumpEnd); (11.515625 : 13.2000470769231); (11.515625 : 15.390625); (11.75 : 15.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_ProductSuppliment/WMS_ProductSuppliment_WMS_Inventory" />
+      <nodes>
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 17.125); (11.375 : 16.75); (11.375 : 16.4538066923077); (11.7538066923077 : 16.075)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Audit/WMS_Audit_WMS_Inventory" />
+      <nodes>
+        <classShapeMoniker Id="d55e0516-b0d5-4933-95fd-32d4e6daaf43" />
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 15.85); (11.75 : 15.85)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Location/WMS_Location_WMS_Inventory" />
+      <nodes>
+        <classShapeMoniker Id="563cc827-3e42-4b9e-94c4-0d1b32164613" />
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 12.5746528461538); (3.125 : 12.9496528461538); (3.125 : 15.125); (3.61978791666667 : 15.125 : JumpStart); (3.78645458333333 : 15.125 : JumpEnd); (3.88541416666667 : 15.125 : JumpStart); (4.05208083333333 : 15.125 : JumpEnd); (4.15104041666667 : 15.125 : JumpStart); (4.45052020833333 : 15.125 : JumpEnd); (4.66484935897436 : 15.125 : JumpStart); (4.83151602564102 : 15.125 : JumpEnd); (5.1593108974359 : 15.125 : JumpStart); (5.32597756410256 : 15.125 : JumpEnd); (5.79166666666667 : 15.125 : JumpStart); (5.95833333333333 : 15.125 : JumpEnd); (8.5 : 15.125); (8.5624398195165 : 15.1874398195165 : JumpStart); (8.68029094971426 : 15.3052909497143 : JumpEnd); (9 : 15.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_AccountStatus/WMS_AccountStatus_WMS_Location" />
+      <nodes>
+        <classShapeMoniker Id="7b72c0f8-bc47-468b-bcce-b796d6a8d65a" />
+        <classShapeMoniker Id="563cc827-3e42-4b9e-94c4-0d1b32164613" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 5.1); (10.90625 : 5.1); (10.90625 : 8.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Module/WMS_Module_WMS_ChangeLog" />
+      <nodes>
+        <classShapeMoniker Id="b4c26437-927b-4d14-a200-ad5ca2ed1c04" />
+        <classShapeMoniker Id="91c56c9a-b845-4b94-8699-54a8025ee491" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(12.4341923076923 : 17.95); (12.4341923076923 : 18.2); (13.0808461538462 : 18.2); (13.0808461538462 : 17.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_OrderHeader/WMS_OrderHeader_WMS_OrderHeader" />
+      <nodes>
+        <classShapeMoniker Id="955c96d2-c2c3-4ef8-b0cf-d1bc1229fab4" />
+        <classShapeMoniker Id="955c96d2-c2c3-4ef8-b0cf-d1bc1229fab4" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 18.2721528461538); (11.53125 : 17.7409028461538); (11.53125 : 16.3062105384615); (11.7624605384615 : 16.075)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_OrderLine/WMS_OrderLine_WMS_Inventory" />
+      <nodes>
+        <classShapeMoniker Id="3c2d8d8e-0604-41fa-94ae-47b002520f96" />
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(9.68419230769231 : 18.7); (9.68419230769231 : 18.95); (10.3308461538462 : 18.95); (10.3308461538462 : 18.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_OrderLine/WMS_OrderLine_WMS_OrderLine" />
+      <nodes>
+        <classShapeMoniker Id="3c2d8d8e-0604-41fa-94ae-47b002520f96" />
+        <classShapeMoniker Id="3c2d8d8e-0604-41fa-94ae-47b002520f96" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(7.25 : 5.325); (7.25 : 5.875); (8.5 : 5.875); (8.5 : 10.475); (9 : 10.475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Module/WMS_Module_WMS_Privilege" />
+      <nodes>
+        <classShapeMoniker Id="b4c26437-927b-4d14-a200-ad5ca2ed1c04" />
+        <classShapeMoniker Id="317c76ec-fe3f-467f-a30b-14939e2488ef" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="e853aab6-1db4-4c38-a1d0-7b6d553eac96" isExpanded="false" absoluteBounds="14.5, 14.5, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_ProductTransaction" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c333a056-e13d-4cfd-b991-3a763ad15340" absoluteBounds="14.515000000596046, 14.96000000089407, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5ca5c5dc-994a-48c8-893b-d78095ad94c9" isExpanded="false" absoluteBounds="6.25, 20.5, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_WSTracking" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5b349085-d86e-40f5-9537-f430eb254cd8" absoluteBounds="6.2650000005960464, 20.96000000089407, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="71152adf-e6b0-4b71-84f2-3fcca6e4435f" isExpanded="false" absoluteBounds="6.25, 14.5, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_ProductType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bb74b437-ebc8-4671-82d2-c30cbc4ab3f0" absoluteBounds="6.2650000005960464, 14.96000000089407, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="363f140c-0514-4655-a4a1-91b893329f42" isExpanded="false" absoluteBounds="6.25, 15.625, 2, 0.45000000000000107">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Role" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e0965bc0-75db-4863-b256-27c27218de9a" absoluteBounds="6.2650000005960464, 16.08500000089407, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a301ffb3-a86c-4172-965e-33c2bb6f21f4" isExpanded="false" absoluteBounds="14.75, 4.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_ROPDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c711cc22-f70b-4073-bf4c-e52b297e6742" absoluteBounds="14.765, 5.2100000000000009, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d804128e-65ed-4fc4-9d0f-6b944a12d2b4" isExpanded="false" absoluteBounds="14.75, 6.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_ROPHeader" />
+      <nestedChildShapes>
+        <elementListCompartment Id="53a326ae-c84a-4bc9-a31b-bc9c97a09869" absoluteBounds="14.765, 7.2100000000000009, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="34ae5847-b6bf-42a5-8b68-0cc3e06741ff" isExpanded="false" absoluteBounds="14.75, 8.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Sequenceno" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ec8e230c-6d1f-4c0d-9477-815695b850b3" absoluteBounds="14.765, 9.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9016e163-1a41-4358-a3d5-954849a8b0eb" isExpanded="false" absoluteBounds="14.75, 10.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_StockAdj" />
+      <nestedChildShapes>
+        <elementListCompartment Id="80108af6-e54a-4408-8fa5-585744a063bf" absoluteBounds="14.765, 11.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6f5db4ae-e787-47c7-90fe-9a14c6563d63" isExpanded="false" absoluteBounds="11.75, 13.875, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_StockCount" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fcfa28b2-a39d-4539-9587-7a94323c15fc" absoluteBounds="11.765000000596046, 14.33500000089407, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2afd4506-49f3-4d63-8bd1-227209d8d0ae" isExpanded="false" absoluteBounds="11.75, 10.625, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_StockLevel" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8e0abe82-8229-4378-abce-44cd6e6f5187" absoluteBounds="11.765000000596046, 11.08500000089407, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="50ad7475-3251-4472-84b7-9c0b30e0427a" isExpanded="false" absoluteBounds="14.75, 12.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_StockRelease_Shipment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2b34de73-6ba5-4f0b-b13f-2b69ee69a359" absoluteBounds="14.765, 13.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7f7fe4e2-31b3-439c-ae4b-4d42482e11fc" isExpanded="false" absoluteBounds="6.25, 19.25, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_StockType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3d440f6d-ddb0-4b70-8d03-ea1ff9271b3d" absoluteBounds="6.2650000005960464, 19.71000000089407, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="426ab471-afbf-482d-849e-bdf8f0637db5" isExpanded="false" absoluteBounds="6.25, 13.25, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_StorageType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bb4a24dc-48de-4a53-b81e-9ab0a1939443" absoluteBounds="6.2650000005960464, 13.71000000089407, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d1b7decc-557b-4869-88f0-bcb207b58c08" isExpanded="false" absoluteBounds="15.75, 0.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_SubContract" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a2a886bb-a65d-41dd-ac6a-e9bab1e51ccc" absoluteBounds="15.765, 1.2100000000000009, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d25692ff-602f-41da-9ea6-722019ecaa99" isExpanded="false" absoluteBounds="0.75, 15.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_SubContract_GoodReceive_LMIDLink1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d824d20c-6019-4768-afba-dbe50adc60af" absoluteBounds="0.76500000000000057, 16.21, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2c9f7348-4f90-4747-9e9b-651d3d6320d3" isExpanded="false" absoluteBounds="14.75, 15.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_SubContract_GoodsReceive_LMIDLink2" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bdec3fec-97f6-43d8-a06e-203c405e83eb" absoluteBounds="14.765, 16.21, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="65ad5737-c327-4313-8100-0c3d965f5ff0" isExpanded="false" absoluteBounds="0.75, 17.75, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_SubContract_GoodsReceive_LMIDLink3" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4d8ea827-32aa-4412-a188-576cb1f08a1c" absoluteBounds="0.76500000000000057, 18.21, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="86d02c58-35ef-4813-b55f-13f36807773c" isExpanded="false" absoluteBounds="17.75, 2.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_SubContractSubProduct" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d3aa8315-7504-4400-8b32-c59d8c3185ec" absoluteBounds="17.765, 3.2100000000000009, 1.9700000000000002, 3.3262125651041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="693e0cbd-85b0-4e3a-ae2a-b6fb3003dee8" isExpanded="false" absoluteBounds="17.75, 4.75, 2, 0.44999999999999929">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_Supplier" />
+      <nestedChildShapes>
+        <elementListCompartment Id="41420c9b-ccbe-4cb6-80d2-c978e4f219d9" absoluteBounds="17.765, 5.2100000000000009, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b9c3c181-1ed5-4135-8aa3-eaef592b53de" isExpanded="false" absoluteBounds="6.25, 16.875, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_TransactionType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2ae1f97a-8557-443e-b19d-f6235aad0c79" absoluteBounds="6.2650000005960464, 17.33500000089407, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4da1788d-70fe-4fe6-8a6e-8b90f780655f" isExpanded="false" absoluteBounds="6.25, 18.125, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_UnitOfMeasure" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3ff6d634-7e50-4090-829a-8638407becfd" absoluteBounds="6.2650000005960464, 18.58500000089407, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" isExpanded="false" absoluteBounds="3.5, 12.125, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_User" />
+      <nestedChildShapes>
+        <elementListCompartment Id="83963004-e5eb-4db4-84a6-17971c50e579" absoluteBounds="3.5150000005960464, 12.58500000089407, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5d90022d-4f33-4c1c-8f99-a98950595291" isExpanded="false" absoluteBounds="6.25, 21.625, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_WareHouse" />
+      <nestedChildShapes>
+        <elementListCompartment Id="79e49660-3d13-4385-bfbc-3addbcaa6ce9" absoluteBounds="6.2650000005960464, 22.08500000089407, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ed8a34e7-3234-49fb-8d2b-e608b0e05a72" isExpanded="false" absoluteBounds="9, 3.625, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseSuppliment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5d537bc6-f38f-4e00-8316-ebb0da4eb26b" absoluteBounds="9.0150000005960464, 4.08500000089407, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fccff01d-1d99-472a-a862-64e915f55e3c" isExpanded="false" absoluteBounds="6.25, 3.625, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4a047d63-fbce-4cbe-8d3e-22dfa04451e9" absoluteBounds="6.2650000005960464, 4.08500000089407, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="870fd769-a7bd-4db7-b3a6-80a1b43f8e38" isExpanded="false" absoluteBounds="9, 13.875, 2, 0.45000000000000284">
+      <DataClassMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseUser" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c97210d3-6b81-47f1-8f2b-5a7d99ac48d5" absoluteBounds="9.0150000005960464, 14.33500000089407, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(13.75 : 15.625); (14.5 : 14.95)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Inventory/WMS_Inventory_WMS_ProductTransaction" />
+      <nodes>
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+        <classShapeMoniker Id="e853aab6-1db4-4c38-a1d0-7b6d553eac96" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.0367904615385 : 15.625); (10.0367904615385 : 14.6937475); (11.3697916666667 : 14.6937475 : JumpStart); (11.6614583333333 : 14.6937475 : JumpEnd); (11.6666666666667 : 14.6937475 : JumpStart); (11.8333333333333 : 14.6937475 : JumpEnd); (14.5 : 14.6937475)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Location/WMS_Location_WMS_ProductTransaction" />
+      <nodes>
+        <classShapeMoniker Id="563cc827-3e42-4b9e-94c4-0d1b32164613" />
+        <classShapeMoniker Id="e853aab6-1db4-4c38-a1d0-7b6d553eac96" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.5496477307692 : 15.625); (10.5496477307692 : 14.82187375); (11.3697916666667 : 14.82187375 : JumpStart); (11.6614583333333 : 14.82187375 : JumpEnd); (14.5 : 14.82187375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Location/WMS_Location_WMS_ProductTransaction1" />
+      <nodes>
+        <classShapeMoniker Id="563cc827-3e42-4b9e-94c4-0d1b32164613" />
+        <classShapeMoniker Id="e853aab6-1db4-4c38-a1d0-7b6d553eac96" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.75 : 17.725); (14.6250025 : 17.725); (14.6250025 : 14.95)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_OrderHeader/WMS_OrderHeader_WMS_ProductTransaction" />
+      <nodes>
+        <classShapeMoniker Id="955c96d2-c2c3-4ef8-b0cf-d1bc1229fab4" />
+        <classShapeMoniker Id="e853aab6-1db4-4c38-a1d0-7b6d553eac96" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 14.5); (8.625 : 14.125); (8.625 : 13.075); (8.70669943490112 : 12.9933005650989 : JumpStart); (8.82455056509888 : 12.8754494349011 : JumpEnd); (9 : 12.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_ProductType/WMS_ProductType_WMS_ProductSuppliment" />
+      <nodes>
+        <classShapeMoniker Id="71152adf-e6b0-4b71-84f2-3fcca6e4435f" />
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.24273076923077 : 15.625); (8.765625 : 15.1021057692308); (8.765625 : 10.934375); (8.81607443490112 : 10.8839255650989 : JumpStart); (8.93392556509888 : 10.7660744349011 : JumpEnd); (9 : 10.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Role/WMS_Role_WMS_Privilege" />
+      <nodes>
+        <classShapeMoniker Id="363f140c-0514-4655-a4a1-91b893329f42" />
+        <classShapeMoniker Id="317c76ec-fe3f-467f-a30b-14939e2488ef" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 15.6326143846154); (11.4566994349011 : 15.1759149497143 : JumpStart); (11.6370505650989 : 14.9955638195165 : JumpEnd); (11.75 : 14.8826143846154); (11.75 : 14.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Location/WMS_Location_WMS_StockCount" />
+      <nodes>
+        <classShapeMoniker Id="563cc827-3e42-4b9e-94c4-0d1b32164613" />
+        <classShapeMoniker Id="6f5db4ae-e787-47c7-90fe-9a14c6563d63" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.9927307692308 : 12.7); (11.375 : 13.0822692307692); (11.375 : 13.5072692307692); (11.3941994349011 : 13.5264686656703 : JumpStart); (11.6370505650989 : 13.7693197958681 : JumpEnd); (11.75 : 13.8822692307692)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_ProductSuppliment/WMS_ProductSuppliment_WMS_StockCount" />
+      <nodes>
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+        <classShapeMoniker Id="6f5db4ae-e787-47c7-90fe-9a14c6563d63" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 10.975); (8.57291666666667 : 10.975 : JumpStart); (8.73958333333333 : 10.975 : JumpEnd); (8.79166666666667 : 10.975 : JumpStart); (8.95833333333333 : 10.975 : JumpEnd); (11.3229166666667 : 10.975 : JumpStart); (11.7395833333333 : 10.975 : JumpEnd); (11.75 : 10.975)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_AlertType/WMS_AlertType_WMS_StockLevel" />
+      <nodes>
+        <classShapeMoniker Id="97cddbf2-d546-4a88-9699-513c7d99b95f" />
+        <classShapeMoniker Id="2afd4506-49f3-4d63-8bd1-227209d8d0ae" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 12.25); (11.375 : 11.875); (11.375 : 11.45); (11.3941994349011 : 11.4308005650989 : JumpStart); (11.5120505650989 : 11.3129494349011 : JumpEnd); (11.5191994349011 : 11.3058005650989 : JumpStart); (11.7151755650989 : 11.1098244349011 : JumpEnd); (11.75 : 11.075)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_ProductSuppliment/WMS_ProductSuppliment_WMS_StockLevel" />
+      <nodes>
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+        <classShapeMoniker Id="2afd4506-49f3-4d63-8bd1-227209d8d0ae" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 19.2576143846154); (8.625 : 18.8826143846154); (8.625 : 16.45); (11.3701538461538 : 16.45); (11.75 : 16.0701538461539)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_StockType/WMS_StockType_WMS_Inventory" />
+      <nodes>
+        <classShapeMoniker Id="7f7fe4e2-31b3-439c-ae4b-4d42482e11fc" />
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 19.2721528461538); (8.78125 : 18.7409028461538); (8.78125 : 16.7); (11.1115 : 16.7); (11.75 : 16.0615)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_StockType/WMS_StockType_WMS_Inventory1" />
+      <nodes>
+        <classShapeMoniker Id="7f7fe4e2-31b3-439c-ae4b-4d42482e11fc" />
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.93419230769231 : 19.7); (6.93419230769231 : 19.95); (7.58084615384615 : 19.95); (7.58084615384615 : 19.7)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_StockType/WMS_StockType_WMS_StockType" />
+      <nodes>
+        <classShapeMoniker Id="7f7fe4e2-31b3-439c-ae4b-4d42482e11fc" />
+        <classShapeMoniker Id="7f7fe4e2-31b3-439c-ae4b-4d42482e11fc" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 13.6778451538462); (8.70669943490112 : 14.1345445887473 : JumpStart); (8.82455056509888 : 14.252395718945 : JumpEnd); (8.84375 : 14.2715951538462); (8.84375 : 15.4576740769231); (9.01107592307693 : 15.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_StorageType/WMS_StorageType_WMS_Location" />
+      <nodes>
+        <classShapeMoniker Id="426ab471-afbf-482d-849e-bdf8f0637db5" />
+        <classShapeMoniker Id="563cc827-3e42-4b9e-94c4-0d1b32164613" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 16.96875); (8.54166666666667 : 16.96875 : JumpStart); (8.86458333333333 : 16.96875 : JumpEnd); (11.0729166666667 : 16.96875 : JumpStart); (11.2395833333333 : 16.96875 : JumpEnd); (11.4479166666667 : 16.96875 : JumpStart); (11.6145833333333 : 16.96875 : JumpEnd); (14.53124875 : 16.96875); (14.53124875 : 14.95)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_TransactionType/WMS_TransactionType_WMS_ProductTransaction" />
+      <nodes>
+        <classShapeMoniker Id="b9c3c181-1ed5-4135-8aa3-eaef592b53de" />
+        <classShapeMoniker Id="e853aab6-1db4-4c38-a1d0-7b6d553eac96" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.5 : 12.575); (4.5 : 12.825); (4.66484935897436 : 12.825 : JumpStart); (4.83151602564102 : 12.825 : JumpEnd); (4.91303205128205 : 12.825 : JumpStart); (5.07969871794871 : 12.825 : JumpEnd); (5.1593108974359 : 12.825 : JumpStart); (5.32597756410256 : 12.825 : JumpEnd); (5.54166666666667 : 12.825 : JumpStart); (5.86111111111111 : 12.825 : JumpEnd); (8.625 : 12.825); (8.625 : 12.4786346153846); (8.68229166666667 : 12.4786346153846 : JumpStart); (8.84895833333333 : 12.4786346153846 : JumpEnd); (9 : 12.4786346153846)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_ProductSuppliment" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="066dba2f-6b07-4171-b428-18eb10511bd7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 12.125); (6.25 : 11.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_AlertType" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="97cddbf2-d546-4a88-9699-513c7d99b95f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.59375 : 12.125); (3.59375 : 6.35); (6.25 : 6.35)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_Category" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="1ccc7f33-690e-4760-bc97-87a51bdf8852" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.6250025 : 12.125); (3.6250025 : 8.59375); (8.41666666666667 : 8.59375 : JumpStart); (8.73958333333333 : 8.59375 : JumpEnd); (8.79166666666667 : 8.59375 : JumpStart); (8.95833333333333 : 8.59375 : JumpEnd); (9 : 8.59375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_ChangeLog" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="91c56c9a-b845-4b94-8699-54a8025ee491" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.5624975 : 12.125); (3.5624975 : 7.475); (6.25 : 7.475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_ClassOfGood" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="69d5da48-89ce-4e99-bbb8-04631b2b51c4" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.49273076923077 : 12.575); (5.56607443490112 : 12.6483436656704 : JumpStart); (5.68392556509888 : 12.7661947958681 : JumpEnd); (5.69107443490112 : 12.7733436656704 : JumpStart); (5.80892556509888 : 12.8911947958681 : JumpEnd); (5.875 : 12.9572692307692); (5.875 : 15.25); (8.53058974358974 : 15.25 : JumpStart); (8.70833333333333 : 15.25 : JumpEnd); (8.76041666666667 : 15.25 : JumpStart); (8.92708333333333 : 15.25 : JumpEnd); (9.95345712820513 : 15.25 : JumpStart); (10.1201237948718 : 15.25 : JumpEnd); (10.4663143974359 : 15.25 : JumpStart); (10.6329810641026 : 15.25 : JumpEnd); (11.3639230769231 : 15.25); (11.75 : 15.6360769230769)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_Inventory" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 12.552499); (5.56607443490112 : 12.6185734349011 : JumpStart); (5.68392556509888 : 12.7364245650989 : JumpEnd); (5.69107443490112 : 12.7435734349011 : JumpStart); (5.80892556509888 : 12.8614245650989 : JumpEnd); (6.03125 : 13.083749); (6.03125 : 15.1875); (8.55142307692308 : 15.1875); (8.55690135797804 : 15.192978281055 : JumpStart); (8.6747524881758 : 15.3108294112527 : JumpEnd); (9 : 15.6360769230769)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_Location" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="563cc827-3e42-4b9e-94c4-0d1b32164613" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.65625125 : 12.125); (3.65625125 : 5.1); (6.25 : 5.1)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_Module" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="b4c26437-927b-4d14-a200-ad5ca2ed1c04" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 12.3387495); (5.54166666666667 : 12.3387495 : JumpStart); (5.70833333333333 : 12.3387495 : JumpEnd); (6.25 : 12.3387495)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_OrderStatus" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="db8bb455-c354-482e-9eb7-66e921f46619" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.578125625 : 12.125); (4.578125625 : 10.3312475); (8.41666666666667 : 10.3312475 : JumpStart); (8.58333333333333 : 10.3312475 : JumpEnd); (8.79166666666667 : 10.3312475 : JumpStart); (8.95833333333333 : 10.3312475 : JumpEnd); (9 : 10.3312475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_Privilege" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="317c76ec-fe3f-467f-a30b-14939e2488ef" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 12.44562425); (5.54166666666667 : 12.44562425 : JumpStart); (5.70833333333333 : 12.44562425 : JumpEnd); (5.75 : 12.44562425); (5.75 : 12.95); (5.81416766666666 : 12.95 : JumpStart); (6 : 12.95 : JumpEnd); (8.66666666666667 : 12.95 : JumpStart); (8.84895833333333 : 12.95 : JumpEnd); (11.1593974358975 : 12.95 : JumpStart); (11.7395833333333 : 12.95 : JumpEnd); (14.5 : 12.95); (14.5 : 13.45); (14.5104166666667 : 13.45 : JumpStart); (14.6770833333333 : 13.45 : JumpEnd); (15.5 : 13.45); (15.5 : 14.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_ProductTransaction" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="e853aab6-1db4-4c38-a1d0-7b6d553eac96" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.9687475 : 12.575); (3.9687475 : 20.725); (4.28385354166667 : 20.725 : JumpStart); (4.45052020833333 : 20.725 : JumpEnd); (6.25 : 20.725)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_WSTracking" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="5ca5c5dc-994a-48c8-893b-d78095ad94c9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.99636538461538 : 12.575); (4.99636538461538 : 14.725); (5.1593108974359 : 14.725 : JumpStart); (5.32597756410256 : 14.725 : JumpEnd); (5.79166666666667 : 14.725 : JumpStart); (6.11458333333333 : 14.725 : JumpEnd); (6.25 : 14.725)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_ProductType" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="71152adf-e6b0-4b71-84f2-3fcca6e4435f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.23437375 : 12.575); (4.23437375 : 15.85); (4.28385354166667 : 15.85 : JumpStart); (4.45052020833333 : 15.85 : JumpEnd); (4.66484935897436 : 15.85 : JumpStart); (4.83151602564102 : 15.85 : JumpEnd); (5.1593108974359 : 15.85 : JumpStart); (5.32597756410256 : 15.85 : JumpEnd); (6.25 : 15.85)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_Role" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="363f140c-0514-4655-a4a1-91b893329f42" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 12.23187475); (5.625 : 12.23187475); (5.625 : 13.075); (5.79166666666667 : 13.075 : JumpStart); (5.95833333333333 : 13.075 : JumpEnd); (5.97222222222222 : 13.075 : JumpStart); (6.13888888888889 : 13.075 : JumpEnd); (8.68229166666667 : 13.075 : JumpStart); (8.84895833333333 : 13.075 : JumpEnd); (11.3072445897436 : 13.075 : JumpStart); (11.7395833333333 : 13.075 : JumpEnd); (12.781252 : 13.075); (12.781252 : 13.875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_StockCount" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="6f5db4ae-e787-47c7-90fe-9a14c6563d63" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.70312125 : 12.575); (3.70312125 : 19.475); (3.88541416666667 : 19.475 : JumpStart); (4.05208083333333 : 19.475 : JumpEnd); (4.28385354166667 : 19.475 : JumpStart); (4.45052020833333 : 19.475 : JumpEnd); (6.25 : 19.475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_StockType" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="7f7fe4e2-31b3-439c-ae4b-4d42482e11fc" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 12.575); (5.56305882114607 : 12.6317529390315 : JumpStart); (5.81194117885393 : 12.8557470609685 : JumpEnd); (6.25 : 13.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_StorageType" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="426ab471-afbf-482d-849e-bdf8f0637db5" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.74818269230769 : 12.575); (4.74818269230769 : 17.1); (5.1593108974359 : 17.1 : JumpStart); (5.32597756410256 : 17.1 : JumpEnd); (6.25 : 17.1)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_TransactionType" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="b9c3c181-1ed5-4135-8aa3-eaef592b53de" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.24264423076923 : 12.575); (5.24264423076923 : 18.35); (6.25 : 18.35)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_UnitOfMeasure" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="4da1788d-70fe-4fe6-8a6e-8b90f780655f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.5 : 12.2845769230769); (3.25 : 12.2845769230769); (3.25 : 12.4185384615385); (3.5 : 12.4185384615385)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_User" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 12.1422884615385); (3.5 : 12.1422884615385)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_AccountStatus/WMS_AccountStatus_WMS_User" />
+      <nodes>
+        <classShapeMoniker Id="7b72c0f8-bc47-468b-bcce-b796d6a8d65a" />
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.367186875 : 12.575); (4.367186875 : 21.85); (6.25 : 21.85)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_WareHouse" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="5d90022d-4f33-4c1c-8f99-a98950595291" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 4.06738361538462); (11.578125 : 4.64550861538462); (11.578125 : 15.4420490769231); (11.7610759230769 : 15.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseSuppliment/WMS_WarehouseSuppliment_WMS_Inventory" />
+      <nodes>
+        <classShapeMoniker Id="ed8a34e7-3234-49fb-8d2b-e608b0e05a72" />
+        <classShapeMoniker Id="f99a39d1-b69e-43cf-82b0-aa07e533b1e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 4.06669130769231); (11.453125 : 4.51981630769231); (11.453125 : 15.1646057692308); (10.9927307692308 : 15.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseSuppliment/WMS_WarehouseSuppliment_WMS_Location" />
+      <nodes>
+        <classShapeMoniker Id="ed8a34e7-3234-49fb-8d2b-e608b0e05a72" />
+        <classShapeMoniker Id="563cc827-3e42-4b9e-94c4-0d1b32164613" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 3.80767007692308); (14.59375 : 3.80767007692308); (14.59375 : 14.5)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseSuppliment/WMS_WarehouseSuppliment_WMS_ProductTransaction" />
+      <nodes>
+        <classShapeMoniker Id="ed8a34e7-3234-49fb-8d2b-e608b0e05a72" />
+        <classShapeMoniker Id="e853aab6-1db4-4c38-a1d0-7b6d553eac96" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 4.06807592307693); (11.65625 : 4.72432592307693); (11.65625 : 13.7736356153846); (11.7576143846154 : 13.875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseSuppliment/WMS_WarehouseSuppliment_WMS_StockCount" />
+      <nodes>
+        <classShapeMoniker Id="ed8a34e7-3234-49fb-8d2b-e608b0e05a72" />
+        <classShapeMoniker Id="6f5db4ae-e787-47c7-90fe-9a14c6563d63" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 4.06080669230769); (11.375 : 4.43580669230769); (11.375 : 10.25); (11.3941994349011 : 10.2691994349011 : JumpStart); (11.5120505650989 : 10.3870505650989 : JumpEnd); (11.5191994349011 : 10.3941994349011 : JumpStart); (11.7151755650989 : 10.5901755650989 : JumpEnd); (11.75 : 10.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseSuppliment/WMS_WarehouseSuppliment_WMS_StockLevel" />
+      <nodes>
+        <classShapeMoniker Id="ed8a34e7-3234-49fb-8d2b-e608b0e05a72" />
+        <classShapeMoniker Id="2afd4506-49f3-4d63-8bd1-227209d8d0ae" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 3.85); (9 : 3.85)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseType/WMS_WarehouseType_WMS_WarehouseSuppliment" />
+      <nodes>
+        <classShapeMoniker Id="fccff01d-1d99-472a-a862-64e915f55e3c" />
+        <classShapeMoniker Id="ed8a34e7-3234-49fb-8d2b-e608b0e05a72" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.93419230769231 : 4.075); (6.93419230769231 : 4.325); (7.58084615384615 : 4.325); (7.58084615384615 : 4.075)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseType/WMS_WarehouseType_WMS_WarehouseType" />
+      <nodes>
+        <classShapeMoniker Id="fccff01d-1d99-472a-a862-64e915f55e3c" />
+        <classShapeMoniker Id="fccff01d-1d99-472a-a862-64e915f55e3c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.101560625 : 12.575); (4.101560625 : 14.1); (4.15104041666667 : 14.1 : JumpStart); (4.45052020833333 : 14.1 : JumpEnd); (4.66484935897436 : 14.1 : JumpStart); (4.83151602564102 : 14.1 : JumpEnd); (4.91303205128205 : 14.1 : JumpStart); (5.07969871794871 : 14.1 : JumpEnd); (5.1593108974359 : 14.1 : JumpStart); (5.32597756410256 : 14.1 : JumpEnd); (5.79166666666667 : 14.1 : JumpStart); (6.11458333333333 : 14.1 : JumpEnd); (8.58882151282051 : 14.1 : JumpStart); (8.84895833333334 : 14.1 : JumpEnd); (9 : 14.1)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_WarehouseUser" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="870fd769-a7bd-4db7-b3a6-80a1b43f8e38" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.835934375 : 12.575); (3.835934375 : 13.9562475); (3.88541416666667 : 13.9562475 : JumpStart); (4.45052020833333 : 13.9562475 : JumpEnd); (4.66484935897436 : 13.9562475 : JumpStart); (4.83151602564102 : 13.9562475 : JumpEnd); (4.91303205128205 : 13.9562475 : JumpStart); (5.07969871794871 : 13.9562475 : JumpEnd); (5.1593108974359 : 13.9562475 : JumpStart); (5.32597756410256 : 13.9562475 : JumpEnd); (5.79166666666667 : 13.9562475 : JumpStart); (6.11458333333333 : 13.9562475 : JumpEnd); (8.44506901282051 : 13.9562475 : JumpStart); (8.84895833333333 : 13.9562475 : JumpEnd); (9 : 13.9562475)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_User/WMS_User_WMS_WarehouseUser1" />
+      <nodes>
+        <classShapeMoniker Id="6ddfc4b8-a3d1-4141-9b6a-9566aafef8a4" />
+        <classShapeMoniker Id="870fd769-a7bd-4db7-b3a6-80a1b43f8e38" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 4.05872976923077); (11.40625 : 4.46497976923077); (11.40625 : 13.46875); (11 : 13.875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_WarehouseSuppliment/WMS_WarehouseSuppliment_WMS_WarehouseUser" />
+      <nodes>
+        <classShapeMoniker Id="ed8a34e7-3234-49fb-8d2b-e608b0e05a72" />
+        <classShapeMoniker Id="870fd769-a7bd-4db7-b3a6-80a1b43f8e38" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 15.6326143846154); (8.625 : 15.2576143846154); (8.625 : 14.7); (8.70669943490112 : 14.6183005650989 : JumpStart); (8.90267556509888 : 14.4223244349011 : JumpEnd); (9 : 14.325)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/WMSDatabaseDataContext/WMS_Role/WMS_Role_WMS_WarehouseUser" />
+      <nodes>
+        <classShapeMoniker Id="363f140c-0514-4655-a4a1-91b893329f42" />
+        <classShapeMoniker Id="870fd769-a7bd-4db7-b3a6-80a1b43f8e38" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

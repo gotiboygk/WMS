@@ -1,0 +1,10 @@
+[InstallShield Silent]
+Version=v7.00
+File=Log File
+[ResponseResult]
+ResultCode=0
+[Application]
+Name=HP Webcam Driver
+Version=5.8.50058.0
+Company=Sonix
+Lang=0009

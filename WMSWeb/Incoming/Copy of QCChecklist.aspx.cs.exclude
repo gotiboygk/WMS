@@ -1,0 +1,96 @@
+//----------------------------------------------------------------------------------
+// <Introduction>
+//     This code was written by sudhakar (sudhakarreddy_padire@gmail.com). 
+//     Created: Tuesday October 21, 2008  
+//
+//     Changes to this file may cause incorrect behavior.
+//   
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//     
+//
+// </Introduction>
+//----------------------------------------------------------------------------------
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using QI.BLL.WMS;
+using QI;
+
+namespace QI.UI.Admin
+{
+    public partial class Admin_Incoming_QC_checklist : AdminBasePage
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!Page.IsPostBack)
+            {
+                gvwOrderLine.DataBind();
+                btnGenerate.Visible = gvwOrderLine.Rows.Count > 0;
+            }
+        }
+
+        protected void gvwOrderLine_SelectedIndexChanged(object sender, EventArgs e)
+        {
+           // Response.Redirect("Receiving.aspx?vikatakavi=" + gvwOrderHeader.DataKeys[gvwOrderHeader.SelectedIndex].Value.ToString(), true);
+        }
+
+
+        protected void gvwOrderLine_DataBound(object sender, EventArgs e)
+        {
+            this.GridView_DataBound(sender, e);
+        }
+
+        protected void gvwOrderLine_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            this.GridView_RowCommand(sender, e);
+        }
+
+        protected void gvwOrderLine_RowCreated(object sender, System.Web.UI.WebControls.GridViewRowEventArgs e)
+        {
+            this.GridView_RowCreated(sender, e);
+        }
+
+        protected void btnGenerate_Click(object sender, EventArgs e)
+        {
+            bool isValid = false;
+            if (gvwOrderLine.Rows.Count > 0)
+            {
+                foreach (GridViewRow gvrow in gvwOrderLine.Rows)
+                {
+                    if (((CheckBox)gvrow.FindControl("chkCheck")).Checked)
+                    {
+                        //OrderLine.UpdateOrderLine(Convert.ToInt64(gvwOrderLine.DataKeys[gvrow.RowIndex].Value), OrderlineStatus.UnderQC.ToString(), Convert.ToInt32(User.Identity.Name), Globals.GetDate());
+                        OrderLine.UpdateOrderLine(Convert.ToInt64(gvwOrderLine.DataKeys[gvrow.RowIndex].Values[0]), ((TextBox)gvrow.FindControl("txtLineInfo")).Text, OrderlineStatus.QCCompleted.ToString(), Convert.ToInt32(User.Identity.Name), Globals.GetDate());
+
+                        //if (OrderHeader.IsOrderCompleted(Convert.ToInt64(gvwOrderLine.DataKeys[gvrow.RowIndex].Values[1]), OrderlineStatus.QCCompleted))
+                        //{
+                        //    OrderHeader.UpdateOrderHeader(Convert.ToInt64(1), Convert.ToByte(OrderStatus.Completed), Convert.ToInt32(User.Identity.Name), Globals.GetDate());
+                        //}
+                        if (!isValid)
+                            isValid = true;
+                    }
+                }
+            }
+
+            if (isValid)
+            {
+                gvwOrderLine.DataBind();
+                btnGenerate.Visible = gvwOrderLine.Rows.Count > 0;
+                //ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "popQCcomplete", String.Format(@"setTimeout('parent.DeletAndCreateTab(""Complete QC Check"",""Incoming/CompleteQCcheck.aspx?vikatakavi=-1"");',1000);"), true);
+                
+            }
+            else
+            {
+                this.PopupMsg("Please select the Items for QC checklist.");
+            }
+        }
+    }
+}

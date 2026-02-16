@@ -1,0 +1,55 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Login.aspx.cs" Inherits="frmLogin" %>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+<head id="Head1" runat="server">
+    <title>Login :: QUEX - Warehouse Managemnet System </title>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <link href="Includes/Styles/StyleSheet.css" rel="stylesheet" type="text/css" /> 
+</head>
+<body>
+    <form id="form1" runat="server">     
+    <div>
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">        
+        <tr>
+          <td>
+            &nbsp;
+          </td>
+        </tr>
+         <tr>
+          <td align="center">
+              <table width="697" height="342" border="0" cellpadding="0" cellspacing="0" 
+               style="text-align:left;  background-image:url(Images/Login/splash.jpg)"><!-- -->
+                <tr>
+                  <td align="center" colspan="2" class="headertitle">&nbsp;</td>                
+                </tr>
+                  <tr>
+                      <td width="366" height="120">&nbsp;                    </td>
+                    <td width="252">                      </td>
+                </tr>
+                <tr>
+                  <td >                     
+                  <div align="right" class="style2">Username&nbsp;                     </div></td>
+                 <td>
+                     <asp:TextBox Width="150" ID="txtuserName"  MaxLength="30" CssClass="xTextBox" runat="server"/>                  </td>
+                </tr>
+                <tr>
+                  <td  >
+                  <div align="right" class="style2">Password&nbsp;                     </div></td>
+                 <td>
+                     <asp:TextBox  Width="150"  ID="txtPassword" TextMode="Password"  MaxLength="30" CssClass="xTextBox" runat="server"/>                  </td>
+                </tr>              
+                <tr>
+                  <td  colspan="2" align="center" style="padding-left:200px;"> 
+                    <asp:Button ID="btnLogin" ValidationGroup="vg1"  CausesValidation="true"  Text="Login" CssClass="xTextBox" runat="server" OnClick="btnLogin_Click" />&nbsp;&nbsp;
+                    <input  id="btnReset" class="xTextBox"  type="reset" value="Reset" />                 </td>
+                </tr>
+                  <tr>
+                 <td colspan="2">&nbsp;</td>
+                </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+    </form>
+</body>
+</html>

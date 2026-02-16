@@ -1,0 +1,23 @@
+<asp:Menu runat="server" 
+    BackColor="white" DynamicHorizontalOffset="1" Font-Names="Verdana" 
+    Font-Size="1em" ForeColor="#336699" StaticSubMenuIndent="10px"  >
+  <StaticMenuStyle Width="100%" />
+  <StaticSelectedStyle BackColor="#C0D0E4" Width="100%" />
+  <StaticMenuItemStyle HorizontalPadding="5px" VerticalPadding="3px" BorderWidth="1px"
+    BorderColor="white" />
+  <DynamicHoverStyle BackColor="#FFFACD" ForeColor="#50607A"  Width="100%" 
+  BorderStyle="Solid" BorderWidth="1px" BorderColor="#C6B47A" />
+  <DynamicMenuStyle BackColor="#F7F6F3" BorderStyle="Solid" BorderWidth="1px" />
+  <DynamicSelectedStyle BackColor="#BCCCE0" Font-Bold="True" />
+  <DynamicMenuItemStyle BackColor="white" HorizontalPadding="5px" 
+  VerticalPadding="3px" BorderStyle="Solid" BorderWidth="1px" BorderColor="white"  />
+  <StaticHoverStyle BackColor="#FFFACD" ForeColor="#50607A" 
+  BorderStyle="Solid" BorderWidth="1px" BorderColor="#C6B47A" />
+</asp:Menu>
+
+
+ <asp:DetailsView  CssClass="DetailsView"  runat="server" Width="100%">
+    <RowStyle CssClass="Row" />
+    <CommandRowStyle CssClass="CommandRow" />
+    <HeaderStyle CssClass="FieldHeader" />
+</asp:DetailsView>

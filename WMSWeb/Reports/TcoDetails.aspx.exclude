@@ -1,0 +1,90 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="TcoDetails.aspx.cs" Inherits="Reports_TcoDetails" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <script type="text/javascript">
+    
+      function pageLoad() {
+      }
+    
+    </script>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+        <TABLE id="Table1" cellSpacing="1" cellPadding="1" width="350" border="1" style="HEIGHT: 255px"
+				align="center">
+				<TR>
+					<TD>
+						<asp:Label id="Label1" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="Smaller">TCOID : </asp:Label></TD>
+					<TD>
+						<asp:Label id="lblTco" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label2" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">Name :</asp:Label></TD>
+					<TD>
+						<asp:Label id="lblTconame" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label3" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">Address1:</asp:Label></TD>
+					<TD>
+						<asp:Label id="lblAddr1" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label4" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">Address2</asp:Label></TD>
+					<TD>
+						<asp:Label id="lblAddr2" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label5" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">City : </asp:Label></TD>
+					<TD>
+						<asp:Label id="lblCity" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label6" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">Zip Code :</asp:Label></TD>
+					<TD>
+						<asp:Label id="lblZipcode" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label7" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">State : </asp:Label></TD>
+					<TD>
+						<asp:Label id="lblState" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label8" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">Country : </asp:Label></TD>
+					<TD>
+						<asp:Label id="lblCountry" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label9" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">Home : </asp:Label></TD>
+					<TD>
+						<asp:Label id="lblhome" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD>
+						<asp:Label id="Label10" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small">mobile : </asp:Label></TD>
+					<TD>
+						<asp:Label id="lblmobile" runat="server" Font-Bold="True" Font-Names="Verdana" Font-Size="X-Small"></asp:Label></TD>
+				</TR>
+				<TR>
+					<TD></TD>
+					<TD></TD>
+				</TR>
+			</TABLE>
+        
+    </div>
+    </form>
+</body>
+</html>

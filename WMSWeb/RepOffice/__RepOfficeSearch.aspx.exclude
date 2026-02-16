@@ -1,0 +1,232 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="__RepOfficeSearch.aspx.cs" Inherits="QI.UI.Admin.RepOffice_RepOfficeSearch"  %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">
+<div class="Section">Outgoing Form</div><p></p>
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+ <tr>
+   <td>
+         IRID (TCO) <asp:TextBox ID="txtIRID"  CssClass="xTextBox" runat="server"></asp:TextBox>  
+         <asp:RequiredFieldValidator ID="rfvHeight" EnableClientScript="true" SetFocusOnError="true" 
+         ControlToValidate="txtIRID" Display="None" ValidationGroup="Search" 
+         ErrorMessage=" Please enter the IRID." runat="server" />
+        <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrfvHeight" 
+          TargetControlID="rfvHeight" HighlightCssClass="xError" /> 
+       <asp:Button runat="server" ID="btnSearch" Text="Search" CssClass="xTextBox" 
+             onclick="btnSearch_Click" ValidationGroup="Search"  />
+   </td>
+ </tr>
+</table>
+
+<br />
+ <asp:GridView ID="gvwOrderHeader" runat="server" 
+          AutoGenerateColumns="false" 
+          BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view"  DataKeyNames="shipno,warehouseid"
+          OnRowCreated="gvwOrderHeader_RowCreated" 
+          OnRowCommand="gvwOrderHeader_RowCommand"
+          OnDataBound="gvwOrderHeader_DataBound" 
+        onrowdatabound="gvwOrderHeader_RowDataBound" >
+        <Columns>
+           <asp:TemplateField >
+               <HeaderTemplate>
+                  <input id="chkAll"  onclick="CheckAll(this);" type="checkbox" />
+               </HeaderTemplate>
+               <ItemStyle HorizontalAlign="Center" />
+                <ItemTemplate>
+                    <asp:CheckBox  onclick="CheckChanged();" ID="chkCheck" runat="server" />                    
+                </ItemTemplate>
+             </asp:TemplateField>
+          <asp:TemplateField HeaderText="ShipNo">
+             <ItemTemplate>
+               <asp:Label ID="lblShipNo" runat="server" Text='<%# Eval("shipno") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Product Code">
+             <ItemTemplate>
+               <asp:Label ID="lblProdCode" runat="server" Text='<%# Eval("prodcode") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Product Name">
+             <ItemTemplate>
+               <asp:Label ID="lblProdName" runat="server" Text='<%# Eval("prodname") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Qty">
+             <ItemTemplate>
+               <asp:Label ID="lblGroup" runat="server" Text='<%# Eval("Quantity") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Country">
+             <ItemTemplate>
+               <asp:Label ID="lblTCOName" runat="server" Text='<%# Eval("CountryName") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="TCO">
+             <ItemTemplate>
+               <asp:Label ID="lblIRID" runat="server" Text='<%# Eval("tco") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>          
+           <asp:TemplateField HeaderText="Order No">
+             <ItemTemplate>
+               <asp:Label ID="lblOrderNo" runat="server" Text='<%# Eval("ordernum") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          <asp:TemplateField HeaderText="Year">
+             <ItemTemplate>
+               <asp:Label ID="lblYear" runat="server" Text='<%# Eval("year") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+           <asp:TemplateField HeaderText="Week">
+             <ItemTemplate>
+               <asp:Label ID="lblWeek" runat="server" Text='<%# Eval("week") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          <asp:TemplateField HeaderText="Item No">
+             <ItemTemplate>
+               <asp:Label ID="lblItemNo" runat="server" Text='<%# Eval("itemno") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          <asp:TemplateField HeaderText="Warehouse">
+             <ItemTemplate>
+               <asp:Label ID="lblWarehouseName" runat="server" ></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>          
+          <asp:TemplateField HeaderText="Status Desc">
+             <ItemTemplate>
+               <asp:Label ID="lblStatusDesc" runat="server" Text='<%# Eval("StatusDesc") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          <asp:TemplateField HeaderText="Earntype">
+             <ItemTemplate>
+               <asp:Label ID="lblEarntype" runat="server" Text='<%# Eval("Earntype") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          <asp:TemplateField HeaderText="Tcext">
+             <ItemTemplate>
+               <asp:Label ID="lblTcext" runat="server" Text='<%# Eval("Tcext") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>
+          <asp:TemplateField HeaderText="CanNo">
+             <ItemTemplate>
+               <asp:Label ID="lblCanNo" runat="server" Text='<%# Eval("CanNo") %>'></asp:Label>
+             </ItemTemplate>
+          </asp:TemplateField>   
+        </Columns>
+  </asp:GridView>
+  
+  <asp:Panel ID="panelButtons" runat="server" >
+    <br />
+    <table cellpadding="3" cellspacing="3"  border="0">
+      <tr>
+        <td>
+            Recipient Name
+        </td>
+        <td>
+          <asp:TextBox ID="txtRecipientname" MaxLength="30" runat="server" CssClass="xTextBox" ></asp:TextBox>
+        </td>
+        <td>
+            Pickup Date
+        </td>
+        <td>
+             <asp:TextBox ID="txtOrderDate" runat="server" Columns="10" CssClass="xTextBox" />
+             <asp:Image ID="imgOrderDate" runat="server" ImageUrl="~/Images/Global/DatePicker.gif" />
+             <ajaxToolkit:CalendarExtender ID="calOrderDate" EnabledOnClient="true" EnableViewState="false" CssClass="MyCalendar" runat="server" TargetControlID="txtOrderDate" PopupButtonID="imgOrderDate" /> 
+             <asp:RegularExpressionValidator ValidationGroup="submit" ID="revOrderDate" EnableClientScript="true" SetFocusOnError="true" ValidationExpression=".{1,20}$" ControlToValidate="txtOrderDate" Display="None" ErrorMessage=" Field is greater than 20 characters" runat="server" /> 
+             <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevOrderDate" TargetControlID="revOrderDate" HighlightCssClass="xError" /> 
+             <asp:CompareValidator ID="cvOrderDate" ValidationGroup="submit" EnableClientScript="true" SetFocusOnError="true" Display="None" ControlToValidate="txtOrderDate" Operator="DataTypeCheck" Type="Date" ErrorMessage=" Please enter a valid Date datatype" runat="server" /> 
+             <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvOrderDate" TargetControlID="cvOrderDate" HighlightCssClass="xError" /> 
+             <asp:RequiredFieldValidator ID="rfvDate" ValidationGroup="submit" EnableClientScript="true" SetFocusOnError="true" ControlToValidate="txtOrderDate" Display="None" ErrorMessage=" Please enter Pickup date" runat="server" /> 
+             <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrfvDate" TargetControlID="rfvDate" HighlightCssClass="xError" /> 
+        </td>
+      </tr>
+      <tr>
+        <td>
+            Remarks
+        </td>     
+        <td colspan="3">
+           <asp:TextBox id="txtLineInfo" ReadOnly="false" Text='<%# Bind("LineInfo") %>' Columns="55" Height="50px" TextMode="MultiLine" MaxLength="2147483647" CssClass="xTextBox" runat="server"/>
+                <asp:RegularExpressionValidator ValidationGroup="submit"  ID="revLineInfo" EnableClientScript="true" SetFocusOnError="true" ValidationExpression=".{1,2147483647}$" ControlToValidate="txtLineInfo" Display="None" ErrorMessage=" Field is greater than 2147483647 characters" runat="server" />
+                <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevLineInfo" TargetControlID="revLineInfo" HighlightCssClass="xError" />
+                <asp:CompareValidator ID="cvLineInfo" ValidationGroup="submit"  EnableClientScript="true" SetFocusOnError="true" Display="None" ControlToValidate="txtLineInfo" Operator="DataTypeCheck" Type="String" ErrorMessage=" Please enter a valid String datatype" runat="server" />
+                <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvLineInfo" TargetControlID="cvLineInfo" HighlightCssClass="xError" />
+                
+                <asp:RequiredFieldValidator ID="rfvLineInfo" ValidationGroup="submit" EnableClientScript="true" SetFocusOnError="true" ControlToValidate="txtLineInfo" Display="None" ErrorMessage=" Please enter remarks" runat="server" /> 
+             <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrfvLineInfo" TargetControlID="rfvLineInfo" HighlightCssClass="xError" /> 
+        </td> 
+      </tr>
+    </table>
+    <br />
+    
+<table cellpadding="2" cellspacing="2" border="0" width="100%">
+  <tr>
+    <td>Attachment 1 : <asp:FileUpload ID="fuAttachment1" onchange="return validateFileUpload(this);" EnableViewState="true"  CssClass="xTextBox" runat="server"></asp:FileUpload>
+    </td>
+  </tr>
+  <tr>
+     <td>Attachment 2 : <asp:FileUpload ID="fuAttachment2" onchange="return validateFileUpload(this);"  EnableViewState="true"  CssClass="xTextBox" runat="server"></asp:FileUpload>
+  </td>
+</tr>
+</table>
+    <asp:Button runat="server" ID="btnUpdate" CssClass="xTextBox"  ValidationGroup="submit" 
+          Text="Generate Outgoing Slip" 
+          ToolTip="Generates Outgoing Slip for selected ship nos." 
+          onclick="btnUpdate_Click" />
+   
+  </asp:Panel>
+  
+  
+  <script language="javascript" type="text/javascript">
+
+ function CheckAll( checkAllBox )                     
+ {                             
+ //var frm = document.forms['aspnetForm'];         
+ var ChkState=checkAllBox.checked;
+
+ for(i=0;i< theForm.length;i++)                               
+ {                                                                
+        e=theForm.elements[i];                                 
+       if(e.type=='checkbox' && e.name.indexOf('chkCheck') != -1)
+           e.checked= ChkState ;     
+                           
+  }
+                                                             
+ }  
+ 
+ function CheckChanged()                                
+{                                                                
+// var frm = document.forms['aspnetForm'];                             
+  var boolAllChecked;                                         
+  boolAllChecked=true;
+                                   
+  for(i=0;i< theForm.length;i++)                               
+  {                                                               
+   e=theForm.elements[i];                                        
+  if ( e.type=='checkbox' && e.name.indexOf('chkCheck') != -1 )
+     if(e.checked== false)                               
+      {                                                            
+        boolAllChecked=false;                              
+        break;                                                  
+    }                                                            
+ }                                                                 
+
+     if( boolAllChecked==false) 
+      {     
+        document.getElementById("chkAll").checked= false ;                                       
+      }
+     else 
+      {                                                       
+        document.getElementById("chkAll").checked= true; 
+        
+      }                                                      
+ }
+ 
+ function printme()
+ {
+   document.getElementById("divNonprint").style.display="none";
+   window.print();
+   document.getElementById("divNonprint").style.display="inline";
+   return false;
+ }
+ </script>
+</asp:Content>
+

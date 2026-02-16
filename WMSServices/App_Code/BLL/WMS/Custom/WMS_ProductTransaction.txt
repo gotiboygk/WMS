@@ -1,0 +1,38 @@
+//--------------------------------------------------------------------------------
+// <Customization> 
+//     Created: Tuesday October 21, 2008  
+//
+//     This file can be used to save custom user code and 
+//     won't be over-written in subsequent runs if renamed 
+//     from SqlInventoryProvider.txt 
+//
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//
+// </Customization>  
+//--------------------------------------------------------------------------------
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using QI;
+using QI.DAL.Entity;
+using QI.DAL.InstanceProvider;
+
+namespace QI.BLL.WMS
+{
+    public partial class ProductTransaction : BaseWMS
+    {
+        #region ListProductTransaction custom collection extensions
+        public partial class ListProductTransaction : List<ProductTransaction>
+        {
+        // your user cutom code for ListProductTransaction goes here
+        }
+        #endregion
+        
+        #region user content at ProductTransaction level
+        // just rename this file to ProductTransactionDetails.cs and you're away
+        // this would probably contain collection and parent objects plus static methods and any
+        // other custom business logic
+        #endregion
+    }
+}

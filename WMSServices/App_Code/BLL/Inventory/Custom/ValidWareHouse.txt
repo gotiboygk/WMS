@@ -1,0 +1,38 @@
+//--------------------------------------------------------------------------------
+// <Customization> 
+//     Created: Tuesday October 21, 2008  
+//
+//     This file can be used to save custom user code and 
+//     won't be over-written in subsequent runs if renamed 
+//     from SqlInventoryProvider.txt 
+//
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//
+// </Customization>  
+//--------------------------------------------------------------------------------
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using QI;
+using QI.DAL.Entity;
+using QI.DAL.InstanceProvider;
+
+namespace QI.BLL.Inventory
+{
+    public partial class ValidWareHouse : BaseInventory
+    {
+        #region ListValidWareHouse custom collection extensions
+        public partial class ListValidWareHouse : List<ValidWareHouse>
+        {
+        // your user cutom code for ListValidWareHouse goes here
+        }
+        #endregion
+        
+        #region user content at ValidWareHouse level
+        // just rename this file to ValidWareHouseDetails.cs and you're away
+        // this would probably contain collection and parent objects plus static methods and any
+        // other custom business logic
+        #endregion
+    }
+}

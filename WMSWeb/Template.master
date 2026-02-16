@@ -1,0 +1,123 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Template.master.cs" Inherits="QI.WMS.UI.Admin.TemplateMaster" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <link href="Includes/Styles/StyleSheet.css" rel="stylesheet" type="text/css" />
+    <%--<script language="javascript" src="Includes/clientscript.js" type="text/javascript"></script>--%>
+
+    <script language="javascript" type="text/javascript">
+        function refreshme() {
+            try {
+                parent.refreshme();
+            }
+            catch (e) {
+            }
+        }
+
+        function popMsgDirect(msg) {
+            alert(msg);
+        }
+
+        function CheckParent(src) {
+            //var directto = window.location.href;
+            if (parent.length == 0)
+                window.location.href = src;
+        }
+        function setHeight() {
+//            if (document.getElementById("divBottom") != null && document.getElementById("divBottom") != "undefined") {
+//                var height = document.getElementById("divBottom").offsetTop;
+//                if (parent != null && parent != "undefined") {
+//                    if (parent.document.getElementById("maintbl") != null && parent.document.getElementById("maintbl") != "undefined") {
+//                        var oldHeight = parseInt(parent.document.getElementById("maintbl").style.height.replace("px", ""));
+//                        if (height > oldHeight) {
+//                            parent.document.getElementById("maintbl").style.height = height + 30;
+//                            parent.dhtmlgoodies_tabObj["dhtmlgoodies_tabView1"].style.height = height + 30;
+//                            var div = window.frameElement.parentElement;
+//                            div.style.height = height + 50;
+//                        }
+//                        else {
+//                            parent.document.getElementById("maintbl").style.height = oldHeight;
+//                            parent.dhtmlgoodies_tabObj["dhtmlgoodies_tabView1"].style.height = oldHeight;
+//                            var div = window.frameElement.parentElement;
+
+//                            if (div != null) {
+//                                div.style.height = oldHeight + 20;
+//                            }
+//                        }
+//                    }
+//                }
+//            }
+        }
+    </script>
+
+</head>
+<body id="body" runat="server">
+    <form id="form1" runat="server">
+    <ajaxToolkit:ToolkitScriptManager runat="server" ID="ScriptMgr1" EnablePartialRendering="true"
+        EnableScriptGlobalization="true" EnableScriptLocalization="true" AllowCustomErrorsRedirect="False"
+        AsyncPostBackErrorMessage="An unspecified error occurred." AsyncPostBackTimeout="360000"
+        OnAsyncPostBackError="ScriptMgr1_AsyncPostBackError" ScriptMode="Release" />
+    <div>
+        <table class="Page">
+            <tr class="BodyRow">
+                <td class="BodyCell" valign="top">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div style="width: 1px; height: 1px;" id="divBottom">
+    </div>
+
+    <script type="text/javascript" language="javascript">
+
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandler);
+        var errorMessage;
+        function EndRequestHandler(sender, args) {
+            if (args.get_error() != undefined && args.get_error() != null) {
+                errorMessage = "";
+                if (args.get_response().get_statusCode() == '200') {
+                    errorMessage = args.get_error().message;
+                }
+                else {
+                    // Error occurred somewhere other than the server page.
+                    errorMessage = 'An unspecified error occurred.';
+                }
+                args.set_errorHandled(true);
+                errorMessage = errorMessage.replace("Sys.WebForms.PageRequestManagerServerErrorException:", "");
+                //setTimeout("popMsg();'",200);
+                popMsg();
+            }
+            /* else
+            {
+            errorMessage = 'An unspecified error occurred.1 ';
+            popMsg();
+            }*/
+        }
+
+        function popMsg() {
+            if (errorMessage != "")
+                alert(errorMessage);
+            parent.GetActionBlockerModelPopupOFF();
+        }
+
+        function roundNumber(number) {
+            var rnum = Math.round(number * 100) / 100;
+            var temp = "" + rnum;
+
+            if (temp.indexOf(".") == -1) {
+                temp = "" + rnum + ".00";
+            }
+
+            return temp;
+        }
+    </script>
+
+    <asp:ContentPlaceHolder ID="cpFooter" runat="server">
+    </asp:ContentPlaceHolder>
+    </form>
+</body>
+</html>

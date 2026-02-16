@@ -1,0 +1,410 @@
+﻿//----------------------------------------------------------------------------------
+// <Introduction>
+//     This code was written by sudhakar (sudhakarreddy.padire@gmail.com). 
+//     Created: Tuesday September 28, 2009  
+//
+//     Changes to this file may cause incorrect behavior.
+//   
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//     
+//
+// </Introduction>
+//----------------------------------------------------------------------------------
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Transactions;
+using QI.BLL.WMS;
+using QI;
+using System.IO;
+
+namespace QI.UI.Admin
+{
+
+    public partial class RepOffice_RepOfficeSearch_Update : AdminBasePage
+    {
+        private static int MAXROWS = int.MaxValue / 2;
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!Page.IsPostBack)
+                panelButtons.Visible = false;
+
+
+            fuAttachment1.Attributes.Add("onchange", "return validateFileUpload(this);");
+            fuAttachment1.Attributes.Add("onchange", "return validateFileUpload(this);");
+            btnUpdate.Attributes.Add("onclick", "return validateFileUploads(document.getElementById('" + fuAttachment1.ClientID + "'),document.getElementById('" + fuAttachment2.ClientID + "'));");
+
+        }
+
+        protected void btnSearchOISNO_Click(object sender, EventArgs e)
+        {
+            OrderLine.ListOrderLine orders = OrderLine.GetSOList(null, Convert.ToInt32(OrderType.RepOfficeOutgoing), Convert.ToInt32(SubOrderType.RepOfficeOutgoing), "", 0, 0, 0, 0, 0, txtIRID.Text, OrderlineStatus.Pending, this.CurrentWarehouseID, Convert.ToByte(OrderStatus.Pending), "", "", "", null);
+
+            ddlOISNo.Items.Clear();
+            ddlOISNo.Items.Add(new ListItem("Select Here", ""));
+            foreach (OrderLine order in orders)
+            {
+                if (!String.IsNullOrEmpty(order.BatchNo))
+                {
+                    ListItem lt = ddlOISNo.Items.FindByValue(order.BatchNo);
+                    if (lt == null)
+                        ddlOISNo.Items.Add(new ListItem(order.BatchNo));
+                }
+            }
+        }
+       
+        
+
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            QI.WS.WMSWebService ws = new QI.WS.WMSWebService();
+            WarehouseSuppliment warehouse = WarehouseSuppliment.GetWarehouseSupplimentByID(this.CurrentWarehouseID);
+            DataSet dsResult = ws.wsRepOffice_Info(ConfigurationManager.AppSettings["ISMPass"].ToString(), Convert.ToInt32(warehouse.WarehouseID), ConfigurationManager.AppSettings["wmsWsuser"].ToString(), txtIRID.Text, ddlOISNo.SelectedValue);
+
+            if(dsResult.Tables.Count>0)
+                gvwOrderHeader.DataSource = dsResult;
+            gvwOrderHeader.DataBind();
+
+            panelButtons.Visible = gvwOrderHeader.Rows.Count > 0;
+        }
+
+        #region Grid events
+
+        protected void gvwOrderHeader_DataBound(object sender, EventArgs e)
+        {
+            this.GridView_DataBound(sender, e);
+        }
+
+        protected void gvwOrderHeader_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            this.GridView_RowCommand(sender, e);
+        }
+
+        protected void gvwOrderHeader_RowCreated(object sender, System.Web.UI.WebControls.GridViewRowEventArgs e)
+        {
+            this.GridView_RowCreated(sender, e);
+        }
+
+        #endregion
+
+        protected void btnUpdate_Click(object sender, EventArgs e)
+        {
+            bool isSelected = false;
+            bool isFailure = false;
+
+            DataSet ds = new DataSet();
+            DataTable dt = new DataTable();
+            dt.Columns.Add("ShipNo");
+
+            Hashtable ht = new Hashtable();
+
+            Hashtable htPQty = new Hashtable();
+
+            string IRID = "";
+
+            foreach (GridViewRow row in gvwOrderHeader.Rows)
+            {
+                if (((CheckBox)row.FindControl("chkCheck")).Checked && ((CheckBox)row.FindControl("chkCheck")).Enabled)
+                {
+                                      
+                    isSelected = true;
+
+                    if (string.IsNullOrEmpty(IRID))
+                    {
+                        IRID = ((Label)row.FindControl("lblIRID")).Text;
+                    }
+
+                    OrderLine orderline = OrderLine.GetOrderLineByShipNo(Convert.ToDecimal(gvwOrderHeader.DataKeys[row.RowIndex].Value), null, Convert.ToInt32(OrderType.RepOfficeOutgoing), Convert.ToByte(OrderStatus.Pending), this.CurrentWarehouseID);
+
+                    if (orderline != null)
+                    {
+                        DataRow dr = dt.NewRow();
+                        dr[0] = gvwOrderHeader.DataKeys[row.RowIndex].Values[0];
+                        ht.Add(gvwOrderHeader.DataKeys[row.RowIndex].Values[0].ToString(), row.RowIndex);
+                        dt.Rows.Add(dr);
+                    }
+                    else
+                    {
+                        row.ToolTip = "Shipment not belongs to this warehouse.";
+                        row.ForeColor = System.Drawing.Color.Red;
+                    }
+                }
+            }
+
+            if (isSelected && dt.Rows.Count>0)
+            {
+                QI.WS.WMSWebService ws = new QI.WS.WMSWebService();
+                WarehouseSuppliment warehouse = WarehouseSuppliment.GetWarehouseSupplimentByID(this.CurrentWarehouseID);
+
+                ds.Tables.Add(dt);
+
+                DataSet dsResult = ws.wsRepOffice_Update(ConfigurationManager.AppSettings["ISMPass"].ToString(), Convert.ToInt32(warehouse.WarehouseID), ConfigurationManager.AppSettings["wmsWsuser"].ToString(), ds, txtLineInfo.Text); //Globals.LoggedinUserName()
+                bool isSuccess = false;
+                int cnt = 0;
+                if (dsResult.Tables.Count > 0)
+                {
+                    if (dsResult.Tables[0].Columns.Count == 2)
+                    {
+                        if (dsResult.Tables[0].Rows.Count > 0)
+                        {
+                           string  RSONO = IRID + "_" + DateTime.Now.ToString("yyyyMMddHHmmss");
+
+                            string attch1 = "", attch2 = "", attchname = null;
+
+                            AttchmentUpload(fuAttachment1, RSONO + "_1", out attch1);
+                            AttchmentUpload(fuAttachment2, RSONO + "_2", out attch2);
+
+                            if (attch1 != "" && attch2 != "")
+                            {
+                                if (attch1 != "")
+                                    attchname = attch1;
+
+                                if (attch1 != "")
+                                {
+                                    if (attchname != "")
+                                        attchname += "#" + attch2;
+                                    else
+                                        attchname = attch2;
+                                }
+                            }
+
+                            Inventory.ListInventory inventoryList = new Inventory.ListInventory();
+                            ProductTransaction.ListProductTransaction transactionList = new ProductTransaction.ListProductTransaction();
+
+                            foreach (DataRow row in dsResult.Tables[0].Rows)
+                            {
+                                GridViewRow gvwrow = gvwOrderHeader.Rows[Convert.ToInt32(ht[row[0]])];
+
+                                if (row[1].ToString() == "111")
+                                {
+                                    OrderLine orderline = OrderLine.GetOrderLineByShipNo(Convert.ToDecimal(row[0]), null, Convert.ToInt32(OrderType.RepOfficeOutgoing), Convert.ToByte(OrderStatus.Pending), this.CurrentWarehouseID);
+
+                                  
+                                    #region Inventory Deduction
+                                    bool isAllSuccess = true;
+                                    
+                                    inventoryList.Clear();
+                                    transactionList.Clear();
+
+                                    if (!String.IsNullOrEmpty(orderline.Description))
+                                    {
+                                        string[] LMID_Qty = orderline.Description.Split(new char[] { '$' });
+                                        if (LMID_Qty.Length > 0)
+                                        {
+                                            foreach (string lmid_qty in LMID_Qty)
+                                            {
+                                                string[] LMID_AND_Qty = lmid_qty.Split(new char[] { '#' });
+                                                if (LMID_AND_Qty.Length == 2)
+                                                {
+                                                    Inventory inventory = Inventory.GetInventoryByID(LMID_AND_Qty.GetValue(0).ToString());
+                                                    if (inventory != null)
+                                                    {
+                                                        if ((int)inventory.ReservedQuantity >= Convert.ToInt32(LMID_AND_Qty.GetValue(1)))
+                                                        {
+                                                            inventory.ReservedQuantity = (int)inventory.ReservedQuantity - Convert.ToInt32(LMID_AND_Qty.GetValue(1));
+                                                            inventory.UpdatedBy = Convert.ToInt32(LMID_AND_Qty.GetValue(1));
+                                                            inventoryList.Add(inventory);
+                                                            transactionList.Add(new ProductTransaction(0, inventory.LMID, Convert.ToInt32(LMID_AND_Qty.GetValue(1)), Globals.GetDate(), inventory.LocationID, null, Convert.ToInt32(TransactionType.Stock_out), orderline.OrderHeaderID, this.CurrentWarehouseID, Convert.ToInt32(User.Identity.Name), Globals.GetDate(), null));
+
+                                                        }
+                                                        else
+                                                            isAllSuccess = false;
+                                                    }
+                                                    else
+                                                        isAllSuccess = false;
+                                                }
+                                                else
+                                                    isAllSuccess = false;
+                                            }
+                                        }
+                                        else
+                                            isAllSuccess = false;
+                                    }
+                                    else
+                                        isAllSuccess = false;
+
+                                    if (isAllSuccess)
+                                    {
+                                        foreach (Inventory inv in inventoryList)
+                                        {
+                                            //Inventory.UpdateInventory(inv);
+                                            Inventory.UpdateInventory(inv.LMID, 0, -(int)inv.UpdatedBy, Convert.ToInt32(User.Identity.Name), Globals.GetDate());
+                                        }
+
+                                        foreach (ProductTransaction trans in transactionList)
+                                        {
+                                            ProductTransaction.InsertProductTransaction(trans.LMID, trans.Quantity, trans.TransactionDate,
+                                                trans.FromLocation, trans.ToLocation, trans.TransTypeID, trans.OrderHeaderID, trans.WarehouseSupplimentID,
+                                                trans.UpdatedBy, trans.UpdatedDate, null);
+                                        }
+                                    }
+
+                                    orderline.Status = OrderlineStatus.Delivered.ToString();
+                                    orderline.UpdatedBy = Convert.ToInt32(User.Identity.Name);
+                                    orderline.UpdatedDate = Globals.GetDate();
+                                    orderline.LotNo = txtCustIC.Text;
+                                    orderline.LMID = txtCustomer.Text;
+                                    orderline.Remarks = attchname;
+
+                                    OrderLine.UpdateOrderLine(orderline);
+                                    OrderHeader.UpdateOrderHeader(orderline.OrderHeaderID.Value, Convert.ToByte(OrderStatus.Delivered), Convert.ToInt32(User.Identity.Name), Globals.GetDate());
+
+                                    gvwrow.ToolTip = "Updated successfully";
+                                    gvwrow.ForeColor = System.Drawing.Color.Green;
+                                    gvwrow.Visible = false;
+                                    ((CheckBox)gvwrow.FindControl("chkCheck")).Enabled = false;
+
+                                    isSuccess = true;
+
+                                    #endregion
+                                }
+                                else
+                                {
+                                    cnt += 1;
+                                    isFailure = true;
+                                    if (row[0].ToString() == "0")
+                                    {
+                                        cnt = -1;
+                                    }
+                                    else
+                                    {
+                                        gvwrow.ToolTip = wsError(row[1].ToString());
+                                        gvwrow.ForeColor = System.Drawing.Color.Red;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (isSuccess)
+                {
+                    if(isFailure)
+                        PopupMsg("Some of the Outgoing slip(s) not updated, please check the error details");
+                    else
+                        PopupMsg("Outgoing slip(s) updated successfully");
+
+                    if (gvwOrderHeader.Rows.Count == dsResult.Tables[0].Rows.Count)
+                    {
+                        gvwOrderHeader.DataBind();
+                        txtCustIC.Text = "";
+                        txtCustomer.Text = "";
+                        txtLineInfo.Text = "";
+                        panelButtons.Visible = false;
+                    }
+                }
+                else if (isFailure)
+                {
+
+                    if (ht.Keys.Count == cnt)
+                    {
+                        PopupMsg("Outgoing slip(s) not updated, please check the error details");
+                    }
+                    else
+                    {
+                        if(cnt==-1)
+                            PopupMsg("Some of the Outgoing slip(s) not updated, Webservice error.");
+                        else
+                            PopupMsg("Some of the Outgoing slip(s) not updated, please check the error details");
+                    }
+                }
+
+
+            }
+            else
+            {
+                PopupMsg("Please select items to create outgoing slip");
+            }
+
+            
+        }
+
+
+        private string wsError(string errcode)
+        {
+            string res = "Successful";
+
+            if (errcode == "100")
+                res = "Invalid Password";
+            else if (errcode == "101")
+                res = "Invalid warehouse";
+            else if (errcode == "102")
+                 res = "Invalid UserID";
+            else if (errcode == "103")
+                res = "No record found";
+            else if (errcode == "104")
+                res = "Invalid TCType";
+            else if (errcode == "105")
+                res = "Not Enough Stock";
+            else if (errcode == "110")
+                res = "Webservice Error";
+             else if (errcode == "111")
+                res = "Successful";
+
+            return res;
+
+
+        }
+
+        private bool AttchmentUpload(FileUpload filUpload, string refFileName, out string outFileName)
+        {
+
+            bool ret = false;
+
+            outFileName = "";
+
+            // If file field isn’t empty
+            if (filUpload.PostedFile != null)
+            {
+                try
+                {
+                    // Check file size (mustn’t be 0)
+                    HttpPostedFile myFile = filUpload.PostedFile;
+                    int nFileLen = myFile.ContentLength;
+                    if (nFileLen == 0)
+                    {
+                        return false;
+                    }
+
+                    string sFileExtension = Path.GetExtension(myFile.FileName).ToLower();
+
+
+                    string sFilename = refFileName + sFileExtension;
+
+                    if (sFilename != "")
+                    {
+                        System.IO.File.Delete(Server.MapPath("~/Attachments/" + sFilename));
+                    }
+
+                    // Read file into a data stream
+                    byte[] myData = new Byte[nFileLen];
+                    myFile.InputStream.Read(myData, 0, nFileLen);
+
+                    //Save the stream to disk
+                    System.IO.FileStream newFile = new System.IO.FileStream(Server.MapPath("~/Attachments/" + sFilename), System.IO.FileMode.Create);
+                    newFile.Write(myData, 0, myData.Length);
+                    newFile.Close();
+
+                    outFileName = sFilename;
+                    ret = true;
+                }
+                catch
+                {
+                    ret = false;
+                }
+            }
+
+            return ret;
+        }
+        
+}
+}

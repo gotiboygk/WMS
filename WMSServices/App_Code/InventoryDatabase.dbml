@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="Inventory_Test" Class="InventoryDatabaseDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.1.134;Initial Catalog=Inventory;User ID=APPUser_WMS" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="Inventory" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.ShipHeader" Member="ShipHeaders">
+    <Type Name="ShipHeader">
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TCO" Type="System.String" DbType="Char(8)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="EarnType" Type="System.String" DbType="Char(3)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="CanNo" Type="System.String" DbType="VarChar(21)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="OrderNum" Type="System.String" DbType="VarChar(20)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ReceiptNum" Type="System.String" DbType="VarChar(10)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="OrderDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="DateEarned" Type="System.DateTime" DbType="DateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="SCSDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="SDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Week" Type="System.Int32" DbType="Int" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Year" Type="System.Int32" DbType="Int" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="RecipientName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ContactNo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ContactNo_Home" Type="System.String" DbType="VarChar(100)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ContactNo_Mobile" Type="System.String" DbType="VarChar(100)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ContactNo_Office" Type="System.String" DbType="VarChar(50)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Addr1" Type="System.String" DbType="VarChar(200)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Addr2" Type="System.String" DbType="VarChar(200)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="City" Type="System.String" DbType="VarChar(200)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ZipCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="State" Type="System.String" DbType="VarChar(50)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="CountryCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Creator" Type="System.String" DbType="VarChar(50)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="IsReship" Type="System.Boolean" DbType="Bit" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ReturnAWB" Type="System.String" DbType="VarChar(255)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="LastModified" Type="System.DateTime" DbType="DateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="IsIDCOS" Type="System.Byte" DbType="TinyInt" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ReferenceNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="WarehouseID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StorageLocation" Type="System.String" DbType="Char(4)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="PreCallStatus" Type="System.Int32" DbType="Int" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="PreCallRefStatus" Type="System.Int32" DbType="Int" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="isQN" Type="System.Int32" DbType="Int" CanBeNull="true" UpdateCheck="Never" />
+      <Association Name="ShipHeader_ShipDetail" Member="ShipDetails" ThisKey="ShipNo" OtherKey="ShipNo" Type="ShipDetail" />
+      <Association Name="ShipHeader_ShipLog" Member="ShipLogs" ThisKey="ShipNo" OtherKey="ShipNo" Type="ShipLog" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ShipDetail" Member="ShipDetails">
+    <Type Name="ShipDetail">
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TCExt" Type="System.String" DbType="Char(3) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ItemNo" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13) NOT NULL" CanBeNull="false" UpdateCheck="Never" />
+      <Column Name="AcctNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Bank" Type="System.String" DbType="VarChar(30)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="FromInventory" Type="System.Boolean" DbType="Bit" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="OrgProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" UpdateCheck="Never" />
+      <Association Name="ShipHeader_ShipDetail" Member="ShipHeader" ThisKey="ShipNo" OtherKey="ShipNo" Type="ShipHeader" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AWB" Member="AWBs">
+    <Type Name="AWB">
+      <Column Name="ShipID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="AWB" Member="AWB1" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="CourierID" Type="System.String" DbType="Char(3) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="Courier" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ShipLog" Member="ShipLogs">
+    <Type Name="ShipLog">
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="StatusID" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="LogNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TransDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Association Name="ShipHeader_ShipLog" Member="ShipHeader" ThisKey="ShipNo" OtherKey="ShipNo" Type="ShipHeader" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LatestShipLog" Member="LatestShipLogs">
+    <Type Name="LatestShipLog">
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="StatusID" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="LogNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="TransDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ShipChange" Member="ShipChanges">
+    <Type Name="ShipChange">
+      <Column Name="OldShipNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OldAWB" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NewShipNo" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Function Name="dbo.SAP_SalesOrder" Method="SAP_SalesOrder">
+    <Parameter Name="Shipno" Parameter="shipno" Type="System.String" DbType="Char(20)" />
+    <Parameter Name="ApplicationName" Parameter="applicationName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ActionType" Parameter="actionType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="DocType" Parameter="docType" Type="System.String" DbType="VarChar(10)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SAP_SalesOrder" Method="SAP_SalesOrder1">
+    <Parameter Name="Shipno" Parameter="shipno" Type="System.String" DbType="Char(20)" />
+    <Parameter Name="ApplicationName" Parameter="applicationName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ActionType" Parameter="actionType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="DocType" Parameter="docType" Type="System.String" DbType="VarChar(10)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_GetShipmentInfo" Method="WMS_GetShipmentInfo">
+    <Parameter Name="GroupStatus" Parameter="groupStatus" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ProdCode" Parameter="prodCode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="CountryCode" Parameter="countryCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="TCO" Parameter="tCO" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="StartWeek" Parameter="startWeek" Type="System.Int32" DbType="Int" />
+    <Parameter Name="StartYear" Parameter="startYear" Type="System.Int32" DbType="Int" />
+    <Parameter Name="EndWeek" Parameter="endWeek" Type="System.Int32" DbType="Int" />
+    <Parameter Name="EndYear" Parameter="endYear" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="OrderNo" Parameter="orderNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="isRepOffice" Type="System.Int32" DbType="Int" />
+    <ElementType Name="WMS_GetShipmentInfoResult">
+      <Column Name="Warehouseid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(0,0) NOT NULL" CanBeNull="false" />
+      <Column Name="IRID" Type="System.String" DbType="Char(8)" CanBeNull="true" />
+      <Column Name="EarnType" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="IRName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13) NOT NULL" CanBeNull="false" />
+      <Column Name="ProdName" Type="System.String" DbType="VarChar(203)" CanBeNull="true" />
+      <Column Name="Week" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Addr1" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Addr2" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="City" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ZipCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="State" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Country" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="ShipStatus" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="ContactNo" Type="System.String" DbType="VarChar(154)" CanBeNull="true" />
+      <Column Name="ContactNo_Home" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ContactNo_Office" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ContactNo_Mobile" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="OrderNum" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ItemNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ComboProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ComboItemID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Earntype1" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Canno" Type="System.String" DbType="VarChar(21)" CanBeNull="true" />
+      <Column Name="tcext" Type="System.String" DbType="Char(3) NOT NULL" CanBeNull="false" />
+      <Column Name="itemno1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductSupplimentDesc" Type="System.String" DbType="VarChar(115)" CanBeNull="true" />
+      <Column Name="ProductSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SubProductSupplimentDesc" Type="System.String" DbType="VarChar(115)" CanBeNull="true" />
+      <Column Name="SubProductSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="StorageUOM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UOMDesc" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SAPRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="RecipientName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="IsReship" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetShipmentInfoByXML_2" Method="WMS_GetShipmentInfoByXML_2">
+    <Parameter Name="GroupStatus" Parameter="groupStatus" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SearchType" Parameter="searchType" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SearchDetail" Parameter="searchDetail" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="isRepOffice" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_GetShipmentInfo_1" Method="WMS_GetShipmentInfo_1">
+    <Parameter Name="GroupStatus" Parameter="groupStatus" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="ProdCode" Parameter="prodCode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="CountryCode" Parameter="countryCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="TCO" Parameter="tCO" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="StartWeek" Parameter="startWeek" Type="System.Int32" DbType="Int" />
+    <Parameter Name="StartYear" Parameter="startYear" Type="System.Int32" DbType="Int" />
+    <Parameter Name="EndWeek" Parameter="endWeek" Type="System.Int32" DbType="Int" />
+    <Parameter Name="EndYear" Parameter="endYear" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="isRepOffice" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_GetShipmentInfoByXML" Method="WMS_GetShipmentInfoByXML">
+    <Parameter Name="GroupStatus" Parameter="groupStatus" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SearchType" Parameter="searchType" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SearchDetail" Parameter="searchDetail" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="isRepOffice" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_GetShipmentInfoByXML_1" Method="WMS_GetShipmentInfoByXML_1">
+    <Parameter Name="GroupStatus" Parameter="groupStatus" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SearchType" Parameter="searchType" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SearchDetail" Parameter="searchDetail" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="isRepOffice" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.jsp_addShipLog" Method="jsp_addShipLog">
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="StatusID" Parameter="statusID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="Remark" Parameter="remark" Type="System.String" DbType="VarChar(255)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.jsp_CheckValidTCType" Method="jsp_CheckValidTCType">
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <ElementType Name="jsp_CheckValidTCTypeResult">
+      <Column Name="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.jsp_createReshipShipment" Method="jsp_createReshipShipment">
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <ElementType Name="jsp_createReshipShipmentResult">
+      <Column Name="Column1" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

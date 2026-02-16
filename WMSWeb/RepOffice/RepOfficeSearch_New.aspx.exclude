@@ -1,0 +1,368 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true"
+    Async="true" CodeFile="RepOfficeSearch_New.aspx.cs" Inherits="RepOffice_RepOfficeSearch_New" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" runat="Server">
+
+    <script language="javascript" type="text/javascript">
+        function flipflop(src) {
+            document.getElementById('<%= ddlProductNames.ClientID %>').value = src;
+            document.getElementById('<%= ddlProductCode.ClientID %>').value = src;
+        }
+        function disableButtonOnClick(oButton, sButtonText, sCssClass) {
+            oButton.disabled = true;
+        }
+        function CheckAll(checkAllBox) {
+            var ChkState = checkAllBox.checked;
+            for (i = 0; i < theForm.length; i++) {
+                e = theForm.elements[i];
+                if (e.type == 'checkbox' && e.name.indexOf('chkCheck') != -1)
+                    e.checked = ChkState;
+            }
+        }
+        function CheckChanged(oGrid) {
+            var boolAllChecked;
+            boolAllChecked = true;
+            for (i = 0; i < oGrid.length; i++) {
+                e = oGrid.elements[i];
+                if (e.type == 'checkbox' && e.name.indexOf('chkCheck') != -1)
+                    if (e.checked == false) {
+                    boolAllChecked = false;
+                    break;
+                }
+            }
+            if (boolAllChecked == false)
+                document.getElementById("chkAll").checked = false;
+            else
+                document.getElementById("chkAll").checked = true;
+        }
+    </script>
+
+    <div class="Section1">
+        Outgoing Slip</div>
+    <p>
+    </p>
+    <p>
+        Order Type
+        <asp:DropDownList ID="ddlPOType" runat="server" CssClass="xTextBox">
+            <asp:ListItem Value="1">Rep Office</asp:ListItem>
+        </asp:DropDownList>
+        <br />
+        <br />
+        <br />
+    </p>
+    <hr />
+    <table id="tblHide" cellpadding="0" cellspacing="3" border="0" width="100%">
+        <tr>
+            <td>
+                Variable<br />
+                search
+            </td>
+            <td>
+                <table cellpadding="4" cellspacing="3" border="0">
+                    <tr>
+                        <td>
+                            <asp:DropDownList ID="ddlProductNames" runat="server" DataTextField="ProductDesc"
+                                DataValueField="ProductID" EnableViewState="false" CssClass="xTextBox" onchange="flipflop(this.value);">
+                            </asp:DropDownList>
+                            <asp:DropDownList ID="ddlProductCode" runat="server" DataTextField="ProductID" DataValueField="ProductID"
+                                EnableViewState="false" CssClass="xTextBox" onchange="flipflop(this.value);">
+                            </asp:DropDownList>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Year From
+                            <asp:TextBox ID="txtYearFrom" runat="server" Columns="4" CssClass="xTextBox" />
+                            <asp:CompareValidator ID="cvYearFrom" EnableClientScript="true" SetFocusOnError="true"
+                                Display="None" ControlToValidate="txtYearFrom" Operator="DataTypeCheck" Type="Integer"
+                                ErrorMessage=" Please enter a valid Integer Value" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvYearFrom" TargetControlID="cvYearFrom"
+                                HighlightCssClass="xError" />
+                            Week From
+                            <asp:TextBox ID="txtWeekFrom" runat="server" Columns="2" CssClass="xTextBox" />
+                            <asp:CompareValidator ID="cvWeekFrom" EnableClientScript="true" SetFocusOnError="true"
+                                Display="None" ControlToValidate="txtWeekFrom" Operator="DataTypeCheck" Type="Integer"
+                                ErrorMessage=" Please enter a valid Integer Value" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvWeekFrom" TargetControlID="cvWeekFrom"
+                                HighlightCssClass="xError" />
+                            Year To
+                            <asp:TextBox ID="txtYearTo" runat="server" Columns="4" CssClass="xTextBox" />
+                            <asp:CompareValidator ID="cvYearTo" EnableClientScript="true" SetFocusOnError="true"
+                                Display="None" ControlToValidate="txtYearTo" Operator="DataTypeCheck" Type="Integer"
+                                ErrorMessage=" Please enter a valid Integer Value" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvYearTo" TargetControlID="cvYearTo"
+                                HighlightCssClass="xError" />
+                            Week To
+                            <asp:TextBox ID="txtWeekTo" runat="server" Columns="2" CssClass="xTextBox" />
+                            <asp:CompareValidator ID="cvToWeek" EnableClientScript="true" SetFocusOnError="true"
+                                Display="None" ControlToValidate="txtWeekTo" Operator="DataTypeCheck" Type="Integer"
+                                ErrorMessage=" Please enter a valid Integer Value" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvToWeek" TargetControlID="cvToWeek"
+                                HighlightCssClass="xError" />
+                            Ship No
+                            <asp:TextBox ID="txtShipNo" runat="server" Columns="10" CssClass="xTextBox" />
+                            <asp:CompareValidator ID="cvShipNo" EnableClientScript="true" SetFocusOnError="true"
+                                Display="None" ControlToValidate="txtShipNo" Operator="DataTypeCheck" Type="Integer"
+                                ErrorMessage=" Please enter a valid Integer Value" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvShipNo" TargetControlID="cvShipNo"
+                                HighlightCssClass="xError" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:DropDownList ID="ddlCountryCode" runat="server" DataTextField="DefaultLookUpText"
+                                DataValueField="CountryCode" EnableViewState="false" CssClass="xTextBox" AppendDataBoundItems="true">
+                                <asp:ListItem Value="">All Countries</asp:ListItem>
+                            </asp:DropDownList>
+                            <ajaxToolkit:ListSearchExtender ID="lseValidCountryCountryCodeList" runat="server"
+                                TargetControlID="ddlCountryCode" />
+                            IRID
+                            <asp:TextBox ID="txtIRID" runat="server" CssClass="xTextBox" MaxLength="8"></asp:TextBox>
+                            &nbsp;&nbsp;
+                            <asp:Button ID="btnSearch" runat="server" OnClick="btnSearch_Click" CssClass="xTextBox"
+                                ToolTip="Search the outstanding shipment" />
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <hr />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Search By<br />
+                Ship No
+            </td>
+            <td>
+                <table cellpadding="3" cellspacing="3" border="0">
+                    <tr>
+                        <td colspan="2">
+                            <asp:TextBox ID="txtSShipNo" runat="server" CssClass="xTextBox"></asp:TextBox>
+                            <asp:Button ID="btnAddSearchByShip" runat="server" CssClass="xTextBox" Text="Add to Bulk Search List"
+                                ValidationGroup="vShip" OnClick="btnAddSearchByShip_Click" />
+                            <asp:FileUpload ID="fuExcel" runat="server" CssClass="xTextBox" />
+                            &nbsp;
+                            <asp:Button ID="btnSShipNoUpdate" runat="server" CssClass="xTextBox" Text="Upload Ship Nos"
+                                OnClick="btnSShipNoUpdate_Click" />
+                            &nbsp;<asp:Button ID="btnTempDownload" runat="server" CssClass="xTextBox" Text="Download Search Template"
+                                OnClick="btnTempDownload_Click" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:UpdatePanel ID="udpShipment" runat="server" RenderMode="Inline" UpdateMode="Conditional">
+                                <ContentTemplate>
+                                    <table cellpadding="2" cellspacing="2" border="0">
+                                        <tr>
+                                            <td rowspan="2">
+                                                <asp:ListBox ID="lstShipNo" runat="server" Width="200px" Visible="false" Height="80"
+                                                    CssClass="xTextBox"></asp:ListBox>
+                                            </td>
+                                            <td>
+                                                <asp:Button Visible="false" ID="btnRemoveSearchByShip" Text="Remove From Search"
+                                                    CausesValidation="false" CssClass="xTextBox" runat="server" ToolTip="Remove Selected Item from list" />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <asp:Button Visible="false" ID="btnSearchByShip" Text="Search By Ship Nos" CausesValidation="false"
+                                                    CssClass="xTextBox" runat="server" ToolTip="Search By Ship Nos" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </ContentTemplate>
+                                <Triggers>
+                                    <asp:AsyncPostBackTrigger ControlID="btnAddSearchByShip" EventName="Click" />
+                                </Triggers>
+                            </asp:UpdatePanel>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <hr />
+    <br />
+    <br />
+    <br />
+    <asp:UpdatePanel ID="upMain" runat="server" RenderMode="Inline" UpdateMode="Conditional">
+        <ContentTemplate>
+            <asp:GridView ID="gvShipmentInfo" runat="server" AutoGenerateColumns="false" DataKeyNames="ShipNo"
+                AllowPaging="true" BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view"
+                OnRowCreated="gvShipmentInfo_RowCreated" OnRowCommand="gvShipmentInfo_RowCommand"
+                OnDataBound="gvShipmentInfo_DataBound" OnRowDataBound="gvShipmentInfo_RowDataBound"
+                OnPageIndexChanging="gvShipmentInfo_PageIndexChanging">
+                <Columns>
+                    <asp:TemplateField>
+                        <HeaderTemplate>
+                            <input id="chkAll" onclick="CheckAll(this);" type="checkbox" />
+                        </HeaderTemplate>
+                        <ItemStyle HorizontalAlign="Center" />
+                        <ItemTemplate>
+                            <asp:CheckBox ID="chkCheck" runat="server" onclick="CheckChanged(this);" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="SNo.">
+                        <ItemTemplate>
+                            <%# Container.DataItemIndex + 1%>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:BoundField DataField="ShipNo" HeaderText="Ship No" />
+                    <asp:BoundField DataField="SubProductSupplimentDesc" HeaderText="Product" />
+                    <asp:BoundField DataField="Quantity" HeaderText="Quantity" />
+                    <asp:TemplateField HeaderText="Serial No">
+                        <ItemTemplate>
+                            <asp:TextBox ID="txtSerialNo" runat="server"></asp:TextBox>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:BoundField DataField="ItemNo" HeaderText="Item No" />
+                    <asp:BoundField DataField="IRID" HeaderText="IRID" />
+                    <asp:BoundField DataField="IRName" HeaderText="IR Name" />
+                    <asp:BoundField DataField="Year" HeaderText="Year" />
+                    <asp:BoundField DataField="Week" HeaderText="Week" />
+                    <asp:BoundField DataField="Addr1" HeaderText="Address 1" />
+                    <asp:BoundField DataField="Addr2" HeaderText="Address 2" />
+                    <asp:BoundField DataField="City" HeaderText="City" />
+                    <asp:BoundField DataField="Country" HeaderText="Country" />
+                    <asp:BoundField DataField="State" HeaderText="State" />
+                    <asp:BoundField DataField="ZipCode" HeaderText="Zip Code" />
+                </Columns>
+                <EmptyDataTemplate>
+                    <strong>No Orders to show.</strong>
+                </EmptyDataTemplate>
+            </asp:GridView>
+            <br />
+            <br />
+            <asp:Panel ID="pMain" runat="server">
+                <asp:Button ID="btnAdd" runat="server" OnClick="btnAdd_Click" CssClass="xTextBox" />
+            </asp:Panel>
+            <br />
+            <br />
+            <asp:Panel ID="pFooter" runat="server">
+                <asp:GridView ID="gvAddShipment" runat="server" AutoGenerateColumns="false" DataKeyNames="ShipNo"
+                    AllowPaging="true" BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view"
+                    OnRowCreated="gvAddShipment_RowCreated" OnRowCommand="gvAddShipment_RowCommand"
+                    OnDataBound="gvAddShipment_DataBound" OnRowDataBound="gvAddShipment_RowDataBound"
+                    OnPageIndexChanging="gvAddShipment_PageIndexChanging">
+                    <Columns>
+                        <asp:TemplateField>
+                            <ItemStyle HorizontalAlign="Center" />
+                            <ItemTemplate>
+                                <asp:CheckBox ID="chkCheck" runat="server" onclick="CheckChanged(this);" />
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="SNo.">
+                            <ItemTemplate>
+                                <%# Container.DataItemIndex + 1%>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:BoundField DataField="OrderNum" HeaderText="Order Num" />
+                        <asp:BoundField DataField="ShipNo" HeaderText="Ship No" />
+                        <asp:BoundField DataField="SubProductSupplimentDesc" HeaderText="Product" />
+                        <asp:BoundField DataField="Quantity" HeaderText="Quantity" />
+                        <asp:BoundField DataField="ItemNo" HeaderText="Item No" />
+                        <asp:BoundField DataField="Year" HeaderText="Year" />
+                        <asp:BoundField DataField="Week" HeaderText="Week" />
+                        <asp:BoundField DataField="ShipStatus" HeaderText="Ship Status" />
+                        <asp:BoundField DataField="IRID" HeaderText="IRID" />
+                        <asp:BoundField DataField="IRName" HeaderText="IR Name" />
+                    </Columns>
+                </asp:GridView>
+                <br />
+                <br />
+                <table cellpadding="3" cellspacing="3" border="0">
+                    <tr>
+                        <td>
+                            Recipient Name
+                        </td>
+                        <td>
+                            <asp:TextBox ID="txtRecpName" MaxLength="30" runat="server" CssClass="xTextBox"></asp:TextBox>
+                        </td>
+                        <td>
+                            Recipient IRID
+                        </td>
+                        <td>
+                            <asp:TextBox ID="txtRecpIRID" MaxLength="8" runat="server" CssClass="xTextBox"></asp:TextBox>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Pickup Date
+                        </td>
+                        <td colspan="3">
+                            <asp:TextBox ID="txtOrderDate" runat="server" Columns="10" CssClass="xTextBox" />
+                            <asp:Image ID="imgOrderDate" runat="server" ImageUrl="~/Images/Global/DatePicker.gif" />
+                            <ajaxToolkit:CalendarExtender ID="calOrderDate" EnabledOnClient="true" EnableViewState="false"
+                                CssClass="MyCalendar" runat="server" TargetControlID="txtOrderDate" PopupButtonID="imgOrderDate" />
+                            <asp:RegularExpressionValidator ValidationGroup="submit" ID="revOrderDate" EnableClientScript="true"
+                                SetFocusOnError="true" ValidationExpression=".{1,20}$" ControlToValidate="txtOrderDate"
+                                Display="None" ErrorMessage=" Field is greater than 20 characters" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevOrderDate" TargetControlID="revOrderDate"
+                                HighlightCssClass="xError" />
+                            <asp:CompareValidator ID="cvOrderDate" ValidationGroup="submit" EnableClientScript="true"
+                                SetFocusOnError="true" Display="None" ControlToValidate="txtOrderDate" Operator="DataTypeCheck"
+                                Type="Date" ErrorMessage=" Please enter a valid Date datatype" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvOrderDate" TargetControlID="cvOrderDate"
+                                HighlightCssClass="xError" />
+                            <asp:RequiredFieldValidator ID="rfvDate" ValidationGroup="submit" EnableClientScript="true"
+                                SetFocusOnError="true" ControlToValidate="txtOrderDate" Display="None" ErrorMessage=" Please enter Pickup date"
+                                runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrfvDate" TargetControlID="rfvDate"
+                                HighlightCssClass="xError" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Remarks
+                        </td>
+                        <td colspan="3">
+                            <asp:TextBox ID="txtLineInfo" ReadOnly="false" Text='<%# Bind("LineInfo") %>' Columns="55"
+                                Height="50px" TextMode="MultiLine" MaxLength="2147483647" CssClass="xTextBox"
+                                runat="server" />
+                            <asp:RegularExpressionValidator ValidationGroup="submit" ID="revLineInfo" EnableClientScript="true"
+                                SetFocusOnError="true" ValidationExpression=".{1,2147483647}$" ControlToValidate="txtLineInfo"
+                                Display="None" ErrorMessage=" Field is greater than 2147483647 characters" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrevLineInfo" TargetControlID="revLineInfo"
+                                HighlightCssClass="xError" />
+                            <asp:CompareValidator ID="cvLineInfo" ValidationGroup="submit" EnableClientScript="true"
+                                SetFocusOnError="true" Display="None" ControlToValidate="txtLineInfo" Operator="DataTypeCheck"
+                                Type="String" ErrorMessage=" Please enter a valid String datatype" runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vcvLineInfo" TargetControlID="cvLineInfo"
+                                HighlightCssClass="xError" />
+                            <asp:RequiredFieldValidator ID="rfvLineInfo" ValidationGroup="submit" EnableClientScript="true"
+                                SetFocusOnError="true" ControlToValidate="txtLineInfo" Display="None" ErrorMessage=" Please enter remarks"
+                                runat="server" />
+                            <ajaxToolkit:ValidatorCalloutExtender runat="server" ID="vrfvLineInfo" TargetControlID="rfvLineInfo"
+                                HighlightCssClass="xError" />
+                        </td>
+                    </tr>
+                </table>
+                <br />
+                <br />
+                <asp:Button ID="btnPacked" runat="server" ToolTip="Creates Outgoing Slip" Text="Create Outgoing Slip"
+                    CssClass="xTextBox" OnClick="btnPacked_Click" />
+            </asp:Panel>
+        </ContentTemplate>
+        <Triggers>
+            <asp:AsyncPostBackTrigger ControlID="btnSearch" EventName="Click" />
+        </Triggers>
+    </asp:UpdatePanel>
+    <ajaxToolkit:UpdatePanelAnimationExtender ID="upaeMain" runat="server" TargetControlID="upMain">
+        <Animations>
+            <OnUpdating>
+                 <Sequence>
+                    <ScriptAction Script="parent.GetActionBlockerModelPopupON();" />
+                </Sequence>
+            </OnUpdating>
+            <OnUpdated>
+                 <Sequence>
+                    <ScriptAction Script="parent.GetActionBlockerModelPopupOFF();" />
+                </Sequence>
+            </OnUpdated>
+        </Animations>
+    </ajaxToolkit:UpdatePanelAnimationExtender>
+</asp:Content>

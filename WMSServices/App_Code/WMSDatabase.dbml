@@ -1,0 +1,1810 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="QI_WMS_TEST" Class="WMSDatabaseDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=192.168.150.71,2008;Initial Catalog=QI_WMS;User Id=MISDBUser_Jason;Password=j123" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="WMS" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.mySAP_CSLoc" Member="mySAP_CSLocs">
+    <Type Name="mySAP_CSLoc">
+      <Column Name="mySAP_CSLocID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SAPSONo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="SAPSOMaterialNo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="MaterialCode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="StorageLoc" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="DocumentNo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ConcurrencyID" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mySAP_StocksTransfer" Member="mySAP_StocksTransfers">
+    <Type Name="mySAP_StocksTransfer">
+      <Column Name="mySAP_StocksTransfer_ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MaterialCode" Type="System.Decimal" DbType="Decimal(10,0) NOT NULL" CanBeNull="false" />
+      <Column Name="MaterialDocNo" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(13,0) NOT NULL" CanBeNull="false" />
+      <Column Name="SendingPlant" Type="System.String" DbType="NChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="SendingStorageLoc" Type="System.String" DbType="Char(4) NOT NULL" CanBeNull="false" />
+      <Column Name="ReceivingPlant" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="ReceivingStorageLoc" Type="System.String" DbType="Char(4) NOT NULL" CanBeNull="false" />
+      <Column Name="MovementType" Type="System.String" DbType="Char(3) NOT NULL" CanBeNull="false" />
+      <Column Name="MovementCode" Type="System.String" DbType="Char(3) NOT NULL" CanBeNull="false" />
+      <Column Name="MovementDoc" Type="System.String" DbType="Char(3) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ConcurrencyID" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mySAP_GoodsIssue" Member="mySAP_GoodsIssues">
+    <Type Name="mySAP_GoodsIssue">
+      <Column Name="mySAP_GoodsIssueID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MovementType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SOMSShipmentNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="InitialShipNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SAPRefNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SAPItemNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaterialCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(13,0)" CanBeNull="true" />
+      <Column Name="UnitOfMeasurement" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Plant" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="StorageLoc" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AWBNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DONo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReturnDONo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PGINo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReversePGINo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ConcurrencyID" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mySAP_GoodsReceipt" Member="mySAP_GoodsReceipts">
+    <Type Name="mySAP_GoodsReceipt">
+      <Column Name="mySAP_GoodsReceipt_ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LogID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PONo" Type="System.Decimal" DbType="Decimal(10,0)" CanBeNull="true" />
+      <Column Name="MaterialCodeFG" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaterialCodeComponent" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaterialDocNo" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="ItemNoOfPO" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="QuantityFG" Type="System.Decimal" DbType="Decimal(13,0)" CanBeNull="true" />
+      <Column Name="QuantityComponent" Type="System.Decimal" DbType="Decimal(13,0)" CanBeNull="true" />
+      <Column Name="MovementType" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="MovementCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="MovementDoc" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Plant" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="StorageLoc" Type="System.String" DbType="Char(4)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ConcurrencyID" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mySAP_IRAddress" Member="mySAP_IRAddresses">
+    <Type Name="mySAP_IRAddress">
+      <Column Name="mySAP_IRAddressID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SAPSalesOrderNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Addr1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Addr2" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="City" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="State" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ZipCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CountryCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DocumentNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TransactionDate" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ConcurrencyID" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mySAP_Kitting" Member="mySAP_Kittings">
+    <Type Name="mySAP_Kitting">
+      <Column Name="mySAP_Kitting_ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LogID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ProductSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MaterialCode" Type="System.Decimal" DbType="Decimal(10,0)" CanBeNull="true" />
+      <Column Name="UnitOfMeasurement" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(13,0)" CanBeNull="true" />
+      <Column Name="Plant" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="MovementType" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="StorageLoc" Type="System.String" DbType="Char(4)" CanBeNull="true" />
+      <Column Name="DocumentNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ConcurrencyID" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mySAP_SalesOrder" Member="mySAP_SalesOrders">
+    <Type Name="mySAP_SalesOrder">
+      <Column Name="mySAP_SalesOrderID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AuditLogNo_X" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="IRID" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="SOMSReferenceNo" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ConcurrencyID" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mySAP_SOGI" Member="mySAP_SOGIs">
+    <Type Name="mySAP_SOGI">
+      <Column Name="mySAP_SOGIID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DeliveryOrderNum" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SAPItemNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaterialCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="StorageLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CourierID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MaterialQty" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AWBNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SONo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="LastUpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ConcurrencyID" Type="System.Data.Linq.Binary" DbType="rowversion NOT NULL" CanBeNull="false" IsVersion="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SysParameter" Member="SysParameters">
+    <Type Name="SysParameter">
+      <Column Name="InfoNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="InfoType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="TextValue" Type="System.String" DbType="VarChar(2000)" CanBeNull="true" />
+      <Column Name="NumericValue" Type="System.Decimal" DbType="Decimal(20,2)" CanBeNull="true" />
+      <Column Name="NumericValue2" Type="System.Decimal" DbType="Decimal(20,0)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UserID" Type="System.String" DbType="Char(10) NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_ProductSuppliment" Member="WMS_ProductSuppliments">
+    <Type Name="WMS_ProductSuppliment">
+      <Column Name="ProductSupplimentID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProductID" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="ProductDesc" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CategoryID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProductTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ClassID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProductImage" Type="System.Data.Linq.Binary" DbType="Image" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="UOM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Height" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Width" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Length" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="SUOM1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SUOM2" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SUOM3" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Factor1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Factor2" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Factor3" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Width1" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Width2" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Width3" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Height1" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Height2" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Height3" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Length1" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Length2" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Length3" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="GrossWeight" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="GrossWeight1" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="GrossWeight2" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="GrossWeight3" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="MovementType" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Attachment1" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Attachment2" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CountryOfOrigin" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Barcode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="Tariff" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CycleCountDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LastCountDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Price1" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Price2" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Price3" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Price4" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Price5" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="BufferLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ChelanNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="WMS_ProductSuppliment_WMS_BOM" Member="WMS_BOMs" ThisKey="ProductSupplimentID" OtherKey="AssemblyID" Type="WMS_BOM" />
+      <Association Name="WMS_ProductSuppliment_WMS_BOM1" Member="WMS_BOMs1" ThisKey="ProductSupplimentID" OtherKey="ProductID" Type="WMS_BOM" />
+      <Association Name="WMS_ProductSuppliment_WMS_Inventory" Member="WMS_Inventories" ThisKey="ProductSupplimentID" OtherKey="ProductSupplimentID" Type="WMS_Inventory" />
+      <Association Name="WMS_ProductSuppliment_WMS_StockCount" Member="WMS_StockCounts" ThisKey="ProductSupplimentID" OtherKey="ProductID" Type="WMS_StockCount" />
+      <Association Name="WMS_ProductSuppliment_WMS_StockLevel" Member="WMS_StockLevels" ThisKey="ProductSupplimentID" OtherKey="ProductID" Type="WMS_StockLevel" />
+      <Association Name="WMS_Category_WMS_ProductSuppliment" Member="WMS_Category" ThisKey="CategoryID" OtherKey="CategoryID" Type="WMS_Category" IsForeignKey="true" />
+      <Association Name="WMS_ClassOfGood_WMS_ProductSuppliment" Member="WMS_ClassOfGood" ThisKey="ClassID" OtherKey="ClassID" Type="WMS_ClassOfGood" IsForeignKey="true" />
+      <Association Name="WMS_ProductType_WMS_ProductSuppliment" Member="WMS_ProductType" ThisKey="ProductTypeID" OtherKey="ProductTypeId" Type="WMS_ProductType" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_ProductSuppliment" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_AccountStatus" Member="WMS_AccountStatus">
+    <Type Name="WMS_AccountStatus">
+      <Column Name="Status" Type="System.String" DbType="VarChar(30) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Association Name="WMS_AccountStatus_WMS_Location" Member="WMS_Locations" ThisKey="Status" OtherKey="Status" Type="WMS_Location" />
+      <Association Name="WMS_AccountStatus_WMS_User" Member="WMS_Users" ThisKey="Status" OtherKey="Status" Type="WMS_User" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_AlertType" Member="WMS_AlertTypes">
+    <Type Name="WMS_AlertType">
+      <Column Name="AlertTypeID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AlertType" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Messege" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="RoleID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="flag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Association Name="WMS_AlertType_WMS_StockLevel" Member="WMS_StockLevels" ThisKey="AlertTypeID" OtherKey="AlertTypeID" Type="WMS_StockLevel" />
+      <Association Name="WMS_User_WMS_AlertType" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Audit" Member="WMS_Audits">
+    <Type Name="WMS_Audit">
+      <Column Name="AuditID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LoginTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="LogoutTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IP" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="WMS_Audit_WMS_Inventory" Member="WMS_Inventories" ThisKey="AuditID" OtherKey="AuditID" Type="WMS_Inventory" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_BOM" Member="WMS_BOMs">
+    <Type Name="WMS_BOM">
+      <Column Name="ProductID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AssemblyID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_ProductSuppliment_WMS_BOM" Member="WMS_ProductSuppliment" ThisKey="AssemblyID" OtherKey="ProductSupplimentID" Type="WMS_ProductSuppliment" IsForeignKey="true" />
+      <Association Name="WMS_ProductSuppliment_WMS_BOM1" Member="WMS_ProductSuppliment1" ThisKey="ProductID" OtherKey="ProductSupplimentID" Type="WMS_ProductSuppliment" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Category" Member="WMS_Categories">
+    <Type Name="WMS_Category">
+      <Column Name="CategoryID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Category" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="WMS_Category_WMS_ProductSuppliment" Member="WMS_ProductSuppliments" ThisKey="CategoryID" OtherKey="CategoryID" Type="WMS_ProductSuppliment" />
+      <Association Name="WMS_User_WMS_Category" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_ChangeLog" Member="WMS_ChangeLogs">
+    <Type Name="WMS_ChangeLog">
+      <Column Name="LogID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LogDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModuleID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Submodule" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Action" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="WMS_Module_WMS_ChangeLog" Member="WMS_Module" ThisKey="ModuleID" OtherKey="ModuleID" Type="WMS_Module" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_ChangeLog" Member="WMS_User" ThisKey="UserID" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_ClassOfGoods" Member="WMS_ClassOfGoods">
+    <Type Name="WMS_ClassOfGood">
+      <Column Name="ClassID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Class" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="WMS_ClassOfGood_WMS_ProductSuppliment" Member="WMS_ProductSuppliments" ThisKey="ClassID" OtherKey="ClassID" Type="WMS_ProductSuppliment" />
+      <Association Name="WMS_User_WMS_ClassOfGood" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_CustomBOMmst" Member="WMS_CustomBOMmsts">
+    <Type Name="WMS_CustomBOMmst">
+      <Column Name="BOMLogID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="BOMLotID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AssemblyID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ProductID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Ratio" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="WMS_CustomBOMmst_WMS_CustomKitDetail" Member="WMS_CustomKitDetails" ThisKey="BOMLogID" OtherKey="BOMLogID" Type="WMS_CustomKitDetail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_CustomKitDetails" Member="WMS_CustomKitDetails">
+    <Type Name="WMS_CustomKitDetail">
+      <Column Name="KitLogID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TransID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="BOMLogID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="BOMLotID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FGQty" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="ComboQty" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="WMS_CustomBOMmst_WMS_CustomKitDetail" Member="WMS_CustomBOMmst" ThisKey="BOMLogID" OtherKey="BOMLogID" Type="WMS_CustomBOMmst" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_CustomKitFGTrans" Member="WMS_CustomKitFGTrans">
+    <Type Name="WMS_CustomKitFGTran">
+      <Column Name="TransID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="BOMLotID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AssemblyID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="LMID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SAPKitID" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="SAPDocNo" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="Ref" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="StatusID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_CustomKitStatus" Member="WMS_CustomKitStatus">
+    <Type Name="WMS_CustomKitStatus">
+      <Column Name="StatusID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_INDDetail" Member="WMS_INDDetails">
+    <Type Name="WMS_INDDetail">
+      <Column Name="INID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="IRID" Type="System.String" DbType="Char(8)" CanBeNull="true" />
+      <Column Name="IRName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="OrderNo" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="ItemNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ReceiptDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="ProdName" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Addr1" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Addr2" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="City" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ZipCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="State" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Country" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="SellPrice" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ShipFee" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TaxRate" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TaxAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Courier" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="ImportBatchno" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="InvoiceNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ChallanNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="INIDNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AWBDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AWB" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="HomeNo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_INDHeader" Member="WMS_INDHeaders">
+    <Type Name="WMS_INDHeader">
+      <Column Name="INID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ImportbatchNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="warehouse" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Inventory" Member="WMS_Inventories">
+    <Type Name="WMS_Inventory">
+      <Column Name="LMID" Type="System.String" DbType="VarChar(30) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ProductSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ReservedQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UOM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="LocationID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="StockTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SubStockTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PutawayDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="WarehouseSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Updatedate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OrderlineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AuditID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="LotNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ExpiryDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_Inventory_WMS_ProductTransaction" Member="WMS_ProductTransactions" ThisKey="LMID" OtherKey="LMID" Type="WMS_ProductTransaction" />
+      <Association Name="WMS_ProductSuppliment_WMS_Inventory" Member="WMS_ProductSuppliment" ThisKey="ProductSupplimentID" OtherKey="ProductSupplimentID" Type="WMS_ProductSuppliment" IsForeignKey="true" />
+      <Association Name="WMS_Audit_WMS_Inventory" Member="WMS_Audit" ThisKey="AuditID" OtherKey="AuditID" Type="WMS_Audit" IsForeignKey="true" />
+      <Association Name="WMS_Location_WMS_Inventory" Member="WMS_Location" ThisKey="LocationID" OtherKey="LocationID" Type="WMS_Location" IsForeignKey="true" />
+      <Association Name="WMS_OrderLine_WMS_Inventory" Member="WMS_OrderLine" ThisKey="OrderlineID" OtherKey="OrderLineID" Type="WMS_OrderLine" IsForeignKey="true" />
+      <Association Name="WMS_StockType_WMS_Inventory" Member="WMS_StockType" ThisKey="StockTypeID" OtherKey="StockTypeId" Type="WMS_StockType" IsForeignKey="true" />
+      <Association Name="WMS_StockType_WMS_Inventory1" Member="WMS_StockType1" ThisKey="SubStockTypeID" OtherKey="StockTypeId" Type="WMS_StockType" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_Inventory" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_Inventory" Member="WMS_WarehouseSuppliment" ThisKey="WarehouseSupplimentID" OtherKey="WarehouseSupplID" Type="WMS_WarehouseSuppliment" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Locations" Member="WMS_Locations">
+    <Type Name="WMS_Location">
+      <Column Name="LocationID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Zone" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Aisle" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Bay" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="[Level]" Member="Level" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Capacity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Units" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Height" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Length" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="Width" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="LabelWidth" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="LabelHeight" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="LabelLength" Type="System.Decimal" DbType="Decimal(9,2)" CanBeNull="true" />
+      <Column Name="BayType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Barcode" Type="System.String" DbType="VarChar(12)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="StorageTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_Location_WMS_Inventory" Member="WMS_Inventories" ThisKey="LocationID" OtherKey="LocationID" Type="WMS_Inventory" />
+      <Association Name="WMS_Location_WMS_ProductTransaction" Member="WMS_ProductTransactions" ThisKey="LocationID" OtherKey="FromLocation" Type="WMS_ProductTransaction" />
+      <Association Name="WMS_Location_WMS_ProductTransaction1" Member="WMS_ProductTransactions1" ThisKey="LocationID" OtherKey="ToLocation" Type="WMS_ProductTransaction" />
+      <Association Name="WMS_Location_WMS_StockCount" Member="WMS_StockCounts" ThisKey="LocationID" OtherKey="LocationID" Type="WMS_StockCount" />
+      <Association Name="WMS_AccountStatus_WMS_Location" Member="WMS_AccountStatus" ThisKey="Status" OtherKey="Status" Type="WMS_AccountStatus" IsForeignKey="true" />
+      <Association Name="WMS_StorageType_WMS_Location" Member="WMS_StorageType" ThisKey="StorageTypeID" OtherKey="StorageTypeID" Type="WMS_StorageType" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_Location" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_Location" Member="WMS_WarehouseSuppliment" ThisKey="WarehouseID" OtherKey="WarehouseSupplID" Type="WMS_WarehouseSuppliment" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Modules" Member="WMS_Modules">
+    <Type Name="WMS_Module">
+      <Column Name="ModuleID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ModuleName" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="GroupID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="WMS_Module_WMS_ChangeLog" Member="WMS_ChangeLogs" ThisKey="ModuleID" OtherKey="ModuleID" Type="WMS_ChangeLog" />
+      <Association Name="WMS_Module_WMS_Privilege" Member="WMS_Privileges" ThisKey="ModuleID" OtherKey="ModuleID" Type="WMS_Privilege" />
+      <Association Name="WMS_User_WMS_Module" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_OrderHeader" Member="WMS_OrderHeaders">
+    <Type Name="WMS_OrderHeader">
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="QNDBOrderNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="OrderDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ShipmentDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="OrderTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CourierID" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="CustomerReference" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="DocumentReference" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ExternalReference" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ForwardOrderRef" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsBOM" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="WarehouseSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ParentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ToWarehouseID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ISMCounter" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SubOrderType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OrderYear" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="OrderWeek" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="PONo" Type="System.Decimal" DbType="Decimal(10,0)" CanBeNull="true" />
+      <Column Name="PODocType" Type="System.String" DbType="NChar(4)" CanBeNull="true" />
+      <Association Name="WMS_OrderHeader_WMS_OrderHeader" Member="WMS_OrderHeader2" ThisKey="OrderHeaderID" OtherKey="OrderHeaderID" Type="WMS_OrderHeader" Cardinality="One" />
+      <Association Name="WMS_OrderHeader_WMS_ProductTransaction" Member="WMS_ProductTransactions" ThisKey="OrderHeaderID" OtherKey="OrderHeaderID" Type="WMS_ProductTransaction" />
+      <Association Name="WMS_OrderHeader_WMS_OrderHeader" Member="WMS_OrderHeader1" ThisKey="OrderHeaderID" OtherKey="OrderHeaderID" Type="WMS_OrderHeader" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_OrderLine" Member="WMS_OrderLines">
+    <Type Name="WMS_OrderLine">
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ProductSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SubProductSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SubQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PutAwayQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SUOM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LineInfo" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ParentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="QCQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LotNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LMID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="LMID1" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="PONo" Type="System.Decimal" DbType="Decimal(10,0)" CanBeNull="true" />
+      <Column Name="ItemNoOfPO" Type="System.Decimal" DbType="Decimal(5,0)" CanBeNull="true" />
+      <Column Name="isDelete" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="ItemCat" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AccCategory" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="StorageLoc" Type="System.String" DbType="Char(4)" CanBeNull="true" />
+      <Column Name="SerialNum" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsChgProd" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsCusKit" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="WMS_OrderLine_WMS_Inventory" Member="WMS_Inventories" ThisKey="OrderLineID" OtherKey="OrderlineID" Type="WMS_Inventory" />
+      <Association Name="WMS_OrderLine_WMS_OrderLine" Member="WMS_OrderLines" ThisKey="OrderLineID" OtherKey="ParentID" Type="WMS_OrderLine" />
+      <Association Name="WMS_OrderLine_WMS_OrderLine" Member="WMS_OrderLine1" ThisKey="ParentID" OtherKey="OrderLineID" Type="WMS_OrderLine" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_OrderStatus" Member="WMS_OrderStatus">
+    <Type Name="WMS_OrderStatus">
+      <Column Name="StatusID" Type="System.Byte" DbType="TinyInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="WMS_User_WMS_OrderStatus" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_OrderType" Member="WMS_OrderTypes">
+    <Type Name="WMS_OrderType">
+      <Column Name="OrderTypeID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OrderType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="isSAPSO" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="isAllow" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SAPOrderType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Privileges" Member="WMS_Privileges">
+    <Type Name="WMS_Privilege">
+      <Column Name="PrivilegeID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RoleID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModuleID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ReadAccess" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="WriteAccess" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="DeleteAccess" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="UpdateAccess" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_Module_WMS_Privilege" Member="WMS_Module" ThisKey="ModuleID" OtherKey="ModuleID" Type="WMS_Module" IsForeignKey="true" />
+      <Association Name="WMS_Role_WMS_Privilege" Member="WMS_Role" ThisKey="RoleID" OtherKey="RoleID" Type="WMS_Role" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_Privilege" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Product" Member="WMS_Products">
+    <Type Name="WMS_Product">
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ProdName" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="MintName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Category" Type="System.String" DbType="Char(2)" CanBeNull="true" />
+      <Column Name="Discontinued" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Availability" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AvailCode" Type="System.String" DbType="Char(4)" CanBeNull="true" />
+      <Column Name="FinishDesc" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="GoldContent" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="SilverContent" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="PlatinumContent" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Denomination" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DenomUnit" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Mintage" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Designer" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="IssueDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IssueAuth" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="EndorseAuth" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="ProdTop" Type="System.Data.Linq.Binary" DbType="Image" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ProdSide" Type="System.Data.Linq.Binary" DbType="Image" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="AvailCV" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="AvailforOrder" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ProdImageSide" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="ProdImageTop" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="ProdThumbNail" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Theme" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Edge" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="SpecialFlag" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="AvailforCan" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="OnPromo" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="UnitPrice" Type="System.Decimal" DbType="Decimal(18,10)" CanBeNull="true" />
+      <Column Name="MintingCost" Type="System.Decimal" DbType="Decimal(18,10)" CanBeNull="true" />
+      <Column Name="Diameter" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Weight" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AlertFlag" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="AlertLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CurrentQuantity" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ProdGroup" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="StockAlertlevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StockAlertFlag" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_ProductPrice" Member="WMS_ProductPrices">
+    <Type Name="WMS_ProductPrice">
+      <Column Name="ProductSupplimentID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="CountryCode" Type="System.String" DbType="Char(3) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Price1" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Price2" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Price3" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Price4" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Price5" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="Field1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Field2" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Field3" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_ProductTransaction" Member="WMS_ProductTransactions">
+    <Type Name="WMS_ProductTransaction">
+      <Column Name="TransactionID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LMID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TransactionDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="FromLocation" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ToLocation" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TransTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WarehouseSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TransactionNo" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IsStockTake" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="WMS_Inventory_WMS_ProductTransaction" Member="WMS_Inventory" ThisKey="LMID" OtherKey="LMID" Type="WMS_Inventory" IsForeignKey="true" />
+      <Association Name="WMS_Location_WMS_ProductTransaction" Member="WMS_Location" ThisKey="FromLocation" OtherKey="LocationID" Type="WMS_Location" IsForeignKey="true" />
+      <Association Name="WMS_Location_WMS_ProductTransaction1" Member="WMS_Location1" ThisKey="ToLocation" OtherKey="LocationID" Type="WMS_Location" IsForeignKey="true" />
+      <Association Name="WMS_OrderHeader_WMS_ProductTransaction" Member="WMS_OrderHeader" ThisKey="OrderHeaderID" OtherKey="OrderHeaderID" Type="WMS_OrderHeader" IsForeignKey="true" />
+      <Association Name="WMS_TransactionType_WMS_ProductTransaction" Member="WMS_TransactionType" ThisKey="TransTypeID" OtherKey="TransID" Type="WMS_TransactionType" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_ProductTransaction" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_ProductTransaction" Member="WMS_WarehouseSuppliment" ThisKey="WarehouseSupplimentID" OtherKey="WarehouseSupplID" Type="WMS_WarehouseSuppliment" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_WSTracking" Member="WMS_WSTrackings">
+    <Type Name="WMS_WSTracking">
+      <Column Name="TrackID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderlineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="TrackingDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="StatusReceived" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="WMS_User_WMS_WSTracking" Member="WMS_User" ThisKey="UserID" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_ProductType" Member="WMS_ProductTypes">
+    <Type Name="WMS_ProductType">
+      <Column Name="ProductTypeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProductType" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="WMS_ProductType_WMS_ProductSuppliment" Member="WMS_ProductSuppliments" ThisKey="ProductTypeId" OtherKey="ProductTypeID" Type="WMS_ProductSuppliment" />
+      <Association Name="WMS_User_WMS_ProductType" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Roles" Member="WMS_Roles">
+    <Type Name="WMS_Role">
+      <Column Name="RoleID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_Role_WMS_Privilege" Member="WMS_Privileges" ThisKey="RoleID" OtherKey="RoleID" Type="WMS_Privilege" />
+      <Association Name="WMS_Role_WMS_WarehouseUser" Member="WMS_WarehouseUsers" ThisKey="RoleID" OtherKey="RoleID" Type="WMS_WarehouseUser" />
+      <Association Name="WMS_User_WMS_Role" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_ROPDetails" Member="WMS_ROPDetails">
+    <Type Name="WMS_ROPDetail">
+      <Column Name="ROPDetailID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RSID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TCO" Type="System.String" DbType="Char(8)" CanBeNull="true" />
+      <Column Name="TCOName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="EarnType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Tcext" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="CanNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Orderno" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="ItemNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountryCode" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Week" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Prodcode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="EPUDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Shipno" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_ROPHeader" Member="WMS_ROPHeaders">
+    <Type Name="WMS_ROPHeader">
+      <Column Name="RSID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RecipientName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="RecipientID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TypeID" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RSIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Country" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="WarehouseID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Sequencenos" Member="WMS_Sequencenos">
+    <Type Name="WMS_Sequenceno">
+      <Column Name="TransTypeID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SqnceNo" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_StockAdj" Member="WMS_StockAdjs">
+    <Type Name="WMS_StockAdj">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="WarehouseSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Prodcode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="StorageID" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="StockQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Difference" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="IsDiffNeg" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Isupdated" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_StockCount" Member="WMS_StockCounts">
+    <Type Name="WMS_StockCount">
+      <Column Name="StockCountID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CountDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ProductID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ActualQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PhyQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UOM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LocationID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="GropuID" Type="System.String" DbType="VarChar(12)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Association Name="WMS_Location_WMS_StockCount" Member="WMS_Location" ThisKey="LocationID" OtherKey="LocationID" Type="WMS_Location" IsForeignKey="true" />
+      <Association Name="WMS_ProductSuppliment_WMS_StockCount" Member="WMS_ProductSuppliment" ThisKey="ProductID" OtherKey="ProductSupplimentID" Type="WMS_ProductSuppliment" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_StockCount" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_StockCount" Member="WMS_WarehouseSuppliment" ThisKey="WarehouseID" OtherKey="WarehouseSupplID" Type="WMS_WarehouseSuppliment" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_StockLevel" Member="WMS_StockLevels">
+    <Type Name="WMS_StockLevel">
+      <Column Name="ProductID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="QtyLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AlertTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_AlertType_WMS_StockLevel" Member="WMS_AlertType" ThisKey="AlertTypeID" OtherKey="AlertTypeID" Type="WMS_AlertType" IsForeignKey="true" />
+      <Association Name="WMS_ProductSuppliment_WMS_StockLevel" Member="WMS_ProductSuppliment" ThisKey="ProductID" OtherKey="ProductSupplimentID" Type="WMS_ProductSuppliment" IsForeignKey="true" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_StockLevel" Member="WMS_WarehouseSuppliment" ThisKey="WarehouseID" OtherKey="WarehouseSupplID" Type="WMS_WarehouseSuppliment" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_StockRelease_Shipment" Member="WMS_StockRelease_Shipments">
+    <Type Name="WMS_StockRelease_Shipment">
+      <Column Name="Shipno" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="SRDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Batchno" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Total" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="WarehouseID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_StockType" Member="WMS_StockTypes">
+    <Type Name="WMS_StockType">
+      <Column Name="StockTypeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StockType" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="ParentID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="IsAllowPicking" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="WMS_StockType_WMS_Inventory" Member="WMS_Inventories" ThisKey="StockTypeId" OtherKey="StockTypeID" Type="WMS_Inventory" />
+      <Association Name="WMS_StockType_WMS_Inventory1" Member="WMS_Inventories1" ThisKey="StockTypeId" OtherKey="SubStockTypeID" Type="WMS_Inventory" />
+      <Association Name="WMS_StockType_WMS_StockType" Member="WMS_StockTypes" ThisKey="StockTypeId" OtherKey="ParentID" Type="WMS_StockType" />
+      <Association Name="WMS_StockType_WMS_StockType" Member="WMS_StockType1" ThisKey="ParentID" OtherKey="StockTypeId" Type="WMS_StockType" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_StockType" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_StorageType" Member="WMS_StorageTypes">
+    <Type Name="WMS_StorageType">
+      <Column Name="StorageTypeID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StorageType" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_StorageType_WMS_Location" Member="WMS_Locations" ThisKey="StorageTypeID" OtherKey="StorageTypeID" Type="WMS_Location" />
+      <Association Name="WMS_User_WMS_StorageType" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_SubContract" Member="WMS_SubContracts">
+    <Type Name="WMS_SubContract">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PONo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ItemNoOfPO" Type="System.Decimal" DbType="Decimal(5,0)" CanBeNull="true" />
+      <Column Name="ProductID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ProdReqQty" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="ProdRecIssueQty" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="OutProdDesc" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="CreateUser" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="UpdateUser" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_SubContract_GoodReceive_LMIDLink1" Member="WMS_SubContract_GoodReceive_LMIDLink1s">
+    <Type Name="WMS_SubContract_GoodReceive_LMIDLink1">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="PONo" Type="System.Decimal" DbType="Decimal(10,0)" CanBeNull="true" />
+      <Column Name="ItemNoOfPO" Type="System.Decimal" DbType="Decimal(5,0)" CanBeNull="true" />
+      <Column Name="LMIDParent" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ParentID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ParentQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LMIDChild" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ChildID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ChildQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BomQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LMIDAltChild" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="AltChildID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AltChildQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AltBomQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CancelQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_SubContract_GoodsReceive_LMIDLink2" Member="WMS_SubContract_GoodsReceive_LMIDLink2s">
+    <Type Name="WMS_SubContract_GoodsReceive_LMIDLink2">
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="PONo" Type="System.Decimal" DbType="Decimal(10,0)" CanBeNull="true" />
+      <Column Name="ItemNoOfPO" Type="System.Decimal" DbType="Decimal(5,0)" CanBeNull="true" />
+      <Column Name="LMIDParent" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ParentID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ParentQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LMIDChild" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ChildID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ChildQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_SubContract_GoodsReceive_LMIDLink3" Member="WMS_SubContract_GoodsReceive_LMIDLink3s">
+    <Type Name="WMS_SubContract_GoodsReceive_LMIDLink3">
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="PONo" Type="System.Decimal" DbType="Decimal(10,0)" CanBeNull="true" />
+      <Column Name="ItemNoOfPO" Type="System.Decimal" DbType="Decimal(5,0)" CanBeNull="true" />
+      <Column Name="LMIDParent" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ParentID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ParentQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LMIDChild" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ChildID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="ChildQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_SubContractSubProduct" Member="WMS_SubContractSubProducts">
+    <Type Name="WMS_SubContractSubProduct">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PONo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ItemNoOfPO" Type="System.Decimal" DbType="Decimal(5,0)" CanBeNull="true" />
+      <Column Name="SubProductID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SubProdReqQty" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="SubProdRecIssueQty" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="OutSubProdDesc" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="CreateUser" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="UpdateUser" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UpdateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AltProductID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AltQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Suppliers" Member="WMS_Suppliers">
+    <Type Name="WMS_Supplier">
+      <Column Name="SupplierID" Type="System.String" DbType="VarChar(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SupplierName" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="LastPONo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ContactPerson" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="TelNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FaxNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Addr1" Type="System.String" DbType="VarChar(120)" CanBeNull="true" />
+      <Column Name="Addr2" Type="System.String" DbType="VarChar(120)" CanBeNull="true" />
+      <Column Name="City" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="State" Type="System.String" DbType="VarChar(40)" CanBeNull="true" />
+      <Column Name="CountryCode" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="ZipCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Currency" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_TransactionType" Member="WMS_TransactionTypes">
+    <Type Name="WMS_TransactionType">
+      <Column Name="TransID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="TransactionName" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_TransactionType_WMS_ProductTransaction" Member="WMS_ProductTransactions" ThisKey="TransID" OtherKey="TransTypeID" Type="WMS_ProductTransaction" />
+      <Association Name="WMS_User_WMS_TransactionType" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_UnitOfMeasure" Member="WMS_UnitOfMeasures">
+    <Type Name="WMS_UnitOfMeasure">
+      <Column Name="UOMID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UOM" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="WMS_User_WMS_UnitOfMeasure" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_Users" Member="WMS_Users">
+    <Type Name="WMS_User">
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="FullName" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="NRIC" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Designation" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ContactNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="DOB" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(130)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DepartmentID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AccessLevelID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ChangeWHID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountryCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="OPMultiWH" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AllowBlockWH" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="WMS_User_WMS_ProductSuppliment" Member="WMS_ProductSuppliments" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_ProductSuppliment" />
+      <Association Name="WMS_User_WMS_AlertType" Member="WMS_AlertTypes" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_AlertType" />
+      <Association Name="WMS_User_WMS_Category" Member="WMS_Categories" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_Category" />
+      <Association Name="WMS_User_WMS_ChangeLog" Member="WMS_ChangeLogs" ThisKey="UserID" OtherKey="UserID" Type="WMS_ChangeLog" />
+      <Association Name="WMS_User_WMS_ClassOfGood" Member="WMS_ClassOfGoods" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_ClassOfGood" />
+      <Association Name="WMS_User_WMS_Inventory" Member="WMS_Inventories" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_Inventory" />
+      <Association Name="WMS_User_WMS_Location" Member="WMS_Locations" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_Location" />
+      <Association Name="WMS_User_WMS_Module" Member="WMS_Modules" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_Module" />
+      <Association Name="WMS_User_WMS_OrderStatus" Member="WMS_OrderStatus" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_OrderStatus" />
+      <Association Name="WMS_User_WMS_Privilege" Member="WMS_Privileges" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_Privilege" />
+      <Association Name="WMS_User_WMS_ProductTransaction" Member="WMS_ProductTransactions" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_ProductTransaction" />
+      <Association Name="WMS_User_WMS_WSTracking" Member="WMS_WSTrackings" ThisKey="UserID" OtherKey="UserID" Type="WMS_WSTracking" />
+      <Association Name="WMS_User_WMS_ProductType" Member="WMS_ProductTypes" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_ProductType" />
+      <Association Name="WMS_User_WMS_Role" Member="WMS_Roles" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_Role" />
+      <Association Name="WMS_User_WMS_StockCount" Member="WMS_StockCounts" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_StockCount" />
+      <Association Name="WMS_User_WMS_StockType" Member="WMS_StockTypes" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_StockType" />
+      <Association Name="WMS_User_WMS_StorageType" Member="WMS_StorageTypes" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_StorageType" />
+      <Association Name="WMS_User_WMS_TransactionType" Member="WMS_TransactionTypes" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_TransactionType" />
+      <Association Name="WMS_User_WMS_UnitOfMeasure" Member="WMS_UnitOfMeasures" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_UnitOfMeasure" />
+      <Association Name="WMS_User_WMS_User" Member="WMS_Users" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_User" />
+      <Association Name="WMS_User_WMS_WareHouse" Member="WMS_WareHouses" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_WareHouse" />
+      <Association Name="WMS_User_WMS_WarehouseUser" Member="WMS_WarehouseUsers" ThisKey="UserID" OtherKey="UserID" Type="WMS_WarehouseUser" />
+      <Association Name="WMS_User_WMS_WarehouseUser1" Member="WMS_WarehouseUsers1" ThisKey="UserID" OtherKey="UpdatedBy" Type="WMS_WarehouseUser" />
+      <Association Name="WMS_User_WMS_User" Member="WMS_User1" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+      <Association Name="WMS_AccountStatus_WMS_User" Member="WMS_AccountStatus" ThisKey="Status" OtherKey="Status" Type="WMS_AccountStatus" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_WareHouse" Member="WMS_WareHouses">
+    <Type Name="WMS_WareHouse">
+      <Column Name="WareHouseID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountryId" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="IsRepPickup" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsAllowShip" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="WMS_User_WMS_WareHouse" Member="WMS_User" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_WarehouseSuppliment" Member="WMS_WarehouseSuppliments">
+    <Type Name="WMS_WarehouseSuppliment">
+      <Column Name="WarehouseSupplID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="WarehouseID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ContactNo1" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ContactNo2" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Fax" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="PersonIncharge" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Memo1" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Memo2" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Memo3" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="WarehouseTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_Inventory" Member="WMS_Inventories" ThisKey="WarehouseSupplID" OtherKey="WarehouseSupplimentID" Type="WMS_Inventory" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_Location" Member="WMS_Locations" ThisKey="WarehouseSupplID" OtherKey="WarehouseID" Type="WMS_Location" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_ProductTransaction" Member="WMS_ProductTransactions" ThisKey="WarehouseSupplID" OtherKey="WarehouseSupplimentID" Type="WMS_ProductTransaction" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_StockCount" Member="WMS_StockCounts" ThisKey="WarehouseSupplID" OtherKey="WarehouseID" Type="WMS_StockCount" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_StockLevel" Member="WMS_StockLevels" ThisKey="WarehouseSupplID" OtherKey="WarehouseID" Type="WMS_StockLevel" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_WarehouseUser" Member="WMS_WarehouseUsers" ThisKey="WarehouseSupplID" OtherKey="WarehouseID" Type="WMS_WarehouseUser" />
+      <Association Name="WMS_WarehouseType_WMS_WarehouseSuppliment" Member="WMS_WarehouseType" ThisKey="WarehouseTypeID" OtherKey="WarehouseTypeID" Type="WMS_WarehouseType" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_WarehouseType" Member="WMS_WarehouseTypes">
+    <Type Name="WMS_WarehouseType">
+      <Column Name="WarehouseTypeID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="WarehouseType" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="WMS_WarehouseType_WMS_WarehouseSuppliment" Member="WMS_WarehouseSuppliments" ThisKey="WarehouseTypeID" OtherKey="WarehouseTypeID" Type="WMS_WarehouseSuppliment" />
+      <Association Name="WMS_WarehouseType_WMS_WarehouseType" Member="WMS_WarehouseType2" ThisKey="WarehouseTypeID" OtherKey="WarehouseTypeID" Type="WMS_WarehouseType" Cardinality="One" />
+      <Association Name="WMS_WarehouseType_WMS_WarehouseType" Member="WMS_WarehouseType1" ThisKey="WarehouseTypeID" OtherKey="WarehouseTypeID" Type="WMS_WarehouseType" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WMS_WarehouseUsers" Member="WMS_WarehouseUsers">
+    <Type Name="WMS_WarehouseUser">
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="RoleID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsPopMsgAllowed" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="WMS_User_WMS_WarehouseUser" Member="WMS_User" ThisKey="UserID" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+      <Association Name="WMS_User_WMS_WarehouseUser1" Member="WMS_User1" ThisKey="UpdatedBy" OtherKey="UserID" Type="WMS_User" IsForeignKey="true" />
+      <Association Name="WMS_WarehouseSuppliment_WMS_WarehouseUser" Member="WMS_WarehouseSuppliment" ThisKey="WarehouseID" OtherKey="WarehouseSupplID" Type="WMS_WarehouseSuppliment" IsForeignKey="true" />
+      <Association Name="WMS_Role_WMS_WarehouseUser" Member="WMS_Role" ThisKey="RoleID" OtherKey="RoleID" Type="WMS_Role" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.WMS_AddInventory4StockTake" Method="WMS_AddInventory4StockTake">
+    <Parameter Name="LMID" Parameter="lMID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="prodcode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="whsupplimentid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="locationid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="remark" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="orderheaderid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_ProcessUnpackShipment" Method="WMS_ProcessUnpackShipment">
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="LMID" Parameter="lMID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="remark" Type="System.String" DbType="VarChar(1000)" />
+    <Parameter Name="errormsg" Type="System.String" DbType="VarChar(MAX)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_DeductInventory4StockTake" Method="WMS_DeductInventory4StockTake">
+    <Parameter Name="rquantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="prodcode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="whsupplimentid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="locationid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="remark" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="orderheaderid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="errorMsg" Type="System.String" DbType="VarChar(255)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_DeductInventoryByLMID" Method="WMS_DeductInventoryByLMID">
+    <Parameter Name="lmid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_GetCurrentAvailableProductQty" Method="WMS_GetCurrentAvailableProductQty">
+    <Parameter Name="ProductSupplimentID" Parameter="productSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="WarehouseSupplimentID" Parameter="warehouseSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="IsRepOffice" Parameter="isRepOffice" Type="System.Int32" DbType="Int" />
+    <ElementType Name="WMS_GetCurrentAvailableProductQtyResult">
+      <Column Name="QTY" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetCurrentStockReport" Method="WMS_GetCurrentStockReport">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="prodsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="batchno" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="lotno" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="WMS_GetCurrentStockReportResult">
+      <Column Name="productid" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="productdesc" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Category" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="ProductType" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Class" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="CurrentStock" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="STinQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UnloadQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="QCZoneQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SOQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="STOutQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CustPickHoldQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="STATUS" Type="System.String" DbType="VarChar(9) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetCustomKitDetailsReport" Method="WMS_GetCustomKitDetailsReport">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="transno" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="fdatetime" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="tdatetime" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="WMS_GetCustomKitDetailsReportResult">
+      <Column Name="orderno" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="orderheaderid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="orderlineid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="statusid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="documentno" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="bomlotid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ProductDesc" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ProductID" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="StockIn" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StockOut" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetCustomKitFGTransDailySeqID" Method="WMS_GetCustomKitFGTransDailySeqID">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="assemblyID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="WMS_GetCustomKitFGTransDailySeqIDResult">
+      <Column Name="ID" Type="System.String" DbType="VarChar(41)" CanBeNull="true" />
+      <Column Name="BomLotID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AssemblyID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetInventory4Relocation" Method="WMS_GetInventory4Relocation">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="flocationid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="tlocationid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="WMS_GetInventory4RelocationResult">
+      <Column Name="LMID" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="ProdName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UOM" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="LotNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Updateddate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="locationid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="location" Type="System.String" DbType="VarChar(69)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetOutgoingIssSlip" Method="WMS_GetOutgoingIssSlip">
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <ElementType Name="WMS_GetOutgoingIssSlipResult">
+      <Column Name="TCO" Type="System.String" DbType="Char(8)" CanBeNull="true" />
+      <Column Name="IRName" Type="System.String" DbType="NVarChar(190)" CanBeNull="true" />
+      <Column Name="QNDBOrderNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Itemno" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="EarnType" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="CountryName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Week" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProductID" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="ProductDesc" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SerialNum" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetOutgoingStock" Method="WMS_GetOutgoingStock">
+    <Parameter Name="whsupplimentid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="prodcode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="stocktype" Type="System.Int32" DbType="Int" />
+    <ElementType Name="WMS_GetOutgoingStockResult">
+      <Column Name="Column1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetRepOfficeRetunShipment" Method="WMS_GetRepOfficeRetunShipment">
+    <Parameter Name="TCO" Parameter="tCO" Type="System.String" DbType="VarChar(8)" />
+    <Parameter Name="OISNo" Parameter="oISNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SearchType" Parameter="searchType" Type="System.Int32" DbType="Int" />
+    <ElementType Name="WMS_GetRepOfficeRetunShipmentResult">
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(0,0) NOT NULL" CanBeNull="false" />
+      <Column Name="OrderNum" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ItemNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(116)" CanBeNull="true" />
+      <Column Name="CountryName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="TCO" Type="System.String" DbType="Char(8)" CanBeNull="true" />
+      <Column Name="IRName" Type="System.String" DbType="NVarChar(190)" CanBeNull="true" />
+      <Column Name="StatusDesc" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="RSIDNo" Type="System.String" DbType="VarChar(56)" CanBeNull="true" />
+      <Column Name="LastModified" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetRepOfficeUpdateList" Method="WMS_GetRepOfficeUpdateList">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="irid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="orsno" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="xmlDoc" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="WMS_GetRepOfficeUpdateListResult">
+      <Column Name="orderheaderid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="TransNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="OrderNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="shipno" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="OrderDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="subproductsupplimentid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Product" Type="System.String" DbType="VarChar(116)" CanBeNull="true" />
+      <Column Name="SubQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Country" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IRID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="IRName" Type="System.String" DbType="NVarChar(190)" CanBeNull="true" />
+      <Column Name="ORSNo" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Week" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="SerialNum" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetRepOffOutgoingView" Method="WMS_GetRepOffOutgoingView">
+    <Parameter Name="WHSuppID" Parameter="wHSuppID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="RSIDNo" Parameter="rSIDNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="TCO" Parameter="tCO" Type="System.String" DbType="VarChar(8)" />
+    <Parameter Name="datefrom" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="dateto" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="WMS_GetRepOffOutgoingViewResult">
+      <Column Name="RSID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RecipientName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="RecipientID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TypeID" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="RSIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Country" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="WarehouseID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ROPDetailID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RSID1" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TCO" Type="System.String" DbType="Char(8)" CanBeNull="true" />
+      <Column Name="TCOName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="EarnType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="Tcext" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="CanNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Orderno" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="ItemNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountryCode" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Week" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Prodcode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="CreateDate1" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="EPUDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Shipno" Type="System.Decimal" DbType="Decimal(0,0) NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ProductSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SubProductSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SubQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PutAwayQuantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SUOM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LineInfo" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ParentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ShipNo1" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="QCQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LotNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Description1" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LMID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="LMID1" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="PONo" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="ItemNoOfPO" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="isDelete" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="ItemCat" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AccCategory" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="StorageLoc" Type="System.String" DbType="Char(4)" CanBeNull="true" />
+      <Column Name="SerialNum" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsChgProd" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsCusKit" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OrderHeaderID1" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OrderNo1" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="QNDBOrderNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="OrderDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="ShipmentDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="OrderTypeID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CourierID" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="CustomerReference" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="DocumentReference" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ExternalReference" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ForwardOrderRef" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsBOM" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="WarehouseSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ParentID1" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Status1" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="UpdatedBy1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ToWarehouseID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ISMCounter" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountryCode1" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Remarks1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SubOrderType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OrderYear" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="OrderWeek" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="PONo1" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="PODocType" Type="System.String" DbType="NChar(4)" CanBeNull="true" />
+      <Column Name="UserID1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UserName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="FullName" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="NRIC" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Designation" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ContactNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="DOB" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Status2" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(130)" CanBeNull="true" />
+      <Column Name="UpdatedBy2" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedDate1" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DepartmentID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AccessLevelID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ChangeWHID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CountryCode2" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="OPMultiWH" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AllowBlockWH" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetStocksTransaction" Method="WMS_GetStocksTransaction">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="prodsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="orderno" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="transno" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="fdate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="tdate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="WMS_GetStocksTransactionResult">
+      <Column Name="TransDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="TransName" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="OrderNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="TransNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Shipno" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="OrderType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="ProdName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetStockTakeBatch" Method="WMS_GetStockTakeBatch">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="WMS_GetStockTakeBatchResult">
+      <Column Name="DataText" Type="System.String" DbType="VarChar(19)" CanBeNull="true" />
+      <Column Name="DataValue" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetStockTakeByBatchNo" Method="WMS_GetStockTakeByBatchNo">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="batchno" Type="System.Int32" DbType="Int" />
+    <ElementType Name="WMS_GetStockTakeByBatchNoResult">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WarehouseSupplimentID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Prodcode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="StorageID" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="StockQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Difference" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="IsDiffNeg" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UserID" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Isupdated" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetTransactionHistory" Method="WMS_GetTransactionHistory">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ordertype" Type="System.Int32" DbType="Int" />
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="irid" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="batchno" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="qndborderno" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="trano" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="fdate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="tdate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="WMS_GetTransactionHistoryResult">
+      <Column Name="OrderNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="QNDBOrderNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="OrderDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="OrderType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DocReference" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="IRID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="IsBOM" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="HeaderStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="ProdDesc" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SProdDesc" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="SProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="LineStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetUnpackShipment" Method="WMS_GetUnpackShipment">
+    <Parameter Name="WarehouseSupplimentID" Parameter="warehouseSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="CustomerReference" Parameter="customerReference" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="CountryCode" Parameter="countryCode" Type="System.String" DbType="Char(3)" />
+    <Parameter Name="OrderFromYear" Parameter="orderFromYear" Type="System.Int16" DbType="SmallInt" />
+    <Parameter Name="OrderFromWeek" Parameter="orderFromWeek" Type="System.Int16" DbType="SmallInt" />
+    <Parameter Name="OrderToYear" Parameter="orderToYear" Type="System.Int16" DbType="SmallInt" />
+    <Parameter Name="OrderToWeek" Parameter="orderToWeek" Type="System.Int16" DbType="SmallInt" />
+    <Parameter Name="OrderDate" Parameter="orderDate" Type="System.DateTime" DbType="SmallDateTime" />
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="SubProductSupplimentID" Parameter="subProductSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="BatchNo" Parameter="batchNo" Type="System.String" DbType="VarChar(MAX)" />
+    <Parameter Name="LotNo" Parameter="lotNo" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="WMS_GetUnpackShipmentResult">
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubOrderType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TransNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="ReceivedDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="Product" Type="System.String" DbType="VarChar(116)" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Country" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Courier" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="AWBNo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IRID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Week" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetUnpackShipmentBulk" Method="WMS_GetUnpackShipmentBulk">
+    <Parameter Name="SearchType" Parameter="searchType" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WarehouseSupplimentID" Parameter="warehouseSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="SearchDetail" Parameter="searchDetail" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="WMS_GetUnpackShipmentBulkResult">
+      <Column Name="OrderHeaderID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="OrderLineID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="SubOrderType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TransNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="ShipNo" Type="System.Decimal" DbType="Decimal(0,0)" CanBeNull="true" />
+      <Column Name="ReceivedDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="Product" Type="System.String" DbType="VarChar(116)" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Country" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="Courier" Type="System.String" DbType="Char(3)" CanBeNull="true" />
+      <Column Name="AWBNo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IRID" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Year" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="Week" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_GetWMSStockMovement" Method="WMS_GetWMSStockMovement">
+    <Parameter Name="from" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="to" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="WMS_GetWMSStockMovementResult">
+      <Column Name="TransactionDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="TransactionNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="Productid" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="ProductId1" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="TransactionName" Type="System.String" DbType="VarChar(60)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FromLocation" Type="System.String" DbType="VarChar(69)" CanBeNull="true" />
+      <Column Name="ToLocation" Type="System.String" DbType="VarChar(69)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_InsertCustomKitFGTrans" Method="WMS_InsertCustomKitFGTrans">
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="bomlotid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="assemblyid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="quantity" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="lmid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="sapkitID" Type="System.String" DbType="NChar(10)" />
+    <Parameter Name="sapdocno" Type="System.String" DbType="NChar(10)" />
+    <Parameter Name="ref" Type="System.String" DbType="NChar(10)" />
+    <Parameter Name="statusid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="isactive" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="updatedby" Type="System.Int32" DbType="Int" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(30)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_InsertInventory" Method="WMS_InsertInventory">
+    <Parameter Name="LMID" Parameter="lMID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="ProductSupplimentID" Parameter="productSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="Quantity" Parameter="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReservedQuantity" Parameter="reservedQuantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UOM" Parameter="uOM" Type="System.Int32" DbType="Int" />
+    <Parameter Name="BatchNo" Parameter="batchNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="LocationID" Parameter="locationID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="StockTypeID" Parameter="stockTypeID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SubStockTypeID" Parameter="subStockTypeID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="PutawayDate" Parameter="putawayDate" Type="System.DateTime" DbType="SmallDateTime" />
+    <Parameter Name="Status" Parameter="status" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="WarehouseSupplimentID" Parameter="warehouseSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="UpdatedBy" Parameter="updatedBy" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Updatedate" Parameter="updatedate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="OrderlineID" Parameter="orderlineID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="AuditID" Parameter="auditID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="LotNo" Parameter="lotNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="ExpiryDate" Parameter="expiryDate" Type="System.DateTime" DbType="DateTime" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_InsertOrderHeader" Method="WMS_InsertOrderHeader">
+    <Parameter Name="OrderNo" Parameter="orderNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="QNDBOrderNo" Parameter="qNDBOrderNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="OrderDate" Parameter="orderDate" Type="System.DateTime" DbType="SmallDateTime" />
+    <Parameter Name="ShipmentDate" Parameter="shipmentDate" Type="System.DateTime" DbType="SmallDateTime" />
+    <Parameter Name="OrderTypeID" Parameter="orderTypeID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CourierID" Parameter="courierID" Type="System.String" DbType="Char(3)" />
+    <Parameter Name="CustomerReference" Parameter="customerReference" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="DocumentReference" Parameter="documentReference" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="ExternalReference" Parameter="externalReference" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="ForwardOrderRef" Parameter="forwardOrderRef" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="IsBOM" Parameter="isBOM" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="WarehouseSupplimentID" Parameter="warehouseSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ParentID" Parameter="parentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="Status" Parameter="status" Type="System.Byte" DbType="TinyInt" />
+    <Parameter Name="UpdatedBy" Parameter="updatedBy" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UpatedDate" Parameter="upatedDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToWarehouseID" Parameter="toWarehouseID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ISMCounter" Parameter="iSMCounter" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CountryCode" Parameter="countryCode" Type="System.String" DbType="Char(3)" />
+    <Parameter Name="Remarks" Parameter="remarks" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="SubOrderType" Parameter="subOrderType" Type="System.Int32" DbType="Int" />
+    <Parameter Name="OrderYear" Parameter="orderYear" Type="System.Int16" DbType="SmallInt" />
+    <Parameter Name="OrderWeek" Parameter="orderWeek" Type="System.Int16" DbType="SmallInt" />
+    <Parameter Name="PONo" Parameter="pONo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="PODocType" Parameter="pODocType" Type="System.String" DbType="NChar(4)" />
+    <Parameter Name="OrderHeaderID" Parameter="orderHeaderID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_InsertOrderHeadernOrderLine" Method="WMS_InsertOrderHeadernOrderLine">
+    <Parameter Name="orderno" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="ordertypeID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="remark" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="prodsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="lmid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="orderheaderid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_InsertOrderline" Method="WMS_InsertOrderline">
+    <Parameter Name="OrderHeaderID" Parameter="orderHeaderID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ProductSupplimentID" Parameter="productSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="SubProductSupplimentID" Parameter="subProductSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="Quantity" Parameter="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SubQuantity" Parameter="subQuantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="PutAwayQuantity" Parameter="putAwayQuantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SUOM" Parameter="sUOM" Type="System.Int32" DbType="Int" />
+    <Parameter Name="BatchNo" Parameter="batchNo" Type="System.Char" DbType="VarChar(1)" />
+    <Parameter Name="LineInfo" Parameter="lineInfo" Type="System.Char" DbType="VarChar(1)" />
+    <Parameter Name="Status" Parameter="status" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="UpdatedBy" Parameter="updatedBy" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UpdatedDate" Parameter="updatedDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ParentID" Parameter="parentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="Remarks" Parameter="remarks" Type="System.Char" DbType="VarChar(1)" />
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="QCQty" Parameter="qCQty" Type="System.Int32" DbType="Int" />
+    <Parameter Name="LotNo" Parameter="lotNo" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="Description" Parameter="description" Type="System.Char" DbType="VarChar(1)" />
+    <Parameter Name="LMID" Parameter="lMID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="LMID1" Parameter="lMID1" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="PONo" Parameter="pONo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="ItemNoOfPO" Parameter="itemNoOfPO" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="isDelete" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="ItemCat" Parameter="itemCat" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="AccCategory" Parameter="accCategory" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="StorageLoc" Parameter="storageLoc" Type="System.String" DbType="Char(4)" />
+    <Parameter Name="SerialNum" Parameter="serialNum" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="IsChgProd" Parameter="isChgProd" Type="System.Int32" DbType="Int" />
+    <Parameter Name="IsCusKit" Parameter="isCusKit" Type="System.Int32" DbType="Int" />
+    <Parameter Name="OrderLineID" Parameter="orderLineID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_InsertProductTransaction" Method="WMS_InsertProductTransaction">
+    <Parameter Name="LMID" Parameter="lMID" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="Quantity" Parameter="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TransactionDate" Parameter="transactionDate" Type="System.DateTime" DbType="SmallDateTime" />
+    <Parameter Name="FromLocation" Parameter="fromLocation" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ToLocation" Parameter="toLocation" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="TransTypeID" Parameter="transTypeID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="OrderHeaderID" Parameter="orderHeaderID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="WarehouseSupplimentID" Parameter="warehouseSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="UpdatedBy" Parameter="updatedBy" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UpdatedDate" Parameter="updatedDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="TransactionNo" Parameter="transactionNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="OrderLineID" Parameter="orderLineID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="IsStockTake" Parameter="isStockTake" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Remark" Parameter="remark" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="TransactionID" Parameter="transactionID" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_ProcessInventory4Relocation" Method="WMS_ProcessInventory4Relocation">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="lmid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="newlmid" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="locationid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_ProcessOutgoing" Method="WMS_ProcessOutgoing">
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="prodsupplimentid" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="whsupplimentid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="batchNo" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="lotNo" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="errorMsg" Type="System.String" DbType="VarChar(255)" Direction="InOut" />
+    <Parameter Name="ckorderheaderid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_ProcessRepOffice" Method="WMS_ProcessRepOffice">
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="prodcode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="whsupplimentid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="shipmentdate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="irid" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="rname" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="rmarks" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="rrisno" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="serialno" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="errorMsg" Type="System.String" DbType="VarChar(255)" Direction="InOut" />
+    <Parameter Name="bomlotid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="remark" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="rsid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="WMS_ProcessRepOfficeResult">
+      <Column Name="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_ProcessRepOfficeShipmentAmend" Method="WMS_ProcessRepOfficeShipmentAmend">
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ProdCode" Parameter="prodCode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="Quantity" Parameter="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="Remark" Parameter="remark" Type="System.String" DbType="VarChar(1000)" />
+    <ElementType Name="WMS_ProcessRepOfficeShipmentAmendResult">
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13) NOT NULL" CanBeNull="false" />
+      <Column Name="SubProdCode" Type="System.String" DbType="VarChar(13) NOT NULL" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Decimal" DbType="Decimal(0,0) NOT NULL" CanBeNull="false" />
+      <Column Name="CreateDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UniqueID" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_ProcessStockiest" Method="WMS_ProcessStockiest">
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="prodcode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="whsupplimentid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="bomlotid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="remark" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="statusid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="errorMsg" Type="System.String" DbType="VarChar(255)" Direction="InOut" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <ElementType Name="WMS_ProcessStockiestResult">
+      <Column Name="Column1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.WMS_ProcessStockiest4CKit" Method="WMS_ProcessStockiest4CKit">
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="prodcode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="whsupplimentid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="bomlotid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="errorMsg" Type="System.String" DbType="VarChar(255)" Direction="InOut" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_ProcessStockTransfer" Method="WMS_ProcessStockTransfer">
+    <Parameter Name="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="prodsupplimentid" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="whsupplimentid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="batchNo" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="lotNo" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="orderlineid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ckorderheaderid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="errorMsg" Type="System.String" DbType="VarChar(255)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_Report_SKU" Method="WMS_Report_SKU">
+    <Parameter Name="ProdCode" Parameter="prodCode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="WHSuppID" Parameter="wHSuppID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="WMS_Report_SKUResult">
+      <Column Name="ProductID" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="ProductDesc" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.ws_GetBatchNoStockAdj" Method="ws_GetBatchNoStockAdj">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="BatchNo" Parameter="batchNo" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.ws_UpdateStockAdj" Method="ws_UpdateStockAdj">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="BatchNo" Parameter="batchNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ProdCode" Parameter="prodCode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="StorageId" Parameter="storageId" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="Remark" Parameter="remark" Type="System.String" DbType="VarChar(50)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.ws_GetStock" Method="ws_GetStock">
+    <Parameter Name="WhSupplimentID" Parameter="whSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="IsWithLocationID" Parameter="isWithLocationID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="ws_GetStockResult">
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="StockInQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OtherStockInQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OtherQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.ws_GetStock_2" Method="ws_GetStock_2">
+    <Parameter Name="WhSupplimentID" Parameter="whSupplimentID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="IsWithLocationID" Parameter="isWithLocationID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="ws_GetStock_2Result">
+      <Column Name="ProdCode" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="StockInQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OtherStockInQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OtherQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.ws_InsertStockAdj" Method="ws_InsertStockAdj">
+    <Parameter Name="whsuppid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ProdCode" Parameter="prodCode" Type="System.String" DbType="VarChar(13)" />
+    <Parameter Name="StorageID" Parameter="storageID" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="StockQty" Parameter="stockQty" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Qty" Parameter="qty" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Difference" Parameter="difference" Type="System.String" DbType="NChar(10)" />
+    <Parameter Name="IsDiffNeg" Parameter="isDiffNeg" Type="System.Int32" DbType="Int" />
+    <Parameter Name="BatchNo" Parameter="batchNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.String" DbType="VarChar(20)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.ws_Turkey_GoodIssue" Method="ws_Turkey_GoodIssue">
+    <Parameter Name="Shipno" Parameter="shipno" Type="System.Decimal" DbType="Decimal" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.WMS_ProcessShipmentPack" Method="WMS_ProcessShipmentPack">
+    <Parameter Name="OrderHeaderID" Parameter="orderHeaderID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="OrderLineID" Parameter="orderLineID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ShipNo" Parameter="shipNo" Type="System.Decimal" DbType="Decimal" />
+    <Parameter Name="CourierID" Parameter="courierID" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ErrorMeg" Parameter="errorMeg" Type="System.String" DbType="VarChar(255)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>

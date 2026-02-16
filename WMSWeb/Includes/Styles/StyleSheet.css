@@ -1,0 +1,658 @@
+/******************************************************************************/
+/* Generic Styles Start */
+/******************************************************************************/
+body
+{
+    font-family: tahoma;
+    font-size: 8.5pt;
+    margin: 0px;
+}
+
+#wrapper { 
+ width: 993px;
+ border-collapse:separate;
+}
+
+#headewr {
+ color: #333;
+ width: 0%;
+ float: left;
+ padding: 10px;
+ height: 45px;
+ background: #BD9C8C;
+}
+
+#header2 {
+ width:97%;
+ border-bottom: solid 1px #336699;
+ float: right;
+ padding: 10px;
+ height: 45px;
+ background: #BD9C8C;
+}
+
+
+
+#leftcolumn { 
+ color: #333;
+ border-right: solid 1px #336699;
+ background: #E7DBD5;
+ margin: 0px 0px 0px 0px;
+ padding: 2px;
+ height: 500px;
+ width: 15%;
+ float: left;
+}
+
+#rightcolumn { 
+ float: right;
+ color: #333;
+ background: #F2F2E6;
+ margin: 0px 0px 0px 0px;
+ padding: 2px;
+ height: auto;
+ width: 84%;
+ display:block;
+ overflow:scroll;
+}
+
+#footer { 
+ width:99%;
+ clear:both;
+ color: #333;
+ border-top: solid 1px #336699;
+ background: #BD9C8C;
+ margin: 0px 0px 0px 0px;
+ padding: 10px;
+}
+
+.headertitle
+{
+    font-size: 34pt;
+    color: #DCDCDC;
+    font-family: Arial;
+    right: 4px;
+    text-align: center;
+    text-transform: lowercase;
+    letter-spacing: -4px;
+    top: -2px;
+}
+
+a
+{
+    text-decoration: none;
+    color: #336699;
+}
+a:hover
+{
+    text-decoration: underline;
+    color: #D00000;
+}
+
+input, textarea, select
+{
+    font-family: tahoma;
+    font-size: 8.5pt;
+}
+
+div.TaskList
+{
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+div.TaskList div.Task
+{
+    background-position: 4px 4px;
+    padding-top: 0px;
+    padding-bottom: 4px;
+    padding-left: 14px;
+    background-image: url(Bullet.gif);
+    background-repeat: no-repeat;
+}
+
+table.Page
+{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.Page tr.HeaderRow td.HeaderCell
+{
+   /* border-bottom: solid 1px #607084; */
+    padding: 0px 4px 0px 8px;
+    height: 100px;
+}
+
+table.Page tr.HeaderRow td.HeaderCell div.Title
+{
+    font-family: Tahoma;
+    font-size: x-large;
+    letter-spacing: -1px;
+    color: #666666;
+}
+
+table.Page tr.HeaderRow td.HeaderCell div.PageTitle
+{
+    font-size: 34pt;
+    color: #DCDCDC;
+    font-family: Arial;
+    float: right;
+    position: absolute;
+    width: 600px;
+    height: 50px;
+    right: 4px;
+    top: -2px;
+    text-align: right;
+    text-transform: lowercase;
+    letter-spacing: -4px;
+}
+
+table.Page tr.BodyRow td.SideMenu
+{
+    white-space: nowrap;
+    border-right: solid 1px #607084;
+    width: 150px;
+    padding: 2px;
+}
+
+table.Page tr.BodyRow td.SideMenu1
+{
+    white-space: nowrap;
+    border-right: solid 1px #607084;
+    width: 0px;
+    padding: 0px;
+}
+
+
+.StaticHover a
+{
+    display: block;
+}
+
+table.Page tr.BodyRow td.BodyCell
+{
+    padding: 8px;
+    height: 450px;
+}
+
+table.Page tr.BodyRow td.BodyCell div.Break
+{
+    margin-left: -8px;
+    margin-right: -8px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    height: 1px;
+    border-top: solid 1px #607084;
+}
+
+table.Page tr.BodyRow td.BodyCell div.Section
+{
+    padding: 4px 12px 4px 8px;
+    font-weight: bold;
+    background-color: #607084;
+    border-bottom: solid 1px dimgray;
+    text-transform: lowercase;
+    text-align: right;
+    color: #FEFEED;
+    font-family: tahoma;
+    font-size: 8.5pt;
+    margin: -9px -8px 8px -8px;
+}
+
+table.Page tr.BodyRow td.BodyCell div.Section1
+{
+    padding: 4px 12px 4px 8px;
+    font-weight: bold;
+    background-color: #607084;
+    border-bottom: solid 1px dimgray;
+    text-transform:capitalize;
+    text-align: center;
+    color: #FEFEED;
+    font-family: tahoma;
+    font-size: 13.5pt;
+    margin: -9px -8px 8px -8px;
+}
+
+table.Page tr.BodyRow td.BodyCell div.Description
+{
+    color: #607084;
+    padding-bottom: 4px;
+}
+
+table.Page tr.FooterRow td.FooterCell
+{
+   /* border-top: solid 1px #607084;*/
+    color: #607084;
+    padding: 4px;
+}
+
+table.ErrorTable
+{
+    border-collapse: collapse;
+    margin-bottom: 4px;
+    margin-top: 4px;
+}
+
+table.ErrorTable tr.ErrorRow td.ErrorCell
+{
+    border: solid 1px black;
+    background-color: InfoBackground;
+    font-family: Tahoma;
+    font-size: 8.5pt;
+    color: black;
+    padding: 4px;
+}
+
+.GridView
+{
+}
+
+.GridView .Footer
+{
+	
+}
+
+.GridView .Header th
+{
+    border-top: solid 1px silver;
+    border-bottom: solid 1px silver;
+    text-align: left;
+    background-color: #F5F5F5;
+    padding: 4px;
+    
+}
+
+.GridView tr.EmptyDataRow td
+{
+    padding: 4px 4px 24px 4px;
+    color:#607084;
+}
+
+.GridView .Row td
+{
+    border-bottom: solid 1px silver;
+    padding: 3px 2px 3px 2px;
+}
+
+.GridView .AlternatingRow td
+{
+    border-bottom: solid 1px silver;
+    padding: 3px 2px 3px 2px;
+}
+
+.GridView .SelectedRow td
+{
+    border-bottom: solid 1px silver;
+    padding: 3px 2px 3px 2px;
+}
+
+table.GridView tr.Pager
+{
+	font-size:12px;
+}
+
+.xTextBox
+{
+    color: #646464;
+    font-family: Arial, sans serif;
+    font-size: 8pt;
+    background-color:#FEFEED;
+    border: 0.5pt solid #CACCCD;
+	height: 20px;
+}
+
+.xError
+{
+    background-color:#FFFACD;
+    border: 1pt solid #444;
+    outline-color:Red;
+    margin-top:1px;
+    margin-left:1px;
+}
+
+.xTextBoxLocked
+{
+    color: #886;
+    font-family: Arial, sans serif;
+    font-size: 9pt;
+    font-style:italic;
+    background-color:#FEFEED;
+    border: 0.5pt solid #CACCCD;
+}
+    
+/******************************************************************************/
+/* DetailsView Styles End */
+/******************************************************************************/
+.DetailsView
+{
+}
+
+.DetailsView tr.AlternatingRow td
+{
+    padding: 4px 4px 4px 4px;
+}
+
+.DetailsView tr.CommandRow td
+{
+    padding: 4px 0px 4px 4px;
+    border-top: solid 1px #607084;
+    border-bottom: solid 1px #607084;
+    background-color: #F5F5F5;
+}
+
+.DetailsView tr.CommandRow td a
+{
+    margin-right: 4px;
+    padding: 2px 2px 2px 2px;
+    font-size:  9pt;
+    
+    
+}
+
+.DetailsView .EditRow
+{
+}
+
+.DetailsView .EmptyDataRow
+{
+}
+
+.DetailsView .FieldHeader
+{
+    color: #607084;
+    padding: 4px;
+    font-weight: normal;    
+}
+
+.DetailsView .Header
+{
+}
+
+.DetailsView .InsertRow
+{
+}
+
+.DetailsView .Page
+{
+}
+
+.DetailsView tr.Row td
+{
+    padding: 4px 4px 4px 4px;
+   
+}
+
+.DetailsView .Required
+{
+    font-weight: bold;
+}
+/******************************************************************************/
+/* Generic Styles End */
+/******************************************************************************/
+.ListSearchExtenderPrompt
+{
+	font-style:italic;
+	color:#E05424;
+	background-color: #FFFACD;
+	border: 0.5pt solid #A0A088;
+	margin-left:4px;
+}
+/******************************************************************************/
+/* Ajax Calendar Styles 
+/******************************************************************************/
+.MyCalendar .ajax__calendar_container {
+    border:1px solid #A0A088;
+    background-color:#FEFEEC;
+    color: black;
+}
+.MyCalendar .ajax__calendar_other .ajax__calendar_day,
+.MyCalendar .ajax__calendar_other .ajax__calendar_year {
+    color: #E05424;
+}
+.MyCalendar .ajax__calendar_hover .ajax__calendar_day,
+.MyCalendar .ajax__calendar_hover .ajax__calendar_month,
+.MyCalendar .ajax__calendar_hover .ajax__calendar_year {
+    color: #E05424;
+    background-color: #FFF8C4;
+    font-weight:bold;
+}
+.MyCalendar .ajax__calendar_active .ajax__calendar_day,
+.MyCalendar .ajax__calendar_active .ajax__calendar_month,
+.MyCalendar .ajax__calendar_active .ajax__calendar_year {
+    color:#FEFEED;
+    font-weight:bold;
+    background-color: #E05424;
+}
+/******************************************************************************/
+/* Gridview Styles 
+/******************************************************************************/
+.money { color:Green; }
+
+.grid-view
+{
+	padding: 0;
+	margin: 0;
+	border: 1px solid #808484;
+    font-family: Tahoma;
+    font-size: 1.0em;
+	width: 100%;
+}
+
+.grid-view tr.header
+{
+	color: #FEFEFA;
+	background-color: #90AAC2;
+	height: 25px;
+	vertical-align: middle;
+	text-align: center;
+	font-weight: bold;
+	border-top: 1px solid #9A9A9A;
+	border-bottom: 1px solid #9A9A9A;
+}
+
+.grid-view tr.header2
+{
+	color: #FEFEFA;
+	background-color: #90AAC2;
+	height: 25px;
+	text-align: center;
+	font-weight: bold;
+	border-top: 1px solid #9A9A9A;
+	border-bottom: 1px solid #9A9A9A;
+}
+
+.grid-view th.tableHeaderUp
+{
+	
+}
+
+.grid-view th.tableHeaderDown
+{
+	
+}
+
+.grid-view th a, .grid-view th a:visited
+{
+	color: #FEFEFA;
+}
+
+.grid_view_hilite
+{
+	background-color: #D4F0B4;
+}
+
+.grid-view tr.alternate
+{
+    background-color: #EAECE8;
+    border-top: solid 1px #E4E8E6;
+    border-bottom: solid 1px #E4E8E6;
+    padding: 2px;
+}
+
+.grid-view tr.paging
+{
+    font-size:12px;
+}
+
+.grid-view tr.normal
+{
+    padding: 2px;
+    background-color: #FEFEFA;
+    border-top: solid 1px #FAFBFB;
+    border-bottom: solid 1px #FAFBFB;
+}
+
+.grid-view tr.normal:hover, .grid-view tr.alternate:hover
+{
+	background-color: #FFFACD;
+	color: black;
+}
+
+.gridPager td 
+
+{
+
+padding-left: 4px;
+
+padding-right: 4px;
+
+padding-top: 1px;
+
+padding-bottom: 2px; 
+
+}
+
+/******************************************************************************/
+/* Gridview Styles End */
+/******************************************************************************/
+/******************************************************************************/
+/* Menu Styles End */
+/******************************************************************************/
+
+/******************************************************************************/
+/* Hortizontal Styles Start */
+/******************************************************************************/
+
+/******************************************************************************/
+/* Hortizontal Styles End */
+/******************************************************************************/
+
+/******************************************************************************/
+/* Vertical Styles Start */
+/******************************************************************************/
+
+/******************************************************************************/
+/* Vertical Styles End */
+/******************************************************************************/
+
+/******************************************************************************/
+/* Custom Styles Start */
+/******************************************************************************/
+.activeButton
+{
+	padding: 2px;
+	background-color: #FFD697;
+	border-top: 1px solid #FFBD59;
+	border-right: 1px solid #FF9900;
+	border-bottom: 1px solid #FF9900;
+	border-left: 1px solid #FFBD59;
+	font-weight: bold;
+}
+
+.passiveButton
+{
+	padding: 2px;
+	background-color: #CCCCCC;
+	border-top: 1px solid #CCCCCC;
+	border-right: 1px solid #999999;
+	border-bottom: 1px solid #999999;
+	border-left: 1px solid #CCCCCC;
+	font-weight: bold;
+}
+
+.noBorder
+{
+	border: 0;
+}
+
+.titleRed
+{
+	color: #CC0000;
+}
+
+/******************************************************************************/
+/* Custom Styles End */
+/******************************************************************************/
+
+.PopInventory
+{
+	color:Black;
+}
+
+/*Modal Popup*/
+.modalBackground {
+	background-color:Gray;
+	filter:alpha(opacity=70);
+	opacity:0.7;
+}
+
+.modalPopup {
+	background-color:#ffffdd;
+	border-width:3px;
+	border-style:solid;
+	border-color:Gray;
+	padding:3px;
+	width:250px;
+}
+
+.modalPopupParent {
+	background-color:#ffffdd;
+	border-width:3px;
+	border-style:solid;
+	border-color:Gray;
+	padding:3px;
+	width:100%;
+	height:550px;
+}
+
+.modalPopupActionBlocker {
+	background-color:White;
+	border-width:0px;
+	border-style:none;
+	border-color:Gray;
+	padding:0px;
+	
+}
+/*Modal Popup*/
+
+.repHeader
+{
+	font-size:14px;
+}
+
+.gridview_noborder
+{
+	border=0;
+	border-bottom-color:White;
+}
+
+.compulsary
+{
+	color:Red;
+	
+}
+
+.DataGridFixedHeader 
+ { 
+	color: #FEFEFA;
+	background-color: #90AAC2;
+	height: 25px;
+	vertical-align: middle;
+	text-align: center;
+	font-weight: bold;
+	border-top: 1px solid #9A9A9A;
+	border-bottom: 1px solid #9A9A9A;
+	POSITION: relative; 
+    TOP: expression(this.offsetParent.scrollTop-2) 
+ }
+	

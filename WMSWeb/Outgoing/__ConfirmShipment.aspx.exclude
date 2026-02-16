@@ -1,0 +1,249 @@
+<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="__ConfirmShipment.aspx.cs" Inherits="QI.UI.Admin.Admin_Outgoing_ConfirmShipment_v1" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">
+<div class="Section">Confirm Shipment</div><p></p>
+
+<asp:UpdatePanel ID="updPanelGrid" RenderMode="Inline" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+
+Airway Bill No. <asp:TextBox runat="server" ID="txtAirwayBill"></asp:TextBox>
+&nbsp; <div style="display:none;">Product LMID <asp:TextBox runat="server" ID="txtLMID"></asp:TextBox></div> 
+<asp:Button  runat="server" ID="btnScanner" onclick="btnScanner_Click"  CssClass="xTextBox"  Text="Check AWB No"></asp:Button>
+     
+<asp:Label runat="server" ID="lblMsg" ForeColor="Red"></asp:Label>
+
+<asp:GridView ID="gvwOrderHeader" runat="server" DataKeyNames="OrderHeaderID" 
+          AutoGenerateColumns="False" DataSourceID="objOrderHeader" 
+          BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view" 
+          OnRowCreated="gvwOrderHeader_RowCreated" 
+          OnRowCommand="gvwOrderHeader_RowCommand"
+          OnDataBound="gvwOrderHeader_DataBound">
+          <Columns> 
+             <asp:TemplateField >
+               <HeaderTemplate>
+                  <input id="chkAll"  onclick="CheckAll(this);" type="checkbox" />
+               </HeaderTemplate>
+               <ItemStyle HorizontalAlign="Center" />
+                <ItemTemplate>
+                    <asp:CheckBox  onclick="CheckChanged();" ID="chkCheck" runat="server" />                    
+                </ItemTemplate>
+             </asp:TemplateField> 
+            <asp:TemplateField HeaderText="Actions" >
+                <ItemTemplate>
+                   <asp:Button ID="btnView"  Visible='<%# this.IsInRole(QI.Modules.Confirm_Shipment, QI.AccessLevel.ReadAccess) %>'  
+                     ToolTip="View The Order Status" Text="View" CssClass="xTextBox" runat="server" OnClientClick='<%# ViewShip(Eval("OrderHeaderID").ToString()) %>'   />                   
+                </ItemTemplate>
+             </asp:TemplateField>            
+             <asp:TemplateField  HeaderText="Trans No" SortExpression="OrderNo" >
+                <ItemTemplate>
+                    <asp:Label ID="lblOrderNo" Text='<%# Eval("OrderNo") %>' runat="server" ></asp:Label>
+                </ItemTemplate>               
+            </asp:TemplateField>
+            <asp:TemplateField  HeaderText="Ship No" SortExpression="IsBOM" >
+                <ItemTemplate>
+                   <%# Eval("OrderLinesByOrderHeaderID[0].ShipNo").ToString() %>
+                </ItemTemplate>
+            </asp:TemplateField>  
+            <asp:TemplateField  HeaderText="Received Date" SortExpression="OrderDate" >
+                <ItemTemplate>
+                    <asp:Label ID="lblOrderDate" Text='<%# Eval("OrderDate", "{0:d}") %>' runat="server"></asp:Label>
+                </ItemTemplate>               
+            </asp:TemplateField>
+            <asp:TemplateField  HeaderText="Product" SortExpression="OrderTypeID">
+                <ItemStyle HorizontalAlign="Left" />
+                <ItemTemplate>
+                   <a class="PopInventory" href="javascript:parent.GetInventoryPopup('<%# Eval("OrderLinesByOrderHeaderID[0].SubProductSupplimentID") %>');" >
+                       <%# Eval("OrderLinesByOrderHeaderID[0].ProductSupplimentBySubProductSupplimentID.ProductName").ToString() + " (" + Eval("OrderLinesByOrderHeaderID[0].ProductSupplimentBySubProductSupplimentID.ProductID").ToString() + ")"%>
+                     </a>
+                   <asp:HiddenField ID="hdnProdID" Value='<%# Eval("OrderLinesByOrderHeaderID[0].SubProductSupplimentID") %>' runat="server" ></asp:HiddenField>                   
+                </ItemTemplate>               
+            </asp:TemplateField> 
+            <asp:TemplateField  HeaderText="Qty" >
+                <ItemTemplate>
+                    <asp:Label ID="lblQty" Text='<%# Eval("OrderLinesByOrderHeaderID[0].SubQuantity") %>' runat="server"></asp:Label>
+                </ItemTemplate>               
+            </asp:TemplateField>            
+            <asp:TemplateField  HeaderText="Status" SortExpression="Status">
+                <ItemTemplate>
+                    <%#Eval("OrderStatusByStatus.DefaultLookUpText")%>
+                </ItemTemplate>              
+            </asp:TemplateField>
+            <asp:TemplateField HeaderText="Country">
+            <ItemStyle HorizontalAlign="Left" />
+              <ItemTemplate>
+                <%# Eval("ValidCountryByCountryCode.DefaultLookUpText")%>
+              </ItemTemplate>
+            </asp:TemplateField>
+            <asp:TemplateField HeaderText="Courier">
+            <ItemStyle HorizontalAlign="Left" />
+              <ItemTemplate>
+                <%# Eval("CourierByCourierID.DefaultLookUpText")%>
+              </ItemTemplate>
+            </asp:TemplateField>
+             <asp:TemplateField  HeaderText="Airway Bill No" SortExpression="IsBOM" >
+                <ItemTemplate>
+                  <asp:Label ID="lblAWB" runat="server" Text='<%# Eval("ForwardOrderRef") %>' ></asp:Label>    
+                </ItemTemplate>
+            </asp:TemplateField> 
+              <asp:TemplateField HeaderText="IRID" >
+           <ItemTemplate>  
+             <%# Eval("OrderHeaderByOrderHeaderID.CustomerReference")%>
+           </ItemTemplate>
+         </asp:TemplateField>
+         <asp:TemplateField HeaderText="Year" >
+           <ItemTemplate>    
+             <%# Eval("OrderHeaderByOrderHeaderID.OrderYear")%>
+           </ItemTemplate>
+         </asp:TemplateField>
+         <asp:TemplateField HeaderText="Week" >
+           <ItemTemplate>    
+           <%# Eval("OrderHeaderByOrderHeaderID.OrderWeek")%>
+           </ItemTemplate>
+         </asp:TemplateField>
+            <asp:TemplateField HeaderText="LMID" Visible="false" >
+              <ItemTemplate>
+                  <asp:TextBox  CssClass="xTextBox"  ID="txtProdLMID" runat="server"></asp:TextBox>
+              </ItemTemplate>
+            </asp:TemplateField>                   
+          </Columns>
+          <RowStyle HorizontalAlign="Center" />
+          <EmptyDataTemplate>
+<strong>No Orders to show.</strong>
+</EmptyDataTemplate>
+      </asp:GridView> 
+
+</ContentTemplate>                  
+    </asp:UpdatePanel>  
+<ajaxToolkit:updatepanelanimationextender ID="updPnlExtender" runat="server"
+    TargetControlID="updPanelGrid">
+    <Animations>
+          <OnUpdating>
+                 <Sequence>
+                    <ScriptAction Script="parent.GetActionBlockerModelPopupON();" />
+                </Sequence>
+          </OnUpdating>
+          <OnUpdated>
+                 <Sequence>
+                    <ScriptAction Script="parent.GetActionBlockerModelPopupOFF();" />
+                </Sequence>
+           </OnUpdated>
+    </Animations>
+</ajaxToolkit:updatepanelanimationextender>      
+
+<asp:ObjectDataSource ID="objOrderHeader" runat="server" 
+        SelectMethod="GetOrderHeadersStatus" 
+        TypeName="QI.BLL.WMS.OrderHeader" > 
+     <SelectParameters>
+        <asp:Parameter Name="statusID" Type="Byte" DefaultValue="2" />
+        <asp:SessionParameter SessionField="WarehouseID" Name="warehouseSupplimentID" Type="Int64"  />
+        <asp:Parameter Name="orderTypeID" Type="Int32"  DefaultValue="2" />
+     </SelectParameters>       
+    </asp:ObjectDataSource>
+     <br />
+      <asp:Button ID="btnConfirm"  ToolTip="Confirm Shipment"  
+    Text="Confirm Shipment" CssClass="xTextBox" runat="server" onclick="btnConfirm_Click" />
+    &nbsp; 
+<script language="javascript" type="text/javascript" >
+      function ViewShip(src)
+      {
+        parent.GetParentModelPopup1("SO View","<iframe src='Outgoing/SOPackingView.aspx?vikatakavi=" + src + "' width='100%' height='500px' title='Sales Order' ></iframe>"); 
+        return false;
+      }     
+    </script>
+
+<script language="javascript" type="text/javascript">
+
+function ScannerDetector()
+{
+  var scannedValue = document.getElementById("ctl00_MainContent_txtAirwayBill").value;
+  if(scannedValue.length > 8)
+  { 
+      document.getElementById("ctl00_MainContent_txtAirwayBill").className= "xTextBox";      
+      /*
+      var scannedValue1 = document.getElementById("ctl00_MainContent_txtLMID").value;
+       if(scannedValue1.length == 12)
+       { 
+          document.getElementById("ctl00_MainContent_btnScanner").click();
+       }
+       else
+       {
+          setTimeout("ScannerDetector();",500);
+          if(document.getElementById("ctl00_MainContent_txtLMID").className != "xError")
+            document.getElementById("ctl00_MainContent_txtLMID").focus();
+            
+          document.getElementById("ctl00_MainContent_txtLMID").className= "xError"; 
+             
+       }
+       */
+       document.getElementById("ctl00_MainContent_btnScanner").click();
+  }
+  else
+  {
+    setTimeout("ScannerDetector();",500);
+    document.getElementById("ctl00_MainContent_txtAirwayBill").className= "xError";
+    //document.getElementById("ctl00_MainContent_txtLMID").className= "xTextBox";        
+  }
+}
+
+function StartWatcher()
+{
+ setTimeout("ScannerDetector();document.getElementById('ctl00_MainContent_txtAirwayBill').focus();",1000);
+}
+
+setTimeout("ScannerDetector();document.getElementById('ctl00_MainContent_txtAirwayBill').focus();",1000);
+
+
+
+function CheckAll( checkAllBox )                     
+ {                             
+ //var frm = document.forms['aspnetForm'];         
+ var ChkState=checkAllBox.checked;
+
+ for(i=0;i< theForm.length;i++)                               
+ {                                                                
+        e=theForm.elements[i];                                 
+       if(e.type=='checkbox' && e.name.indexOf('chkCheck') != -1)
+           e.checked= ChkState ;     
+                           
+  }
+                                                             
+ }  
+ 
+ function CheckChanged()                                
+{                                                                
+// var frm = document.forms['aspnetForm'];                             
+  var boolAllChecked;                                         
+  boolAllChecked=true;
+                                   
+  for(i=0;i< theForm.length;i++)                               
+  {                                                               
+   e=theForm.elements[i];                                        
+  if ( e.type=='checkbox' && e.name.indexOf('chkCheck') != -1 )
+     if(e.checked== false)                               
+      {                                                            
+        boolAllChecked=false;                              
+        break;                                                  
+    }                                                            
+ }                                                                 
+
+     if( boolAllChecked==false) 
+      {     
+        document.getElementById("chkAll").checked= false ;                                       
+      }
+     else 
+      {                                                       
+        document.getElementById("chkAll").checked= true; 
+        
+      }                                                      
+ }
+ 
+ function printme()
+ {
+   document.getElementById("divNonprint").style.display="none";
+   window.print();
+   document.getElementById("divNonprint").style.display="inline";
+   return false;
+ }
+ </script>
+ 
+</asp:Content>

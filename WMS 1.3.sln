@@ -1,0 +1,96 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "WMSServices", "WMSServices", "{9A613676-2289-4BB0-9644-FBFFA87A78C9}"
+	ProjectSection(WebsiteProperties) = preProject
+		SccProjectName = "SAK"
+		SccAuxPath = "SAK"
+		SccLocalPath = "SAK"
+		SccProvider = "SAK"
+		TargetFramework = "3.5"
+		Debug.AspNetCompiler.VirtualPath = "/WMSServices"
+		Debug.AspNetCompiler.PhysicalPath = "WMSServices\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\WMSServices\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/WMSServices"
+		Release.AspNetCompiler.PhysicalPath = "WMSServices\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\WMSServices\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "60735"
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "WMSWeb", "WMSWeb", "{EE4D7CC1-0C48-4C9B-ADF2-44B275391CBE}"
+	ProjectSection(WebsiteProperties) = preProject
+		SccProjectName = "SAK"
+		SccAuxPath = "SAK"
+		SccLocalPath = "SAK"
+		SccProvider = "SAK"
+		TargetFramework = "3.5"
+		Debug.AspNetCompiler.VirtualPath = "/WMSWeb"
+		Debug.AspNetCompiler.PhysicalPath = "WMSWeb\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\WMSWeb\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/WMSWeb"
+		Release.AspNetCompiler.PhysicalPath = "WMSWeb\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\WMSWeb\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "60737"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 3
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://210.176.225.163:8080/
+		SccLocalPath0 = .
+		SccWebProject1 = true
+		SccProjectUniqueName1 = WMSServices
+		SccProjectName1 = WMSServices
+		SccLocalPath1 = .
+		SccProjectFilePathRelativizedFromConnection1 = WMSServices\\
+		SccProjectEnlistmentChoice1 = 2
+		SccWebProject2 = true
+		SccProjectUniqueName2 = WMSWeb
+		SccProjectName2 = WMSWeb
+		SccLocalPath2 = .
+		SccProjectFilePathRelativizedFromConnection2 = WMSWeb\\
+		SccProjectEnlistmentChoice2 = 2
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|.NET = Debug|.NET
+		Debug|Any CPU = Debug|Any CPU
+		Release|.NET = Release|.NET
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9A613676-2289-4BB0-9644-FBFFA87A78C9}.Debug|.NET.ActiveCfg = Debug|.NET
+		{9A613676-2289-4BB0-9644-FBFFA87A78C9}.Debug|.NET.Build.0 = Debug|.NET
+		{9A613676-2289-4BB0-9644-FBFFA87A78C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A613676-2289-4BB0-9644-FBFFA87A78C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A613676-2289-4BB0-9644-FBFFA87A78C9}.Release|.NET.ActiveCfg = Debug|.NET
+		{9A613676-2289-4BB0-9644-FBFFA87A78C9}.Release|.NET.Build.0 = Debug|.NET
+		{9A613676-2289-4BB0-9644-FBFFA87A78C9}.Release|Any CPU.ActiveCfg = Debug|.NET
+		{EE4D7CC1-0C48-4C9B-ADF2-44B275391CBE}.Debug|.NET.ActiveCfg = Debug|.NET
+		{EE4D7CC1-0C48-4C9B-ADF2-44B275391CBE}.Debug|.NET.Build.0 = Debug|.NET
+		{EE4D7CC1-0C48-4C9B-ADF2-44B275391CBE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE4D7CC1-0C48-4C9B-ADF2-44B275391CBE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE4D7CC1-0C48-4C9B-ADF2-44B275391CBE}.Release|.NET.ActiveCfg = Debug|.NET
+		{EE4D7CC1-0C48-4C9B-ADF2-44B275391CBE}.Release|.NET.Build.0 = Debug|.NET
+		{EE4D7CC1-0C48-4C9B-ADF2-44B275391CBE}.Release|Any CPU.ActiveCfg = Debug|.NET
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

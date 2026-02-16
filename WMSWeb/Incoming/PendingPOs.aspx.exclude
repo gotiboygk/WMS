@@ -1,0 +1,68 @@
+<%@ Page Language="C#" MasterPageFile="~/Template.master" AutoEventWireup="true" CodeFile="PendingPOs.aspx.cs" Inherits="QI.UI.Admin.Admin_Incoming_PendingPOs" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="ContentMain" ContentPlaceHolderID="MainContent" Runat="Server">
+<div class="Section">Goods In Storage Location</div>
+<p></p>
+<asp:GridView ID="gvwOrderHeader" runat="server" DataKeyNames="OrderHeaderID" 
+          AutoGenerateColumns="False"  
+          BorderWidth="0px" CellPadding="3" CellSpacing="1" CssClass="grid-view" 
+          OnRowCreated="gvwOrderHeader_RowCreated" 
+          OnRowCommand="gvwOrderHeader_RowCommand"
+          OnDataBound="gvwOrderHeader_DataBound"
+           onselectedindexchanged="gvwOrderHeader_SelectedIndexChanged" >
+          <Columns>
+            <asp:TemplateField HeaderText="Actions" >
+                <ItemTemplate>
+                    <asp:Button ID="btnSelect"    CommandName="Select" Text="Unload" CssClass="xTextBox" runat="server" />                    
+                    
+                    <asp:Button ID="btnView"   
+         ToolTip="View Unloaded List" Text="View" CssClass="xTextBox" runat="server" OnClientClick='<%# ViewShip(Eval("OrderHeaderID").ToString()) %>'   />                   
+     
+                </ItemTemplate>
+             </asp:TemplateField>            
+             <asp:TemplateField  HeaderText="Order No" SortExpression="OrderNo" >
+                <ItemTemplate>
+                    <asp:Label ID="lblOrderNo" Text='<%# Eval("OrderNo") %>' runat="server" ></asp:Label>
+                </ItemTemplate>               
+            </asp:TemplateField>
+            <asp:TemplateField  HeaderText="Order Date" SortExpression="OrderDate" >
+                <ItemTemplate>
+                    <asp:Label ID="lblOrderDate" Text='<%# Eval("OrderDate", "{0:d}") %>' runat="server"></asp:Label>
+                </ItemTemplate>               
+            </asp:TemplateField>
+            <asp:TemplateField  HeaderText="Order Type" SortExpression="OrderTypeID">
+                <ItemTemplate>
+                    <%#Eval("OrderTypeBySubOrderTypeID.DefaultLookUpText")%>
+                </ItemTemplate>               
+            </asp:TemplateField>           
+            <asp:TemplateField  HeaderText="Supplier" SortExpression="CustomerReference" >
+                <ItemTemplate>
+                    <asp:Label ID="lblCustomerReference" Text='<%# Convert.ToInt32(Eval("SubOrderType"))==Convert.ToInt32(QI.SubOrderType.StockTransferIn) ?  Eval("WarehouseSupplimentByToWarehouseSupplimentID.DefaultLookUpText") : Eval("SupplierBySupplierID.DefaultLookUpText") %>' runat="server" ></asp:Label>
+                </ItemTemplate>                
+            </asp:TemplateField>           
+            <asp:TemplateField  HeaderText="BOM" SortExpression="IsBOM" >
+                <ItemTemplate>
+                    <asp:CheckBox id="chkIsBOM"  Enabled="false" Checked='<%# Eval("IsBOM") %>' runat="server"/>
+                </ItemTemplate>
+            </asp:TemplateField>          
+            <asp:TemplateField  HeaderText="Status" SortExpression="Status">
+                <ItemTemplate>
+                    <%#Eval("OrderStatusByStatus.DefaultLookUpText")%>
+                </ItemTemplate>              
+            </asp:TemplateField>  
+                 
+          </Columns>
+           <EmptyDataTemplate>
+            <strong>No POs available.</strong>
+            </EmptyDataTemplate>   
+      </asp:GridView>  
+      
+      
+   <script language="javascript" type="text/javascript" >
+      function ViewShip(src)
+      {
+        parent.GetParentModelPopup1("Unload List","<iframe src='Incoming/ViewUnloadList.aspx?vikatakavi=" + src + "' width='100%' height='500px' title='PO received details' ></iframe>"); 
+        return false;
+      }     
+    </script> 
+   </asp:Content>

@@ -1,0 +1,560 @@
+//----------------------------------------------------------------------------------
+// <Introduction>
+//     This code was written by sudhakar (sudhakarreddy_padire@gmail.com). 
+//     Created: Tuesday October 21, 2008  
+//
+//     Changes to this file may cause incorrect behavior.
+//   
+//     Revisions -----------------------------------------------------------------
+//     Date          Name                Description
+//     
+//
+// </Introduction>
+//----------------------------------------------------------------------------------
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Transactions;
+using QI.BLL.WMS;
+using QI;
+
+namespace QI.UI.Admin
+{
+    public partial class Admin_Incoming_Receive_goods : AdminBasePage
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!Page.IsPostBack)
+            {
+                gvwOrderLine.DataBind();
+                btnReceive.Visible = gvwOrderLine.Rows.Count != 0;
+
+                if (Request.QueryString["flag"] != null)
+                {
+                    if (Request.QueryString["flag"].ToString() == "11")
+                    {
+                        //ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "getPOPunloadlist", String.Format(@"parent.GetParentModelPopup1('Unload List','<iframe src=""Incoming/UnloadList.aspx?vikatakavi={0}"" width=""100%"" height=""500px"" title=""Unload List"" ></iframe>""'); ", Request.QueryString["vikatakavi"].ToString()), true);                       
+                        ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "getPOPunloadlist", String.Format(@"window.open('../Reports/UnloadList.aspx?vikatakavi={0}', 'UnloadList{1}', 'height=600px,width=800px,scrollbars=yes, toolbar=no,location=no, resizable=1');", Request.QueryString["vikatakavi"].ToString(), Request.QueryString["vikatakavi"].ToString()), true);                       
+
+                        
+                    }
+                }
+               // btnPrint.OnClientClick = String.Format(@"parent.GetParentModelPopup1('Unload List','<iframe src=""Incoming/UnloadList.aspx?vikatakavi={0}"" width=""100%"" height=""500px"" title=""Unload List"" ></iframe>""'); return false; ", Request.QueryString["vikatakavi"].ToString());
+                btnPrint.OnClientClick = String.Format(@"window.open('../Reports/UnloadList.aspx?vikatakavi={0}', 'UnloadList{1}', 'height=600px,width=800px,scrollbars=yes, toolbar=no,location=no, resizable=1');return false;", Request.QueryString["vikatakavi"].ToString(), Request.QueryString["vikatakavi"].ToString());
+            }
+        }
+
+        public string ViewShip(string OrderlineID)
+        {
+            return String.Format(@"return OrderSplit('{0}');", OrderlineID.ToString());
+        }
+
+        protected void btnRefresh_Click(object sender, EventArgs e)
+        {
+            gvwOrderLine.DataBind();
+        }
+
+      
+        protected void gvwOrderLine_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                UnitOfMeasure.ListUnitOfMeasure productUOM = (UnitOfMeasure.ListUnitOfMeasure)(DataBinder.Eval(e.Row.DataItem, "ProductSupplimentBySubProductSupplimentID.ProductUOMList"));
+                ((DropDownList)e.Row.FindControl("ddlUOM")).DataSource = productUOM;
+                ((DropDownList)e.Row.FindControl("ddlUOM")).DataBind();
+                ((DropDownList)e.Row.FindControl("ddlUOM")).SelectedValue = DataBinder.Eval(e.Row.DataItem, "ProductSupplimentBySubProductSupplimentID.StorageUOM").ToString();
+
+                
+                int Qty = Convert.ToInt32((DataBinder.Eval(e.Row.DataItem, "SubQuantity")));
+
+                string _qty ="";
+                int multiply =1;
+                for(int k = productUOM.Count-1; k >=0; k--)
+                {
+                    if (_qty == "")
+                    {
+                        _qty = "<strong>" + Qty.ToString() + " " + productUOM[k].DefaultLookUpText + "</strong>";
+                        multiply = multiply * (int)productUOM[k].UpdatedBy;
+                    }
+                    else
+                    {                       
+                        _qty = String.Format("{0}-{1}</br> {2}", Qty / multiply, productUOM[k].DefaultLookUpText, _qty);
+                        multiply = multiply * (int)productUOM[k].UpdatedBy;
+                    }
+                }
+
+                e.Row.Cells[5].Text = _qty;
+
+
+                Button btnSplit = (Button)e.Row.FindControl("btnSplit");
+                HiddenField hdnRemarks = (HiddenField)e.Row.FindControl("hdnRemarks");
+
+                btnSplit.OnClientClick = "javascript:openWindow('" + hdnRemarks.ClientID + "'); return false;";
+               
+                
+            }
+        }
+
+        protected void gvwOrderLine_DataBound(object sender, EventArgs e)
+        {
+            this.GridView_DataBound(sender, e);
+        }
+
+        protected void gvwOrderLine_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            this.GridView_RowCommand(sender, e);
+        }
+
+        protected void gvwOrderLine_RowCreated(object sender, System.Web.UI.WebControls.GridViewRowEventArgs e)
+        {
+            this.GridView_RowCreated(sender, e);
+        }
+
+        protected void ddlStockType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            DropDownList ddlStockType = (DropDownList)sender;
+            GridViewRow gvr = (GridViewRow)((DropDownList)sender).Parent.Parent.Parent.Parent;
+            DropDownList ddlSubStockType = (DropDownList)gvr.FindControl("ddlSubStockType");
+            ddlSubStockType.Items.Clear();
+            if (ddlStockType.SelectedValue != "")
+            {               
+                StockType.ListStockType substocktype = StockType.GetStockTypesParentID(Convert.ToInt32(((DropDownList)sender).SelectedValue));
+                ddlSubStockType.DataSource = substocktype;
+                ddlSubStockType.DataBind();
+            }
+            if (ddlSubStockType.Items.Count > 0)
+                ddlSubStockType.Visible = true;
+            else
+                ddlSubStockType.Visible = false;
+
+        }
+
+        protected void ddlStorageType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            DropDownList ddlStorageType = (DropDownList)sender; 
+            GridViewRow gvr = (GridViewRow)((DropDownList)sender).Parent.Parent.Parent.Parent;
+            DropDownList ddlLocation = (DropDownList)gvr.FindControl("ddlLocation");
+            ddlLocation.Items.Clear();
+            if (ddlStorageType.SelectedValue != "")
+            {
+                ddlLocation.DataSource = Location.GetLocationsStorageTypeID(Convert.ToInt32(ddlStorageType.SelectedValue), this.CurrentWarehouseID);
+                ddlLocation.DataBind();
+            }
+            else
+            {                
+                this.PopupMsg("Select Storage Type");
+            }
+
+            if (ddlLocation.Items.Count > 0)
+                ddlLocation.Items.Insert(0, new ListItem("Auto Location", "0"));
+            else
+                ddlLocation.Items.Insert(0,new ListItem("Not Available", ""));
+            ddlLocation.Visible = true;
+        }
+
+        protected void btnReceive_Click(object sender, EventArgs e)
+        {
+            bool isChecked = false;
+            bool isQtyEntered = false;
+            bool isValid = true;
+            string ErrMsg = "";
+
+            DataTable dt = GetWStable();
+            
+             OrderLine.ListOrderLine orderlines = new OrderLine.ListOrderLine();
+             Inventory.ListInventory inventories = new Inventory.ListInventory();
+             ProductTransaction.ListProductTransaction ProductTrans = new ProductTransaction.ListProductTransaction();
+
+            if (gvwOrderLine.Rows.Count > 0)
+            {
+               
+                foreach (GridViewRow gvrow in gvwOrderLine.Rows)
+                {
+                    gvrow.ForeColor = System.Drawing.Color.Black;
+                    if (((CheckBox)gvrow.FindControl("chkCheck")).Checked)
+                    {
+                        if (!isChecked)
+                            isChecked = true;
+                        if (((TextBox)gvrow.FindControl("txtQuantity")).Text != "" && ((TextBox)gvrow.FindControl("txtQuantity")).Text !="0")
+                        {
+                            if (!isQtyEntered)
+                                isQtyEntered = true;
+
+                            Int64 Orderlineid = Convert.ToInt64(gvwOrderLine.DataKeys[gvrow.RowIndex].Value.ToString());
+
+                            DropDownList ddlLoc = (DropDownList)gvrow.FindControl("ddlLocation");                            
+                            DropDownList ddlUOM = (DropDownList)gvrow.FindControl("ddlUOM");
+                            
+                            OrderLine orderline1 = OrderLine.GetOrderLineByID(Orderlineid);
+                            OrderLine orderline = orderline1.Clone();
+                            
+                            orderline.SubQuantity = Convert.ToInt32(((TextBox)gvrow.FindControl("txtQuantity")).Text);
+                            
+                            if(ddlUOM.Items.Count==0)
+                            { 
+                                isValid = false;
+                                gvrow.ForeColor = System.Drawing.Color.Red;
+                                gvrow.ToolTip = "Please set UOM for this product before you process the transaction";
+                                                             
+                                ErrMsg = "Please set UOM before you process this transaction";
+                                break;
+                            }
+
+                            int finalQty =0;
+                            Int64 location = -1;
+
+                            if (ddlLoc.Items.Count > 0)
+                            {
+                                if (ddlLoc.SelectedValue == "")
+                                {
+                                    isValid = false;
+                                    ErrMsg = "No location found to putaway.";
+                                }
+                                else
+                                {
+                                    getLocation(orderline.ProductSupplimentBySubProductSupplimentID, Convert.ToInt32(ddlUOM.SelectedValue), (int)orderline.SubQuantity,out finalQty,out location, true, Convert.ToInt64(ddlLoc.SelectedValue),out ErrMsg);
+                                }
+                            }
+
+                            if (location == -1)
+                            {
+                                isValid = false;
+                                gvrow.ForeColor = System.Drawing.Color.Red;
+                                gvrow.ToolTip = ErrMsg;
+                                
+                                break;
+                            }
+
+                            if ((int)orderline.SubQuantity < finalQty)
+                            {
+                                isValid = false;
+                                gvrow.ForeColor = System.Drawing.Color.Red;
+                                gvrow.ToolTip = "Receiving Quantity can not be more than unloaded quantity.";
+                                ErrMsg = "Receiving Quantity can not be more than unloaded quantity.";
+                                break;
+                            }
+                            else
+                            {
+                                orderline.SubQuantity = finalQty;
+                            }
+
+                            DropDownList ddlStock = (DropDownList)gvrow.FindControl("ddlStockType");
+                            DropDownList ddlSubStock = (DropDownList)gvrow.FindControl("ddlSubStockType");
+
+                            int? stocktype = null, subStocktype=null;
+                            if (ddlStock.SelectedValue != "")
+                                stocktype = Convert.ToInt32(ddlStock.SelectedValue);
+                            if (ddlSubStock.Items.Count>0 )
+                                if (ddlSubStock.SelectedValue != "")
+                                    subStocktype = Convert.ToInt32(ddlSubStock.SelectedValue);
+                           
+                            orderline.Status = OrderlineStatus.Received.ToString();
+                            orderline.UpdatedBy = Convert.ToInt32(User.Identity.Name);
+                            orderline.UpdatedDate = Globals.GetDate();                            
+                            orderline.BatchNo = ((TextBox)gvrow.FindControl("txtBatchNo")).Text;
+                            orderline.LotNo = ((TextBox)gvrow.FindControl("txtLotNo")).Text;
+                            
+                            string LMID = Globals.GetUniqueKey();
+                            orderline.LMID1 = LMID;
+                            orderline.Remarks = ((HiddenField)gvrow.FindControl("hdnRemarks")).Value;
+
+                            orderlines.Add(orderline);
+
+                            DataRow dr = dt.NewRow();
+                            dr[0] = orderline.OrderHeaderByOrderHeaderID.QNDBOrderNo;
+                            dr[1] = orderline.ProductSupplimentByProductSupplimentID.ProductID;
+                            dr[2] = orderline.ProductSupplimentBySubProductSupplimentID.ProductID;
+                            dr[3] = (int)orderline.SubQuantity;
+                            dt.Rows.Add(dr);
+
+                           
+                            inventories.Add(new Inventory(LMID, orderline.SubProductSupplimentID, 0, finalQty, orderline.ProductSupplimentBySubProductSupplimentID.StorageUOM, 
+                                orderline.BatchNo, location, stocktype, subStocktype, Globals.GetDate(), InventoryStatus.Received_QCZone.ToString(), this.CurrentWarehouseID,
+                                Convert.ToInt32(User.Identity.Name), Globals.GetDate(), orderline.OrderLineID, Convert.ToInt64(Session["AuditID"]), orderline.LotNo, null));
+
+                            ProductTrans.Add(new ProductTransaction(0,LMID, finalQty, Globals.GetDate(), null, location, Convert.ToInt32(TransactionType.Stock_Received), orderline.OrderHeaderID, this.CurrentWarehouseID, Convert.ToInt32(User.Identity.Name), Globals.GetDate(), null));
+
+
+                        }
+                        else
+                        {
+                            isQtyEntered = false;                           
+                            gvrow.ForeColor = System.Drawing.Color.Red;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (!isValid)
+            {
+                PopupMsg(ErrMsg);
+            }
+            else if(!isChecked && !isQtyEntered)
+            {
+                PopupMsg("Please select the items to be Received.");
+            }
+            else if (isChecked && !isQtyEntered)
+            {
+                PopupMsg("Please enter quantity confirmation.");
+            }
+            else
+            {
+                bool isSuccess = true;
+                /////using (TransactionScope scope = new TransactionScope())
+                /////{
+                    OrderHeader orderheader = OrderHeader.GetOrderHeaderByID(Convert.ToInt64(Request.QueryString["vikatakavi"]));
+                    QI.WS.WMSWebService ws = new QI.WS.WMSWebService();
+
+                    Sequenceno seq = Sequenceno.GetSequencenoByID(Convert.ToInt32(TransactionNos.Putaway));
+
+                    DataSet ds = new DataSet();
+                    ds.Tables.Add(dt);
+
+                    if (orderheader != null)
+                    {
+                        //OrderHeader.ListOrderHeader po = OrderHeader.GetOrderHeaders(orderheader.QNDBOrderNo, orderheader.WarehouseSupplimentID);
+                        //if (po.Count > 0)
+                        //{
+                            int IsbCnt = 1;
+                            if (orderheader.ISMCounter.HasValue)
+                                IsbCnt = Convert.ToInt32(orderheader.ISMCounter) + 1;
+                            int ret = 0;
+                            if (Convert.ToInt32(orderheader.SubOrderType) == Convert.ToInt32(SubOrderType.PO))
+                            {
+                                WarehouseSuppliment warehouse = WarehouseSuppliment.GetWarehouseSupplimentByID(this.CurrentWarehouseID);
+                                ret = ws.wsStockIn(ConfigurationManager.AppSettings["ISMPass"].ToString(), orderheader.CustomerReference, String.Format("{0}/{1}", orderheader.OrderNo, IsbCnt), "", Convert.ToDateTime(orderheader.OrderDate), Convert.ToInt32(warehouse.WarehouseID), Globals.LoggedinUserName(), ds);
+                            }
+                            else if (Convert.ToInt32(orderheader.SubOrderType) == Convert.ToInt32(SubOrderType.ShipmentReturn))
+                            {
+                                bool isWMSSO = false;
+                                if (!String.IsNullOrEmpty(orderheader.CourierID))
+                                    if (orderheader.CourierID == "1")
+                                        isWMSSO = true;
+
+                                if (!isWMSSO)
+                                {
+                                    WarehouseSuppliment warehouse = WarehouseSuppliment.GetWarehouseSupplimentByID(this.CurrentWarehouseID);
+
+                                    int TempRet = 1;
+                                    foreach (OrderLine order in orderlines)
+                                    {
+                                        TempRet = ws.wsShipReturn(ConfigurationManager.AppSettings["ISMPass"].ToString(), Convert.ToDecimal(order.ShipNo), order.ProductSupplimentBySubProductSupplimentID.ProductID, order.OrderHeaderByOrderHeaderID.Remarks, Convert.ToInt32(warehouse.WarehouseID), Globals.LoggedinUserName());
+                                    }
+                                    if (TempRet != 0)
+                                        if (ret == 0)
+                                            ret = TempRet;
+                                }                               
+                            }
+
+                            if (ret == 0)
+                            {
+                                //OrderHeader.UpdateOrderHeaderISMCounter(orderheader.OrderHeaderID);
+
+                                foreach (OrderLine order in orderlines)
+                                {
+                                    OrderLine.UpdateOrderLine(order);
+                                }
+
+                                foreach(Inventory inv in inventories)
+                                {
+                                    Inventory.InsertInventory(inv);
+                                }
+
+                                foreach(ProductTransaction trans in ProductTrans)
+                                {
+                                    trans.TransactionNo = seq.SqnceNo;
+                                    ProductTransaction.InsertProductTransaction(trans);
+                                }
+
+                                seq.SqnceNo = seq.SqnceNo + 1;
+                                Sequenceno.UpdateSequenceno(seq);
+
+                                if (OrderHeader.IsOrderCompleted(Convert.ToInt64(orderheader.OrderHeaderID), OrderlineStatus.Received))
+                                {
+                                    OrderHeader.UpdateOrderHeader(Convert.ToInt64(orderheader.OrderHeaderID), Convert.ToByte(OrderStatus.Received), Convert.ToInt32(User.Identity.Name), Globals.GetDate());                                   
+                                }                              
+                            }
+                            else
+                                isSuccess = false;
+                            //this.PopupMsg(ret.ToString());
+                        //}
+                        //else
+                        //    isSuccess = false;
+                    }
+                    else
+                        isSuccess = false;
+
+                    if (isSuccess)
+                    {
+                      /////  scope.Complete();
+                    }
+                /////}
+
+                if (isSuccess)
+                {
+                   // Response.Redirect("PO2Receive.aspx?flag=11");
+
+                    PopupMsg("Goods Received Successfully.");
+                    btnReceive.Text = "Print Receive Note";
+                    gvwOrderLine.Enabled = false;
+                    //btnReceive.OnClientClick = String.Format(@"parent.GetParentModelPopup1('Receive Note','<iframe src=""Incoming/ReceiveNote.aspx?vikatakavi={0}"" width=""100%"" height=""500px"" title=""Receive Note"" ></iframe>""'); return false; ", Request.QueryString["vikatakavi"].ToString());
+                    btnReceive.OnClientClick = String.Format(@"window.open('../Reports/ReceiveNote.aspx?vikatakavi={0}', 'ReceiveNote{1}', 'height=600px,width=800px,scrollbars=yes, toolbar=no,location=no, resizable=1');return false;", Request.QueryString["vikatakavi"].ToString(), Request.QueryString["vikatakavi"].ToString());
+                    btnReceive.Font.Bold = false;
+                   
+
+                    btnPutawayList.Visible = true;
+                    //btnPutawayList.OnClientClick = String.Format(@"parent.GetParentModelPopup1('Putaway List','<iframe src=""Incoming/PutawayReceive.aspx?vikatakavi={0}"" width=""100%"" height=""500px"" title=""Receive Note"" ></iframe>""'); return false; ", Request.QueryString["vikatakavi"].ToString());
+                    btnPutawayList.OnClientClick = String.Format(@"window.open('../Reports/PutawayReceive.aspx?vikatakavi={0}', 'PutawayReceive{1}', 'height=600px,width=800px,scrollbars=yes, toolbar=no,location=no, resizable=1');return false;", Request.QueryString["vikatakavi"].ToString(), Request.QueryString["vikatakavi"].ToString());
+
+                    btnLMID.Visible = true;
+                    //btnLMID.OnClientClick = String.Format(@"parent.GetParentModelPopup1('Putaway LMID','<iframe src=""Incoming/PutawayReceiveLMID.aspx?vikatakavi={0}"" width=""100%"" height=""500px"" title=""Receive Note"" ></iframe>""'); return false; ", Request.QueryString["vikatakavi"].ToString());
+                    btnLMID.OnClientClick = String.Format(@"window.open('../Reports/PutawayReceiveLMID.aspx?vikatakavi={0}', 'PutawayReceiveLMID{1}', 'height=600px,width=800px,scrollbars=yes, toolbar=no,location=no, resizable=1');return false;", Request.QueryString["vikatakavi"].ToString(), Request.QueryString["vikatakavi"].ToString());
+                }
+                else
+                {
+                    PopupMsg("Goods not received, Error received from ISM service.");
+                }
+            }
+
+            
+
+        }
+
+        private DataTable GetWStable()
+        {
+            DataTable dt = new DataTable();
+            dt.Columns.Add("PONo");
+            dt.Columns.Add("ProdCode");
+            dt.Columns.Add("SubProdCode");
+            dt.Columns.Add("SubProdQuantity");
+            return dt;
+        }
+
+        private void getLocation(ProductSuppliment product, int UOM, int Qty, out int finalQty, out Int64 location, bool isAutoLocation, Int64 selectedLocation, out string ErrMsg)
+        {
+            decimal PL = 0;
+            decimal PW = 0;
+            decimal PH = 0;
+            ErrMsg = "";
+            int _productMultiple = 1;
+
+            #region Select UOM and Product Multiple
+
+            bool isUOMfound = false;
+            if (product.UOM.HasValue)
+            {
+                if (product.UOM.ToString() == UOM.ToString())
+                {
+                    _productMultiple = 1;
+                    isUOMfound = true;
+
+                    PL = product.Length.HasValue ? (decimal)product.Length : 0;
+                    PW = product.Width.HasValue ? (decimal)product.Width : 0;
+                    PH = product.Height.HasValue ? (decimal)product.Height : 0;
+                }
+
+                if (product.SUOM1.HasValue)
+                {
+                    if (isUOMfound)
+                        if (product.Factor1.HasValue)
+                            _productMultiple = _productMultiple * Convert.ToInt32(product.Factor1);
+
+                    if (product.SUOM1.ToString() == UOM.ToString())
+                    {
+                        isUOMfound = true;
+
+                        PL = product.Length1.HasValue ? (decimal)product.Length1 : 0;
+                        PW = product.Width1.HasValue ? (decimal)product.Width1 : 0;
+                        PH = product.Height1.HasValue ? (decimal)product.Height1 : 0;
+                    }
+
+
+                    if (product.SUOM2.HasValue)
+                    {
+                        if (isUOMfound)
+                            if (product.Factor2.HasValue)
+                                _productMultiple = _productMultiple * Convert.ToInt32(product.Factor2);
+
+
+                        if (product.SUOM2.ToString() == UOM.ToString())
+                        {
+                            isUOMfound = true;
+
+                            PL = product.Length2.HasValue ? (decimal)product.Length2 : 0;
+                            PW = product.Width2.HasValue ? (decimal)product.Width2 : 0;
+                            PH = product.Height2.HasValue ? (decimal)product.Height2 : 0;
+                        }
+
+                        if (product.SUOM3.HasValue)
+                        {
+                            if (isUOMfound)
+                                if (product.Factor3.HasValue)
+                                    _productMultiple = _productMultiple * Convert.ToInt32(product.Factor3);
+
+                            if (product.SUOM3.ToString() == UOM.ToString())
+                            {
+                                isUOMfound = true;
+
+                                PL = product.Length3.HasValue ? (decimal)product.Length3 : 0;
+                                PW = product.Width3.HasValue ? (decimal)product.Width3 : 0;
+                                PH = product.Height3.HasValue ? (decimal)product.Height3 : 0;
+                            }
+
+                        }
+                    }
+                }
+            }
+
+            #endregion
+
+            finalQty = _productMultiple * Qty;
+            if (isAutoLocation)
+            {
+                location = Location.GetLocationWithSpecifiedSpace(Convert.ToInt32(Qty), PH, PW, PL, this.CurrentWarehouseID);
+                if(location ==-1)
+                    ErrMsg = "Location is not available to place the product.";
+            }
+            else
+            {
+                Location _location = Location.GetLocationByID(selectedLocation);
+                if (_location != null)
+                {
+                    if ((decimal)_location.Height < PH || (decimal)_location.Width < PW || (decimal)_location.Length < PL)
+                    {
+                        location = -1;
+                        ErrMsg = "Product can not fit in the selected location.";
+                    }
+                    else if (_location.AvailSpaceDB < (PH * PW * PL * Qty))
+                    {
+                        location = -1;
+                        ErrMsg = "Product can not fit in the selected location.";
+                    }
+                    else
+                    {
+                        location = selectedLocation;
+                    }
+                }
+                else
+                {
+                    location = -1;
+                    ErrMsg = "Selected Location not available.";
+                }
+            }
+
+        }
+
+
+        protected void btnAdd_Click(object sender, EventArgs e)
+        {
+            Context.Response.Redirect("PO2Receive.aspx");
+        }
+    }
+}
